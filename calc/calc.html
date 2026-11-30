@@ -33,16 +33,15 @@ button{cursor:pointer}
 a{color:var(--blue);text-decoration:none}
 
 /* ---------- header ---------- */
-.calc-head{background:linear-gradient(180deg,var(--brand-50) 0%,transparent 92%);border-bottom:1px solid var(--line-soft);color:var(--ink-900);padding:30px 0 26px;margin-bottom:18px}
-.calc-head .wrap{padding-bottom:0}
-.calc-head .logo svg{stroke:var(--brand-700)}
+.topbar{background:linear-gradient(120deg,#6f4026 0%,#93552f 52%,#a56238 100%);color:#fff;padding:26px 0 28px;margin-bottom:20px}
+.topbar .wrap{padding-bottom:0}
 .brandline{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-.logo{width:38px;height:38px;border-radius:11px;background:var(--brand-100);display:grid;place-items:center;flex:none}
+.logo{width:38px;height:38px;border-radius:11px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
 .logo svg{width:22px;height:22px}
 h1{font-size:23px;line-height:1.3;margin:0;font-weight:650;letter-spacing:.2px}
-.subtitle{color:var(--ink-500);font-size:13px;margin-top:4px}
+.subtitle{opacity:.85;font-size:13px;margin-top:4px}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.chip{background:#fff;border:1px solid var(--line);padding:4px 11px;border-radius:20px;font-size:12px;color:var(--ink-700)}
+.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.18);padding:4px 11px;border-radius:20px;font-size:12px}
 .chip.tool-chip{background:#fffdf8;color:#8a4f2b;border-color:#fffdf8;font-weight:650;padding:5px 14px;box-shadow:0 2px 8px rgba(90,58,34,.14)}
 .chip.tool-chip:hover{background:var(--blue-soft);color:#7d4726;text-decoration:none}
 .notice{max-width:1420px;margin:18px auto 0;padding:0 24px}
@@ -294,7 +293,7 @@ body.modal-open{overflow:hidden}
 }
 @media print{
   body{background:#fff}
-
+  .topbar{background:#93552f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .notice,.form-col,.action-row,.footer,.tool-bar,.step-nav,#opFeedback,.result-quick{display:none!important}
   .layout{display:block}
   .result-col{position:static}
@@ -303,40 +302,45 @@ body.modal-open{overflow:hidden}
   .card{box-shadow:none;border:1px solid #e2d2bd;break-inside:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
-
-/* ============================================================
-   接入全站：只接「颜色」变量，不动尺寸、圆角、间距、字体。
-   不注入任何元素级重置，页面自身样式原样生效。
-   ============================================================ */
-:root{
-  --bg: var(--brand-50);
-  --card: color-mix(in srgb, var(--surface) 95%, var(--brand-100));
-  --ink: var(--ink-900);
-  --ink2: var(--ink-700);
-  --muted: var(--ink-500);
-  --line: color-mix(in srgb, var(--line-soft) 62%, var(--brand-100));
-  --line2: var(--line-soft);
-  --brand: var(--brand-700);
-  --brand2: var(--brand-900);
-  --brand-soft: var(--brand-100);
-  --blue: var(--brand-700);
-  --blue-soft: var(--brand-50);
-  --amber: var(--warn-500);
-  --amber-soft: var(--warn-50);
-  --red: var(--urgent-600);
-  --red-soft: var(--urgent-50);
-  --green: var(--success-600);
-  --green-soft: var(--success-50);
-  --shadow: var(--sh-1);
-}
-/* 页面自带横幅：默认主题保持原色，切换后随主题走 */
+/* ---------- 当地医保政策导入（新增，不影响既有样式） ---------- */
+.pi-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 14px}
+.pi-tab{border:1px solid var(--line);background:var(--card);color:var(--ink2);border-radius:9px;padding:7px 13px;font-size:12.5px;font-weight:550;transition:.15s}
+.pi-tab:hover{border-color:var(--brand);color:var(--brand)}
+.pi-tab.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand);font-weight:650}
+.pi-panel{display:none}
+.pi-panel.active{display:block}
+.pi-file{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.pi-file input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+.pi-file>span{font-size:12px;color:var(--muted)}
+.pi-panel textarea{width:100%;min-height:108px;border:1px solid var(--line);background:#fffaf2;border-radius:10px;padding:10px 12px;color:var(--ink);font-size:12.5px;line-height:1.6;resize:vertical;outline:none;box-sizing:border-box}
+.pi-panel textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(154,90,49,.13);background:var(--card)}
+.pi-status{margin-top:12px;border-radius:10px;padding:9px 12px;font-size:12.5px;background:var(--blue-soft);border:1px solid #ecd9bb;color:#7a4a28;line-height:1.55}
+.pi-status.err{background:var(--red-soft);border-color:#e9cdc3;color:var(--red)}
+.pi-status.ok{background:var(--green-soft);border-color:#e6d3b3;color:var(--green)}
+.pi-meta{font-size:12px;color:var(--ink2);background:var(--blue-soft);border:1px solid #ecd9bb;border-radius:10px;padding:9px 12px;margin-bottom:10px;line-height:1.75}
+.pi-meta b{color:var(--ink)}
+#piRows input[type=number],#piRows input[type=text]{padding:5px 8px;min-height:32px;font-size:12.5px}
+#piRows textarea{width:100%;min-height:56px;font-size:11.5px;padding:6px 8px;line-height:1.45;font-family:ui-monospace,Menlo,Consolas,monospace}
+.pi-src{font-size:11.5px;color:var(--muted);line-height:1.5;word-break:break-all}
+.pi-src.none{font-style:italic}
+.pi-src.warn{color:#9a5b23}
+.pi-region-search{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pi-region-search input{flex:1;min-width:220px}
+.pi-region-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:10px;margin-top:12px}
+.pi-region-item{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fffaf2;min-width:0}
+.pi-region-item h4{margin:0 0 4px;font-size:13.5px;color:var(--ink);font-weight:650}
+.pi-region-item .pi-reg-meta{font-size:11.5px;color:var(--muted);line-height:1.6;min-height:36px}
+.pi-region-item .btn-row{margin-top:9px}
+.pi-region-item a{font-size:11.5px}
+.pi-empty{font-size:12.5px;color:var(--muted);padding:16px;text-align:center;border:1px dashed var(--line);border-radius:12px;line-height:1.7}
+.pi-scope{font-size:12px;color:var(--ink2);background:var(--blue-soft);border:1px solid #ecd9bb;border-radius:10px;padding:9px 12px;line-height:1.7;margin-bottom:4px}
 </style>
 </head>
 <body>
 
 <div id="site-topbar"></div>
 
-<div class="calc-head">
+<div class="topbar">
   <div class="wrap">
     <div class="brandline">
       <div class="logo">
@@ -477,6 +481,79 @@ body.modal-open{overflow:hidden}
 
     <div class="pane" data-pane="3">
     <div class="pane-meta">分区 03 / 06 · 按参保地政策填写起付线、比例与分段</div>
+
+    <!-- ===== 新增：导入当地医保政策 ===== -->
+    <div class="card" id="piCard">
+      <div class="card-h"><span class="step">导</span><h2>导入当地医保政策</h2></div>
+      <p class="card-desc">输入参保地即可一键导入当地政策，也可用 AI 解析文件或 JSON 模板。替代下方「演示参数」预设；<b>所有参数需人工核对后才生效</b>，工具不会自动采信未写明的数值。</p>
+
+      <div class="pi-tabs">
+        <button type="button" class="pi-tab active" data-pi-tab="region">按地区导入</button>
+        <button type="button" class="pi-tab" data-pi-tab="ai">AI 解析政策文件</button>
+        <button type="button" class="pi-tab" data-pi-tab="json">JSON 模板导入</button>
+      </div>
+
+      <div class="pi-panel active" data-pi-panel="region">
+        <div class="pi-scope" id="piRegionScope">正在加载地区政策库…</div>
+        <div class="pi-region-search">
+          <input type="text" id="piRegionInput" placeholder="输入参保地，如 北京 / 上海 / Guangzhou…">
+          <button type="button" class="btn primary" id="piRegionSearch">搜索</button>
+          <button type="button" class="btn" id="piRegionAll">全部地区</button>
+        </div>
+        <div id="piRegionList" class="pi-region-list"></div>
+        <div class="hint">地区库收录的是按公开文件简化的「职工医保 · 三级医院 · 住院 · 在职」口径，仅供估算；退休、门诊、异地、二次住院等差异未纳入。未收录的城市请用 AI 解析或 JSON 模板导入当地政策。选择地区后仍需逐项核对才会生效。</div>
+      </div>
+
+      <div class="pi-panel" data-pi-panel="ai">
+        <div class="pi-file">
+          <input type="file" id="piFile" accept="image/*,.txt,.md,.pdf,.json">
+          <label for="piFile" class="btn">选择政策文件</label>
+          <span id="piFileName">未选择文件</span>
+        </div>
+        <textarea id="piText" placeholder="或直接粘贴当地医保政策原文（例如：起付线 800 元，起付线以上报销 85%，年度最高支付限额 30 万元…）"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="piParse">用 AI 提取参数</button>
+          <button type="button" class="btn" id="piClearText">清空</button>
+        </div>
+        <div class="hint">支持政策截图 / 照片（PNG、JPG）、TXT、MD、PDF（提取文字）。政策文字会发送至本工具配置的服务端 AI 接口解析，请勿粘贴含个人身份信息的内容。PDF 若为扫描件，请改为上传页面截图。</div>
+      </div>
+
+      <div class="pi-panel" data-pi-panel="json">
+        <div class="pi-file">
+          <input type="file" id="piJsonFile" accept=".json,application/json">
+          <label for="piJsonFile" class="btn">选择 .json 文件</label>
+          <span id="piJsonName">未选择文件</span>
+        </div>
+        <textarea id="piJson" placeholder="或粘贴政策参数 JSON…"></textarea>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="piCheckJson">校验并预览</button>
+          <button type="button" class="btn" id="piDownloadTpl">下载空白模板</button>
+          <button type="button" class="btn" id="piLoadExample">载入格式示例</button>
+        </div>
+        <div class="hint">模板只定义字段格式，不含任何真实政策数据；示例文件里的数值全部为演示假设值，<b>非任何地区真实政策</b>。这条路径不调用 AI，结果完全确定。</div>
+      </div>
+
+      <div id="piStatus" class="pi-status" style="display:none"></div>
+
+      <div id="piPreview" style="display:none">
+        <div class="sect-title">参数预览 · 请逐项核对</div>
+        <div id="piMeta" class="pi-meta"></div>
+        <div id="piWarn" class="inline-note warn" style="display:none"></div>
+        <div class="tbl-scroll">
+          <table class="tbl-seg">
+            <thead><tr><th style="width:190px">参数</th><th style="width:230px">导入值（可修改）</th><th>原文依据 / 说明</th></tr></thead>
+            <tbody id="piRows"></tbody>
+          </table>
+        </div>
+        <div id="piMissing" class="hint"></div>
+        <div class="btn-row">
+          <button type="button" class="btn primary" id="piApply">应用到当前测算</button>
+          <button type="button" class="btn" id="piCancel">取消</button>
+        </div>
+        <div class="hint">仅上表列出的参数会被覆盖；政策中未提及的参数保持当前值不变。导入结果仅供估算参考，实际待遇以参保地医保局文件与结算单为准。</div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-h"><span class="step">3</span><h2>基本医保政策参数</h2></div>
       <p class="card-desc">请按<b>参保地</b>对应医院等级、对应待遇（住院 / 门诊）的标准填写。跨省异地就医执行「就医地目录、参保地政策」。</p>
@@ -672,7 +749,7 @@ body.modal-open{overflow:hidden}
 
 <div class="footer">
   急救医疗费用与医保报销测算工具 · 纯前端本地运算，所有输入仅保存在当前浏览器页面，不会上传或写入任何服务器<br>
-  相关工具：<a href="scan.html">急救费用拍照识别与报销方案</a> · 图片识别功能会将所选图片发送至视觉模型接口 · <a href="index.html">返回导航首页</a><br>
+  相关工具：<a href="scan.html">急救费用拍照识别与报销方案</a> · 图片识别功能会将所选图片发送至混元接口 · <a href="index.html">返回导航首页</a><br>
   政策依据参考：国家医保局 财政部《关于进一步做好基本医疗保险跨省异地就医直接结算工作的通知》（医保发〔2022〕22号）及公开政策解读；各地具体待遇以参保地医保部门发布为准
 </div>
 </div>
@@ -1304,6 +1381,411 @@ function exportCSV(){
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
 }
+
+/* ================= 当地医保政策导入 ================= */
+var PI_LABELS = {
+  deductible:'起付线（元）', prepayRate:'乙类先自付比例（%）', ceiling:'年度最高支付限额（元）',
+  rateAdjust:'比例调整（百分点）', retireBonus:'退休 / 身份加成（百分点）', deductibleUplift:'起付线上浮（%）',
+  segments:'分段报销比例', critical:'大病保险 / 大额补助', rescue:'医疗救助'
+};
+var PI_NUMERIC = { deductible:1, prepayRate:1, ceiling:1, rateAdjust:1, retireBonus:1, deductibleUplift:1 };
+var PI_ORDER = ['deductible','prepayRate','ceiling','rateAdjust','retireBonus','deductibleUplift','segments','critical','rescue'];
+var PI_TEMPLATE = JSON.stringify({
+  "_说明": "当地医保政策导入模板。把医保局正式文件中的数值填入 policy 下对应字段；保持 null 的字段在导入时不会被覆盖。本文件只定义格式，不含任何真实政策数据。",
+  "_字段说明": {
+    "deductible": "起付线，单位元",
+    "prepayRate": "乙类先自付比例，0-100 的数字",
+    "ceiling": "基本医保年度最高支付限额，单位元；null 表示不限",
+    "segments": "数组 [{\"cap\":30000,\"rate\":85},{\"cap\":null,\"rate\":92}]；cap 为累计可报基数上限（元），最后一段 null 表示「以上全部」",
+    "critical": "对象 {\"enabled\":true,\"deductible\":15000,\"rate\":60,\"highStart\":50000,\"highRate\":70,\"ceiling\":400000}",
+    "rescue": "对象 {\"enabled\":false,\"rate\":70,\"ceiling\":null}"
+  },
+  "_注意": "本年已累计数据（usedDeductible / usedBasicReimburse / *.used）不属于政策参数，请勿写入。",
+  "meta": { "region":"", "insuranceType":"", "hospitalLevel":"", "visitType":"", "year":"", "source":"", "note":"" },
+  "policy": { "deductible":null, "prepayRate":null, "ceiling":null, "rateAdjust":null, "retireBonus":null, "deductibleUplift":null, "segments":null, "critical":null, "rescue":null }
+}, null, 2);
+
+var piResult = null, piImage = null;
+var PI_API_BASE = (location.hostname && location.hostname.indexOf('workbuddy.host') < 0 &&
+                   location.hostname !== 'localhost' && location.hostname !== '127.0.0.1')
+  ? 'https://emergency-med-calc.app.workbuddy.host' : '';
+function piUrl(p){
+  if (!PI_API_BASE) return p;
+  return PI_API_BASE + p + (p.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=OXMKYNFLIT';
+}
+
+function piStatus(msg, kind){
+  var el = $('#piStatus');
+  el.className = 'pi-status' + (kind ? ' ' + kind : '');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+function piHideStatus(){ $('#piStatus').style.display = 'none'; }
+function piSetTab(name){
+  $$('.pi-tab').forEach(function(b){ b.classList.toggle('active', b.getAttribute('data-pi-tab') === name); });
+  $$('.pi-panel').forEach(function(p){ p.classList.toggle('active', p.getAttribute('data-pi-panel') === name); });
+  piHideStatus();
+}
+function piReadText(file){
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){ resolve(String(fr.result || '')); };
+    fr.onerror = function(){ reject(new Error('文件读取失败')); };
+    fr.readAsText(file, 'utf-8');
+  });
+}
+function piReadDataUrl(file){
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){ resolve(String(fr.result || '')); };
+    fr.onerror = function(){ reject(new Error('文件读取失败')); };
+    fr.readAsDataURL(file);
+  });
+}
+function piReadArrayBuffer(file){
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){ resolve(fr.result); };
+    fr.onerror = function(){ reject(new Error('文件读取失败')); };
+    fr.readAsArrayBuffer(file);
+  });
+}
+function piLoadPdfJs(){
+  if (window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+  return new Promise(function(resolve, reject){
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+    s.onload = function(){
+      var lib = window.pdfjsLib;
+      if (!lib) return reject(new Error('PDF 解析组件加载失败'));
+      lib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      resolve(lib);
+    };
+    s.onerror = function(){ reject(new Error('无法加载 PDF 解析组件（需要联网），请改为上传页面截图或复制文字粘贴')); };
+    document.head.appendChild(s);
+  });
+}
+async function piPdfToText(file){
+  var lib = await piLoadPdfJs();
+  var buf = await piReadArrayBuffer(file);
+  var pdf = await lib.getDocument({ data: buf }).promise;
+  var pages = Math.min(pdf.numPages || 1, 20), out = [];
+  for (var i = 1; i <= pages; i++){
+    var page = await pdf.getPage(i);
+    var tc = await page.getTextContent();
+    out.push((tc.items || []).map(function(x){ return x.str || ''; }).join(' '));
+  }
+  return out.join('\n').slice(0, 20000);
+}
+async function piHandleFile(file){
+  if (!file) return;
+  var name = String(file.name || '').toLowerCase();
+  $('#piFileName').textContent = file.name + '（' + Math.round(file.size / 1024) + ' KB）';
+  piImage = null;
+  try {
+    if (/^image\//.test(file.type) || /\.(png|jpe?g|webp|gif)$/.test(name)) {
+      piImage = await piReadDataUrl(file);
+      $('#piText').value = '';
+      piStatus('已载入图片「' + file.name + '」，点击「用 AI 提取参数」开始识别。', 'ok');
+    } else if (/\.pdf$/.test(name)) {
+      piStatus('正在提取 PDF 文字…');
+      var txt = await piPdfToText(file);
+      if (!txt || txt.replace(/\s/g, '').length < 20) {
+        piStatus('该 PDF 可能是扫描件，未提取到文字。请上传页面截图，或复制政策文字粘贴到文本框。', 'err');
+      } else {
+        $('#piText').value = txt;
+        piStatus('已从 PDF 提取 ' + txt.length + ' 字，请核对后点击「用 AI 提取参数」。', 'ok');
+      }
+    } else if (/\.json$/.test(name)) {
+      var j = await piReadText(file);
+      piSetTab('json');
+      $('#piJson').value = j;
+      $('#piJsonName').textContent = file.name;
+      piStatus('检测到 JSON 文件，已切换到模板导入并填入内容，点击「校验并预览」。', 'ok');
+    } else {
+      var t = await piReadText(file);
+      $('#piText').value = t.slice(0, 20000);
+      piStatus('已载入文本 ' + t.length + ' 字，请核对后点击「用 AI 提取参数」。', 'ok');
+    }
+  } catch (e) {
+    piStatus('文件处理失败：' + (e && e.message ? e.message : e), 'err');
+  }
+}
+function piPost(path, payload){
+  return fetch(piUrl(path), {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload)
+  }).then(function(r){
+    return r.text().then(function(t){
+      var j = null;
+      try { j = JSON.parse(t); } catch (e) { /* 非 JSON 响应 */ }
+      if (!r.ok || (j && j.ok === false)) {
+        throw new Error((j && (j.error || j.message)) || ('HTTP ' + r.status));
+      }
+      return j;
+    });
+  });
+}
+function piRender(res){
+  piResult = res;
+  var p = res.policy || {}, ev = res.evidence || {};
+  var isTpl = res.source === 'json-template' || res.source === 'region-library';
+  var noSrcText = res.source === 'region-library'
+    ? '地区政策库整理，无逐条原文依据；请点上方官方来源核对'
+    : (isTpl ? '模板导入，无原文依据；请以政策文件核对' : '模型未给出原文依据，请务必核实');
+  var rows = '';
+  PI_ORDER.forEach(function(k){
+    if (!(k in p)) return;
+    var val = p[k];
+    var control = PI_NUMERIC[k]
+      ? '<input type="number" step="any" data-pi-k="' + k + '" value="' + esc(val) + '">'
+      : '<textarea data-pi-k="' + k + '">' + esc(JSON.stringify(val, null, 1)) + '</textarea>';
+    var src = ev[k] || '';
+    var srcHtml = src
+      ? '<div class="pi-src">' + esc(src) + '</div>'
+      : '<div class="pi-src none">' + esc(noSrcText) + '</div>';
+    rows += '<tr><td>' + esc(PI_LABELS[k]) + '</td><td>' + control + '</td><td>' + srcHtml + '</td></tr>';
+  });
+  $('#piRows').innerHTML = rows || '<tr><td colspan="3">没有可导入的参数</td></tr>';
+
+  var m = res.meta || {}, bits = [];
+  [['地区',m.region],['参保类型',m.insuranceType],['医院等级',m.hospitalLevel],['待遇',m.visitType],
+   ['年份',m.year],['文件来源',m.source],['说明',m.note]].forEach(function(pair){
+    if (pair[1]) bits.push('<b>' + esc(pair[0]) + '：</b>' + esc(pair[1]));
+  });
+  if (m.sourceUrl) bits.push('<a href="' + esc(m.sourceUrl) + '" target="_blank" rel="noopener">查看官方来源 ↗</a>');
+  $('#piMeta').innerHTML = bits.length ? bits.join('　·　')
+    : '<b>来源：</b>' + (res.source === 'region-library' ? '地区政策库'
+        : (isTpl ? '本地 JSON 模板' : 'AI 解析（未提供政策出处）'));
+
+  var warns = (res.warnings || []).slice();
+  if (!isTpl) warns.unshift('以下内容由 AI 从政策文件抽取，可能存在识别误差，请逐项与原文核对后再应用。');
+  var w = $('#piWarn');
+  w.innerHTML = warns.length ? '<b>请核对：</b>' + warns.map(esc).join('<br>') : '';
+  w.style.display = warns.length ? 'block' : 'none';
+
+  var miss = res.missing || [];
+  $('#piMissing').textContent = miss.length
+    ? '政策中未提及、将保持当前值不变的参数：' + miss.join('、')
+    : '所有政策参数均已提供。';
+  $('#piPreview').style.display = 'block';
+  try { $('#piPreview').scrollIntoView({ behavior:'smooth', block:'nearest' }); } catch (e) { /* 老浏览器忽略 */ }
+}
+function piApply(){
+  if (!piResult) return;
+  var patch = {}, bad = [];
+  $$('[data-pi-k]', $('#piRows')).forEach(function(el){
+    var k = el.getAttribute('data-pi-k'), raw = String(el.value || '').trim();
+    if (PI_NUMERIC[k]) {
+      if (raw === '') return;
+      var n = Number(raw);
+      if (!isFinite(n)) { bad.push(PI_LABELS[k] + ' 不是有效数字'); return; }
+      patch[k] = n;
+    } else {
+      if (!raw) return;
+      try { patch[k] = JSON.parse(raw); }
+      catch (e) { bad.push(PI_LABELS[k] + ' 的 JSON 格式不正确'); }
+    }
+  });
+  if (bad.length) { piStatus('无法应用：' + bad.join('；'), 'err'); return; }
+  if (!Object.keys(patch).length) { piStatus('没有可应用的参数。', 'err'); return; }
+
+  Object.keys(patch).forEach(function(k){
+    var v = patch[k];
+    if (k === 'critical') state.critical = Object.assign({}, state.critical, v);   // 保留本年已报销等个人数据
+    else if (k === 'rescue') state.rescue = Object.assign({}, state.rescue, v);
+    else if (k === 'segments') state.segments = v;
+    else state[k] = v;
+  });
+  var m = piResult.meta || {};
+  state.policySource = m.region || m.source || '导入的当地政策';  // 仅作标记，不参与测算
+
+  syncInputs(); renderSegments(); recalc();
+  piStatus('已应用 ' + Object.keys(patch).length + ' 项政策参数，测算结果已重新计算，请再核对一遍。', 'ok');
+  $('#piPreview').style.display = 'none';
+  piResult = null;
+  feedback('已导入当地医保政策参数，结果已重算。', false);
+}
+
+$$('.pi-tab').forEach(function(b){
+  b.addEventListener('click', function(){ piSetTab(b.getAttribute('data-pi-tab')); });
+});
+$('#piFile').addEventListener('change', function(e){
+  piHandleFile(e.target.files && e.target.files[0]); e.target.value = '';
+});
+$('#piJsonFile').addEventListener('change', async function(e){
+  var f = e.target.files && e.target.files[0];
+  if (f) {
+    try {
+      $('#piJson').value = await piReadText(f);
+      $('#piJsonName').textContent = f.name;
+      piStatus('已载入 ' + f.name + '，点击「校验并预览」。', 'ok');
+    } catch (err) { piStatus('读取失败：' + err.message, 'err'); }
+  }
+  e.target.value = '';
+});
+$('#piClearText').addEventListener('click', function(){
+  $('#piText').value = ''; piImage = null; $('#piFileName').textContent = '未选择文件'; piHideStatus();
+});
+$('#piParse').addEventListener('click', async function(){
+  var text = $('#piText').value.trim();
+  if (!piImage && !text) { piStatus('请先上传政策文件，或粘贴政策原文。', 'err'); return; }
+  var btn = this; btn.disabled = true; btn.textContent = '正在解析…';
+  piStatus('正在用 AI 提取政策参数，请稍候…');
+  try {
+    var payload = piImage ? { mode:'image', image:piImage } : { mode:'text', text:text };
+    var res = await piPost('/api/policy-parse', payload);
+    piRender(res);
+    piStatus('解析完成：提取到 ' + Object.keys(res.policy || {}).length + ' 项参数，请在下方逐项核对后再应用。', 'ok');
+  } catch (err) {
+    piStatus('解析失败：' + (err && err.message ? err.message : err), 'err');
+  } finally {
+    btn.disabled = false; btn.textContent = '用 AI 提取参数';
+  }
+});
+$('#piCheckJson').addEventListener('click', async function(){
+  var raw = $('#piJson').value.trim();
+  if (!raw) { piStatus('请先选择 .json 文件或粘贴 JSON 内容。', 'err'); return; }
+  var obj;
+  try { obj = JSON.parse(raw); } catch (e) { piStatus('JSON 格式错误：' + e.message, 'err'); return; }
+  var btn = this; btn.disabled = true; btn.textContent = '正在校验…';
+  try {
+    var res = await piPost('/api/policy-template', { template: obj });
+    piRender(res);
+    piStatus('校验通过：' + Object.keys(res.policy || {}).length + ' 项参数，请核对后应用。', 'ok');
+  } catch (err) {
+    piStatus('校验失败：' + (err && err.message ? err.message : err), 'err');
+  } finally { btn.disabled = false; btn.textContent = '校验并预览'; }
+});
+$('#piDownloadTpl').addEventListener('click', function(){
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([PI_TEMPLATE], { type:'application/json;charset=utf-8' }));
+  a.download = '当地医保政策-导入模板.json';
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
+  piStatus('已下载空白模板，填好数值后保存为 .json 再上传即可。', 'ok');
+});
+$('#piLoadExample').addEventListener('click', async function(){
+  try {
+    var r = await fetch(piUrl('/policy-example.json'));
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    $('#piJson').value = await r.text();
+    piStatus('已载入格式示例（数值均为演示假设值，非真实政策），仅用于熟悉字段结构。', 'ok');
+  } catch (e) {
+    piStatus('示例载入失败，可点击「下载空白模板」查看字段说明。', 'err');
+  }
+});
+/* ---- 按地区导入：地区政策库 ---- */
+var piRegionsCache = null, piRegionsMeta = null;
+function piLoadRegions(){
+  if (piRegionsCache) return Promise.resolve(piRegionsCache);
+  // 优先读取云端可变配置（后台编辑后刷新即生效），失败自动回退内置政策库
+  return fetch(piUrl('/api/site-config')).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(j){
+    var d = (j && j.ok && j.data && Array.isArray(j.data.regions) && j.data.regions.length) ? j.data : null;
+    if (!d) throw new Error('云端暂无配置');
+    return { regions: d.regions, meta: d.meta || {} };
+  }).catch(function(){
+    return fetch(piUrl('/policy-regions.json')).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(j){
+      if (!j || !Array.isArray(j.regions)) throw new Error('地区政策库格式错误');
+      return { regions: j.regions, meta: j.meta || {} };
+    });
+  }).then(function(bundle){
+    piRegionsCache = bundle.regions;
+    piRegionsMeta = bundle.meta;
+    $('#piRegionScope').innerHTML = '<b>统一口径：</b>' + esc(piRegionsMeta.scope || '') +
+      (piRegionsMeta.version ? '　<b>版本：</b>' + esc(piRegionsMeta.version) : '');
+    return piRegionsCache;
+  });
+}
+function piRegionCard(r){
+  var p = r.policy || {}, bits = [];
+  if (p.deductible !== null && p.deductible !== undefined) bits.push('起付 ' + p.deductible + ' 元');
+  if (Array.isArray(p.segments) && p.segments.length) {
+    bits.push(p.segments.map(function(s){
+      return (s.cap === null ? '以上' : s.cap + ' 内') + ' ' + s.rate + '%';
+    }).join(' / '));
+  }
+  if (p.ceiling !== null && p.ceiling !== undefined && p.ceiling !== '') bits.push('封顶 ' + p.ceiling + ' 元');
+  return '<div class="pi-region-item" data-region-id="' + esc(r.id) + '">' +
+    '<h4>' + esc(r.name) + '</h4>' +
+    '<div class="pi-reg-meta">' + esc(r.insuranceType || '') + ' · ' + esc(r.hospitalLevel || '') +
+      ' · ' + esc(r.visitType || '') + '<br>' + esc(bits.join('　')) + '</div>' +
+    '<div class="btn-row">' +
+      '<button type="button" class="btn primary pi-region-import">导入此政策</button>' +
+      (r.source && r.source.url ? '<a href="' + esc(r.source.url) + '" target="_blank" rel="noopener">官方来源 ↗</a>' : '') +
+    '</div></div>';
+}
+function piRenderRegions(list){
+  var host = $('#piRegionList');
+  if (!list.length) {
+    host.innerHTML = '<div class="pi-empty">没有找到匹配的地区。<br>可试试城市名、拼音或简称；仍找不到请用「AI 解析」或「JSON 模板」导入当地政策。</div>';
+    return;
+  }
+  host.innerHTML = list.map(piRegionCard).join('');
+}
+function piSearchRegions(){
+  function filter(k){
+    if (!k) return piRegionsCache || [];
+    return (piRegionsCache || []).filter(function(r){
+      var hay = [r.name, r.id].concat(r.aliases || []).join(' ').toLowerCase();
+      return hay.indexOf(k) >= 0;
+    });
+  }
+  var kw = String($('#piRegionInput').value || '').trim().toLowerCase();
+  if (!piRegionsCache) {
+    piLoadRegions().then(function(){ piRenderRegions(filter(kw)); })
+      .catch(function(e){ piStatus('地区库加载失败：' + e.message, 'err'); });
+    return;
+  }
+  piRenderRegions(filter(kw));
+}
+function piImportRegion(id){
+  var r = (piRegionsCache || []).filter(function(x){ return x.id === id; })[0];
+  if (!r) return;
+  var p = r.policy || {};
+  var present = Object.keys(p).filter(function(k){
+    return p[k] !== null && p[k] !== undefined && p[k] !== '';
+  });
+  var patch = {};
+  present.forEach(function(k){ patch[k] = p[k]; });
+  var res = {
+    ok: true, policy: patch, evidence: {},
+    meta: {
+      region: r.name, insuranceType: r.insuranceType || '', hospitalLevel: r.hospitalLevel || '',
+      visitType: r.visitType || '', year: r.year || '',
+      source: (r.source && r.source.title) || '', sourceUrl: (r.source && r.source.url) || '',
+      note: r.notes || ''
+    },
+    missing: PI_ORDER.filter(function(k){ return present.indexOf(k) < 0; }).map(function(k){ return PI_LABELS[k]; }),
+    warnings: [], source: 'region-library'
+  };
+  res.warnings.push('已选择「' + r.name + '」政策库参数。' +
+    ((piRegionsMeta && piRegionsMeta.disclaimer) || ''));
+  piRender(res);
+  piStatus('已选择「' + r.name + '」，请在下方逐项核对后再点击「应用到当前测算」。', 'ok');
+}
+$('#piRegionSearch').addEventListener('click', piSearchRegions);
+$('#piRegionInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') piSearchRegions(); });
+$('#piRegionAll').addEventListener('click', function(){ $('#piRegionInput').value = ''; piSearchRegions(); });
+$('#piRegionList').addEventListener('click', function(e){
+  var btn = e.target.closest('.pi-region-import');
+  if (!btn) return;
+  var item = btn.closest('.pi-region-item');
+  if (item) piImportRegion(item.getAttribute('data-region-id'));
+});
+piLoadRegions().then(function(){ piRenderRegions(piRegionsCache); }).catch(function(e){
+  $('#piRegionScope').textContent = '地区政策库加载失败：' + e.message;
+});
+
+$('#piApply').addEventListener('click', piApply);
+$('#piCancel').addEventListener('click', function(){
+  $('#piPreview').style.display = 'none'; piResult = null; piHideStatus();
+});
 
 /* ---------- boot ---------- */
 renderItems();

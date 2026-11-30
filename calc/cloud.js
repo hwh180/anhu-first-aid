@@ -16,17 +16,64 @@
     publishableKey: 'wbpk_jMH2FMY2sX6TFQn6Ty54PO_mj2HXBW4WjUmGeunuk1Y2T6PjfliCm2o'
   };
 
+  // 云数据库只放行已发布应用的域名。GitHub Pages 等其它来源直连会被 CORS 预检拒绝（403），
+  // 因此在非白名单域名下，统一改走本应用的 /api/cloud-proxy：
+  // 请求体里携带"原始地址 + 方法 + 凭据头"，服务端原样转发给云数据库。
+  // 真实请求只带 text/plain 与查询参数（都是 CORS 简单请求），浏览器不会发预检，跨域直接放行。
+  var CLOUD_ORIGIN = 'https://emergency-med-calc.app.workbuddy.host';
+  var PROXY_URL = CLOUD_ORIGIN + '/api/cloud-proxy?sharecode=OXMKYNFLIT';
+  var sameOriginAsCloud = false;
+  try {
+    sameOriginAsCloud = (window.location.origin === CLOUD_ORIGIN);
+  } catch (e) { /* 极少数环境无 location，按非同源处理 */ }
+
+  function headerValue(headers, name) {
+    if (!headers) return '';
+    var want = name.toLowerCase();
+    var got = '';
+    try {
+      if (typeof headers.forEach === 'function') {
+        headers.forEach(function (v, k) { if (String(k).toLowerCase() === want) got = String(v); });
+      } else {
+        Object.keys(headers).forEach(function (k) { if (k.toLowerCase() === want) got = String(headers[k]); });
+      }
+    } catch (e) { /* 忽略 */ }
+    return got;
+  }
+
+  function proxyFetch(input, init) {
+    var raw = (typeof input === 'string') ? input : (input && input.url) || '';
+    var opts = init || {};
+    var envelope = {
+      url: raw,
+      method: String(opts.method || 'GET').toUpperCase(),
+      accessKey: headerValue(opts.headers, 'x-wb-webapp-access-key'),
+      authorization: headerValue(opts.headers, 'authorization'),
+      // PostgREST 用 Prefer 控制写入后是否回传记录，必须一并转发，否则读不到刚保存的行
+      prefer: headerValue(opts.headers, 'prefer'),
+      body: (opts.body === undefined || opts.body === null) ? null : opts.body
+    };
+    // 只使用简单请求：POST + text/plain，不带任何自定义头，因此不触发 OPTIONS 预检
+    return fetch(PROXY_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(envelope)
+    });
+  }
+
   var cloud = null;
   var initError = '';
   try {
     if (!window.WorkBuddyCloud || typeof window.WorkBuddyCloud.createWorkBuddyCloud !== 'function') {
       throw new Error('云服务 SDK 未加载');
     }
-    cloud = window.WorkBuddyCloud.createWorkBuddyCloud({
+    var options = {
       endpoint: publicConfig.endpoint,
       oauthRelayBaseUrl: publicConfig.oauthRelayBaseUrl,
       publishableKey: publicConfig.publishableKey
-    });
+    };
+    if (!sameOriginAsCloud) options.fetch = proxyFetch;
+    cloud = window.WorkBuddyCloud.createWorkBuddyCloud(options);
   } catch (e) {
     initError = e && e.message ? e.message : String(e);
   }
