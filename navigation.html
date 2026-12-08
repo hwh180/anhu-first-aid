@@ -7,6 +7,7 @@
 <meta name="description" content="现在在哪、什么情况、该去哪一家、怎么去要多久，以及到了之后怎么走。">
 <script src="js/theme.js"></script>
 <link rel="stylesheet" href="nav/assets/theme.css">
+<link rel="stylesheet" href="assets/site-header.css?v=20261208d">
 <style>
 /* ============================================================
    navigation.html 本页私有布局
@@ -15,14 +16,18 @@
    全部类名以 nav- 开头；建议组长评审后决定哪些沉淀回 theme.css
    ============================================================ */
 
-.nav-page-head { padding: var(--sp-8) 0 var(--sp-4); }
+.nav-page-head { padding: var(--sp-6) 0 0; }
+/* 页头与功能块之间原本是「页头下边距 + 区块上边距」两层叠加，压成一层 */
+.nav-page-head + .section-sm { padding-top: var(--sp-6); }
 .nav-page-head h1 { margin: 0 0 var(--sp-3); letter-spacing: .01em; }
 .nav-page-head .eyebrow { display: block; margin-bottom: var(--sp-2); }
 .nav-page-head .alert { margin-top: 0; }
 .nav-urgent { color: var(--urgent-600); font-weight: 700; }
 
 /* ---------- 地图（页面第一个功能块） ---------- */
-.nav-map-card { border-radius: var(--r-lg); overflow: hidden; }
+/* position: relative 必须有：右下角「放大查看」是卡内绝对定位元素，
+   少了它会跑到视口右下角，浮在内容上面 */
+.nav-map-card { position: relative; border-radius: var(--r-lg); overflow: hidden; }
 .nav-map-head { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; padding: var(--sp-4) var(--sp-6) var(--sp-4); }
 .nav-map-title { font-size: 15px; font-weight: 600; margin: 0; }
 .nav-map-sub { font-size: 12.5px; color: var(--ink-700); margin-top: 3px; }
@@ -248,11 +253,95 @@
 .amap-logo, .amap-copyright { display: none !important; }
 .nav-big-stage img { transform-origin: center center; }
 
+/* ---------------- 地图独立栏 ----------------
+   地图不再属于第 1 步：桌面 sticky 常驻右侧，切到任何一步都能对照；
+   手机屏幕放不下两列，只在第 1 步原位显示，其余步骤用右下角「地图」按钮开全屏。 */
+.nav-split { display: block; }
+.nav-side { margin-top: var(--sp-4); }
+.nav-map-fab { display: none; }
+
+@media (min-width: 901px) {
+  body.nav-step-on .nav-split {
+    display: grid;
+    /* 地图在左（384px 固定），内容在右自适应 */
+    grid-template-columns: 384px minmax(0, 1fr);
+    column-gap: var(--sp-6);
+    align-items: start;
+  }
+  body.nav-step-on .nav-side { grid-column: 1; grid-row: 1; }
+  body.nav-step-on .nav-main { grid-column: 2; grid-row: 1; min-width: 0; }
+  body.nav-step-on .nav-side {
+    margin-top: 0; position: sticky; align-self: start;
+    /* 顶栏 + 吸顶步骤条 = 地图栏停靠位置，跟顶部整块高度联动 */
+    top: calc(var(--header-h, 68px) + 76px);
+  }
+  body.nav-step-on .nav-side .nav-map-view { height: clamp(300px, 38vh, 430px); }
+  body.nav-step-on .nav-side .nav-map-head { padding: var(--sp-4) var(--sp-4) 0; }
+  body.nav-step-on .nav-side .nav-map-sub { display: none; }
+  body.nav-step-on .nav-side .nav-map-title { font-size: 14px; }
+  body.nav-step-on .nav-side .nav-map-foot { padding: var(--sp-3) var(--sp-4) var(--sp-4); }
+  body.nav-step-on .nav-side .nav-map-status { margin-top: 6px; }
+}
+
+@media (max-width: 900px) {
+  body.nav-step-on .nav-split { display: flex; flex-direction: column; gap: var(--sp-4); }
+  /* 窄屏也让地图常驻：排在内容前、贴顶栏吸顶，任何步骤、滚到哪都看得见 */
+  body.nav-step-on .nav-side {
+    order: -1; margin-top: 0;
+    position: sticky; top: calc(var(--header-h, 68px) + 8px); z-index: 20;
+  }
+  body.nav-step-on .nav-side .nav-map-view { height: 168px; }
+  body.nav-step-on .nav-side .nav-map-head { padding: 10px 14px 8px; gap: 8px; }
+  body.nav-step-on .nav-side .nav-map-title { font-size: 13.5px; }
+  body.nav-step-on .nav-side .nav-map-sub { display: none; }
+  body.nav-step-on .nav-side .nav-map-foot { display: none; }
+  /* 窄屏卡片矮，卡内「放大查看」会压住地图水印：隐藏它，用头上的「放大地图」和底部条「地图」 */
+  body.nav-step-on .nav-side .nav-map-open { display: none; }
+  /* 横条高度写死后，图片/SVG 都撑满，别在底部留一条底色 */
+  body.nav-step-on .nav-side .nav-map-view > * {
+    display: block; width: 100%; height: 100%; object-fit: cover;
+  }
+  /* 手机：地图按钮放进底部操作条（不压在内容上）；第 1 步本来就有地图，隐藏 */
+  .nav-stepnav .nav-map-fab {
+    flex: none; display: inline-flex; align-items: center; gap: 5px;
+    padding: 8px 11px; border-radius: var(--r-pill);
+    background: var(--surface); border: 1px solid var(--line); color: var(--brand-700);
+    font-size: 12.5px; font-weight: 600;
+  }
+  .nav-stepnav .nav-map-fab:active { transform: scale(.97); }
+  body.nav-step-on[data-step="1"] .nav-stepnav .nav-map-fab { display: none; }
+
+}
+
+/* 分步模式：桌面与手机共用一套显隐规则（nav-step-on）；
+   手机专属的精简样式继续挂在 nav-steps-on 上，两个 class 互不干扰 */
+body.nav-step-on [data-nav-step]:not(.is-current) { display: none !important; }
+body.nav-step-on .nav-stage { grid-template-columns: 1fr; }
+
+/* 桌面步骤条：吸顶在一整块顶部（红条 + 顶栏，高度见 --header-h）下方，5 步横排；
+   底部「上一步 / 下一步」只在手机出现，这里不显示 */
+body.nav-step-on:not(.nav-steps-on) .nav-stepbar {
+  position: sticky; top: calc(var(--header-h, 68px) + 8px); z-index: 30;
+  padding: 8px; background: var(--surface);
+  border: 1px solid var(--line-soft); border-radius: var(--r);
+  box-shadow: var(--sh-1);
+}
+body.nav-step-on:not(.nav-steps-on) .nav-stepbar button {
+  flex: 1 1 0; padding: 10px 10px; font-size: 13px; border-radius: var(--r-sm);
+}
+body.nav-step-on:not(.nav-steps-on) .nav-stepbar button.is-on {
+  background: var(--brand-50); color: var(--brand-700);
+  box-shadow: inset 0 0 0 1px var(--brand-100);
+}
+/* 单步占满整行后，情况选项别挤成一条细缝：桌面固定 4 列，8 个选项正好两行 */
+body.nav-step-on:not(.nav-steps-on) .nav-choice-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 body.nav-steps-on { padding-bottom: 78px; }
 body.nav-steps-on [data-nav-step]:not(.is-current) { display: none !important; }
 .nav-stepbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: var(--sp-4); padding: 6px;
-  background: var(--brand-50); border: 1px solid var(--brand-100); border-radius: var(--r); }
-.nav-stepbar[hidden], .nav-stepnav[hidden] { display: none; }
+  background: var(--brand-50); border: 1px solid var(--brand-100); border-radius: var(--r); }.nav-stepbar[hidden], .nav-stepnav[hidden] { display: none; }
 .nav-stepbar button { flex: 1 1 68px; min-width: 0; padding: 9px 5px; border-radius: var(--r-sm);
   font-size: 11.5px; font-weight: 600; color: var(--ink-700); background: transparent; white-space: nowrap; }
 .nav-stepbar button.is-on { background: var(--surface); color: var(--brand-700); box-shadow: var(--sh-1); }
@@ -292,22 +381,15 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
 <!-- ===== 全站统一标签栏（由 js/site.js 注入，不属于本页原有内容） ===== -->
 <div id="site-topbar"></div>
 <style>
-  /* 本页自带的顶栏隐藏（代码原样保留，只是不显示）：它 5 项里有 4 项是 href="#" 空链接 */
-  body > header.topbar:not(:first-of-type) { display: none; }
+  /* 本页自带的旧顶栏隐藏（代码原样保留，只是不显示）：它 5 项里有 4 项是 href="#" 空链接。
+     注意：全站顶栏现在包在 .site-header 里，不再是 body 的直接子元素，
+     所以这里改成直接点名 body 下的 header.topbar，避免旧顶栏冒出来。 */
+  body > header.topbar { display: none; }
   /* 未定位时的「选所在区」按钮组（只作用于本模块结果区） */
   .nav-dist-pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 6px; }
   .nav-dist-pick .chip { cursor: pointer; border: 1px solid var(--line, #E4D8CB); background: #FFFDF8; padding: 7px 14px; border-radius: 999px; }
   .nav-dist-pick .chip:hover { border-color: var(--brand-500, #C47A48); color: var(--brand-700, #98562F); }
   .nav-dist-pick .chip.is-on { background: var(--brand-500, #C47A48); border-color: var(--brand-500, #C47A48); color: #fff; }
-  /* 只作用于全站这层顶栏：≤900px 时 keep 可见并可横滑（本页 theme.css 该断点会隐藏 .nav） */
-  @media (max-width: 900px) {
-    body > header.topbar:first-of-type .topbar-inner { gap: 10px; }
-    body > header.topbar:first-of-type .nav {
-      display: flex; margin-left: 0; gap: 2px; overflow-x: auto; scrollbar-width: none;
-    }
-    body > header.topbar:first-of-type .nav::-webkit-scrollbar { display: none; }
-    body > header.topbar:first-of-type .nav a { white-space: nowrap; }
-  }
 </style>
 <!-- ===== 以上为新增，页面原有内容从下面开始，未做任何改动 ===== -->
 
@@ -336,11 +418,7 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
 <main>
   <!-- 标题 + 红字安全提示（原大段 hero 与四步指示器已删除） -->
   <div class="container nav-page-head">
-    <span class="eyebrow">安护 · 急救通</span>
     <h1 class="h2">智能定位 · 就医导航</h1>
-    <div class="alert alert-urgent" role="note">
-      <span class="nav-urgent">紧急情况请立即拨打 120 求助！</span>
-    </div>
   </div>
 
   <div class="container section-sm">
@@ -348,30 +426,11 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
     <!-- 手机端分步导航占位：桌面端始终隐藏，由 nav-app.js 判定后填充 -->
     <div class="nav-stepbar" id="navStepBar" hidden aria-label="就医步骤"></div>
 
-    <!-- ① 地图：放在最前面 -->
-    <section class="card nav-map-card" data-nav-step="1" aria-labelledby="mapH">
-      <div class="nav-map-head">
-        <div>
-          <h2 class="nav-map-title" id="mapTitle">你在哪 · 附近医院在哪</h2>
-          <div class="nav-map-sub">双指可放大缩小、单指可拖动；点右下角打开完整地图。</div>
-        </div>
-        <button class="btn btn-soft btn-sm" id="btnMapExpand" type="button">放大地图</button>
-      </div>
-      <div class="nav-map-view" id="mapMini">
-        <!-- 由 nav-app.js 注入：静态图 / 位置关系示意图 -->
-      </div>
-      <button class="nav-map-open" id="btnMapExpand2" type="button" aria-label="放大地图">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 2H2v4M10 14h4v-4M2 2l5 5M14 14l-5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        放大查看
-      </button>
-      <div class="nav-map-foot">
-        <div class="nav-map-legend" id="mapLegend"></div>
-        <div class="nav-map-status" id="mapStatus"></div>
-      </div>
-    </section>
-
-    <!-- ② 左：现在在哪　右：现在什么情况 -->
-    <div class="nav-stage mt-6">
+    <!-- 步骤内容 + 独立地图栏：地图不属于任何一步，桌面常驻右侧，任何步骤都能看 -->
+    <div class="nav-split">
+    <div class="nav-main">
+    <!-- ① 现在在哪 / ② 现在什么情况 -->
+    <div class="nav-stage">
       <div class="nav-col" data-nav-step="1">
         <section class="card" aria-labelledby="locH">
           <div class="nav-panel-h"><span class="nav-idx">01</span><h2 class="h3" id="locH">现在在哪</h2></div>
@@ -512,10 +571,44 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
       <textarea class="nav-copy" id="shareText" readonly></textarea>
     </section>
 
+    </div><!-- /.nav-main -->
+
+    <!-- 地图独立栏：脱离步骤控制，桌面 sticky 常驻右侧（任何步骤都能看）；
+         手机只在第 1 步出现，其余步骤用右下角「地图」按钮打开全屏 -->
+    <aside class="nav-side" aria-label="地图">
+    <section class="card nav-map-card" aria-labelledby="mapH">
+      <div class="nav-map-head">
+        <div>
+          <h2 class="nav-map-title" id="mapTitle">你在哪 · 附近医院在哪</h2>
+          <div class="nav-map-sub">双指可放大缩小、单指可拖动；点右下角打开完整地图。</div>
+        </div>
+        <button class="btn btn-soft btn-sm" id="btnMapExpand" type="button">放大地图</button>
+      </div>
+      <div class="nav-map-view" id="mapMini">
+        <!-- 由 nav-app.js 注入：静态图 / 位置关系示意图 -->
+      </div>
+      <button class="nav-map-open" id="btnMapExpand2" type="button" aria-label="放大地图">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 2H2v4M10 14h4v-4M2 2l5 5M14 14l-5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        放大查看
+      </button>
+      <div class="nav-map-foot">
+        <div class="nav-map-legend" id="mapLegend"></div>
+        <div class="nav-map-status" id="mapStatus"></div>
+      </div>
+    </section>
+
+    </aside>
+    </div><!-- /.nav-split -->
+
     <!-- 手机端分步导航底部操作条：桌面端隐藏 -->
     <div class="nav-stepnav" id="navStepNav" hidden>
       <button class="btn btn-soft btn-sm" id="btnStepPrev" type="button">上一步</button>
       <div class="nav-stepnav-t" id="stepNavText">第 1 / 4 步</div>
+      <!-- 任何一步都能打开完整地图（第 1 步地图已在页面上，按钮自动隐藏） -->
+      <button class="nav-map-fab" id="btnMapFab" type="button" aria-label="打开完整地图">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a7 7 0 1 1 14 0c0 5.5-7 10-7 10z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="11" r="2.6" stroke="currentColor" stroke-width="1.8"/></svg>
+        地图
+      </button>
       <button class="btn btn-primary btn-sm" id="btnStepNext" type="button">下一步</button>
     </div>
 
@@ -563,13 +656,13 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
 <script src="nav/assets/location.js?v=20261115a"></script>
 <script src="nav/assets/amap.js?v=20261115a"></script>
 <script src="nav/assets/capabilities.js?v=20261115a"></script>
-<script src="nav/assets/nav-app.js?v=20261115a"></script>
+<script src="nav/assets/nav-app.js?v=20261208c"></script>
 <script>
   /* 放大按钮有两个（卡片内 + 地图上），统一绑定 */
   document.getElementById('btnMapExpand2').addEventListener('click', function () {
     document.getElementById('btnMapExpand').click();
   });
 </script>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261208c"></script>
 </body>
 </html>

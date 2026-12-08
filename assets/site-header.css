@@ -1,0 +1,129 @@
+/* ============================================================================
+   site-header.css — 全站统一顶部：紧急提示条 + 顶栏
+   五个页面共用一份（由 js/site.js 注入 DOM），保证：
+   1) 每一页的顶部与首页完全一致（红条文案、高度、间距都取自这里）
+   2) 红条与顶栏合并成一整块吸顶，滚动、切页、切步骤时都不位移
+   依赖各页自己的 theme 变量（--urgent-600 / --r-pill / --font-num / --surface），
+   全部带兜底值，缺变量也不会掉成半透明。
+   ============================================================================ */
+
+/* 吸顶外壳：红条与顶栏一起固定，切换页面或步骤时顶部组件不动 */
+/* 字体与底色全站钉死：费用测算页 body 用 -apple-system/BlinkMacSystemFont 开头，
+   Windows 上先命中 Segoe UI，中文回退成另一套字形，同一行字宽都不一样；
+   它的 body 底色也偏黄 (#faf6ee)。这两处就是「切到费用测算顶部看着不一样」的残留。
+   写法上不依赖各页变量，避免以后哪页改主题再把它带偏。 */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: #FBF7F2;
+  -webkit-text-size-adjust: 100%;
+}
+/* 内部顶栏不再自己 sticky，避免与外壳互相顶开 */
+.site-header > header.topbar { position: static; top: auto; }
+
+/* ---------------- 紧急提示条 ---------------- */
+.emergency-strip { background: var(--urgent-600, #BE4A32); color: #fff; }
+.emergency-strip-inner {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  min-height: 48px; padding-block: 8px;
+}
+.emergency-strip-tag {
+  flex: none; display: inline-flex; align-items: center; gap: 7px;
+  padding: 3px 9px; border-radius: var(--r-pill, 999px);
+  font-size: 12px; font-weight: 700; letter-spacing: .06em;
+  background: rgba(255, 255, 255, .18);
+}
+.emergency-strip-text { font-size: 15px; }
+.emergency-strip-text strong {
+  font-family: var(--font-num, inherit); font-size: 19px; font-weight: 800;
+  margin: 0 2px;
+}
+.strip-dot {
+  position: relative; flex: none; width: 7px; height: 7px;
+  border-radius: 50%; background: #fff;
+}
+.strip-dot::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .75);
+  animation: strip-ping 2.1s ease infinite;
+}
+@keyframes strip-ping {
+  0%   { transform: scale(.55); opacity: .9; }
+  100% { transform: scale(1.9);  opacity: 0; }
+}
+
+@media (max-width: 620px) {
+  .emergency-strip-inner { min-height: 40px; padding-block: 6px; gap: 8px; }
+  .emergency-strip-tag { font-size: 11px; padding: 2px 8px; }
+  .emergency-strip-text { font-size: 13px; }
+  .emergency-strip-text strong { font-size: 17px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .strip-dot::after { animation: none; }
+}
+
+/* ---------------- 顶栏搜索槽 ----------------
+   全站同一份规则：空着就 display:none。少了这条，空槽会占掉一个 flex gap，
+   把整条导航往左推 32px —— 这就是切到费用测算时顶部「错位」的来源。 */
+/* 顶栏底色写死首页那套半透明暖白，覆盖 shell.css 的 92% 版本 */
+.site-header > header.topbar {
+  background: #FFFDF8;              /* 不透明：原来 90% 半透 + backdrop-filter，
+                                       会把各页正文底色（测算页偏黄）透上来，顶部就「不一样」 */
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.topbar-search { display: flex; align-items: center; flex: none; }
+.topbar-search:empty { display: none; }
+
+@media (max-width: 900px) {
+  .topbar-search { order: 2; flex: 1 1 auto; min-width: 0; }
+}
+
+/* ---------------- 顶栏内部几何：全站统一 ----------------
+   费用测算页用的是 shell.css（容器 40px 边距、无 navigation 的 2px 内衬），
+   和其它页的 theme.css 有 8~9px 的差；切页时顶部因此会「跳一下」。
+   这里把顶部容器的边距与内衬钉死，所有页面同一套数值。 */
+/* 导航项的行高写死：费用测算页 body 是 14px、其它页 15px，
+   继承行高会让顶栏差 2px，切页时肉眼能看出抖动 */
+.site-header header.topbar .nav a { font-size: 14px; line-height: 1.7; }
+/* 品牌与数字同样钉死：各页 --font / --font-num 变量值不同，字形会飘 */
+.site-header header.topbar .brand { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.site-header header.topbar .brand,
+.site-header header.topbar .nav a,
+.site-header .emergency-strip { font-family: inherit; }
+.site-header .emergency-strip-text strong {
+  font-family: "Inter", "DIN Alternate", "Segoe UI", sans-serif;
+  font-size: 19px; font-weight: 800; margin: 0 2px;
+}
+
+@media (max-width: 620px) {
+  .site-header header.topbar .container { width: min(100% - 28px, 1160px); }
+}
+@media (max-width: 900px) {
+  .site-header header.topbar .topbar-inner {
+    height: auto; padding: 10px 0; flex-wrap: wrap; gap: 10px;
+  }
+  .site-header header.topbar .nav {
+    order: 3; width: 100%; margin-left: 0; gap: 2px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; padding-bottom: 2px;
+  }
+  .site-header header.topbar .nav::-webkit-scrollbar { display: none; }
+  .site-header header.topbar .nav a { white-space: nowrap; padding: 7px 12px; }
+}
+.emergency-strip-text { line-height: 1.5; }
+
+/* ---------------- 顶部容器宽度：全站唯一一份 ----------------
+   费用测算页没有定义 .container（它只有 header.topbar .container），
+   红条里的 .container 因此退回父级全宽：文字贴到 x=0，与顶栏品牌 x=20 错开，
+   手机宽度下还会比视口宽出十几像素。这里统一钉死，红条与顶栏左右对齐。 */
+.site-header .container {
+  width: min(1160px, calc(100% - 40px));
+  margin-inline: auto;
+  padding-inline: 0;
+  max-width: none;
+}
+@media (max-width: 620px) {
+  .site-header .container { width: calc(100% - 28px); }
+}

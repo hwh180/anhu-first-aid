@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="warm" data-site-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>急救科普 · 安护急救通</title>
+<meta name="description" content="按场景查急救处置步骤：厨房、浴室、客厅等 8 个场景，视频与步骤在同一个详情页。">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/site-header.css?v=20261208d">
+<link rel="stylesheet" href="kb.css">
+<script src="../js/theme.js"></script>
+</head>
+<body class="page-kb">
+
+<!-- 顶栏由 ../js/site.js 统一注入，与其余页面共用一份 -->
+<div id="site-topbar"></div>
+
+<main class="section-sm">
+  <div class="container">
+
+    <span class="eyebrow">事前准备</span>
+    <h1 class="h1 mt-4">急救科普</h1>
+    <p class="lead mt-2">从「你人在哪里」开始找：8 个场景，每个场景列出容易出的事和预防要点。只知道症状时，直接搜「噎住」「烫伤」也行。</p>
+
+    <div class="kb-search">
+      <label class="sr-only" for="q">搜索急救科普</label>
+      <input class="input" id="q" type="search" inputmode="search" placeholder="搜索「厨房」「烫伤」「噎住」" autocomplete="off">
+      <button class="kb-clear" id="clear" type="button" hidden>清空</button>
+    </div>
+
+    <div class="kb-count">
+      <span id="countText"></span>
+      <span id="hint"></span>
+    </div>
+
+    <div class="grid grid-3 kb-scenes" id="sceneList"></div>
+
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<script src="../js/site.js?v=20261208c"></script>
+<script src="data/injuries.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KB = window.KB, Q = KB.query;
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { q: '' };            /* 只有一种分类：按场景；搜索是它的过滤手段 */
+
+  /* ---------------- URL：只同步搜索词，可分享、可回退 ---------------- */
+  function readURL() {
+    var p = new URLSearchParams(location.search);
+    state.q = (p.get('q') || '').trim();
+    $('q').value = state.q;
+    /* 旧链接 knowledge.html?view=injury 一律落到场景轴，不报错、不跳转 */
+  }
+  function writeURL() {
+    var p = new URLSearchParams();
+    if (state.q) p.set('q', state.q);
+    var qs = p.toString();
+    history.replaceState(history.state, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+  }
+
+  /* ---------------- 场景卡 ---------------- */
+  function sceneCard(row) {
+    var s = row.scene;
+    var list = row.hit.length && state.q ? row.hit : row.injuries;
+    var top = list.slice().sort(function (a, b) {
+      return KB.LEVELS[b.level].order - KB.LEVELS[a.level].order;
+    })[0];
+    var shown = list.slice(0, 2);   /* 最多 2 个标签：保证同一行卡片高度一致 */
+    var flag = (top && top.level === 'emergency')
+      ? '<span class="chip chip-urgent">含 120</span>' : '';
+    var chips = shown.map(function (i) { return '<span class="chip chip-neutral">' + i.name + '</span>'; }).join('') +
+      (list.length > 2 ? '<span class="chip chip-neutral">+' + (list.length - 2) + '</span>' : '');
+
+    var injRows = list.map(function (i) {
+      return '<a class="kb-inj" href="article.html?id=' + i.id + '">' +
+               '<span>' + i.name + '</span>' +
+               '<span class="go">查看应对措施 →</span></a>';
+    }).join('');
+
+    return '<article class="card kb-scene" id="scene-' + s.id + '" data-scene="' + s.id + '">' +
+      '<div class="media-frame is-4x3 kb-scene-img">' +
+        '<img src="' + s.image + '" alt="' + s.name + '场景插画" loading="lazy" width="800" height="600" ' +
+        'onerror="this.remove()">' +
+      '</div>' +
+      '<button class="kb-scene-btn" type="button" aria-expanded="false" aria-controls="body-' + s.id + '">' +
+        '<span class="kb-bt">' +
+          '<span class="kb-name"><span class="h3">' + s.name + '</span>' + flag + '</span>' +
+          '<span class="kb-chips">' + chips + '</span>' +
+        '</span>' +
+        '<span class="fold" aria-hidden="true"></span>' +
+      '</button>' +
+      '<div class="kb-scene-body" id="body-' + s.id + '">' +
+        '<p class="kb-intro">' + s.intro + '</p>' +
+        '<h4>这里容易发生</h4>' + injRows +
+        '<h4>预防要点</h4><ul>' + s.prevent.map(function (p) { return '<li>' + p + '</li>'; }).join('') + '</ul>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function emptyBox(title, desc, actionLabel, action) {
+    return '<div class="kb-empty"><b>' + title + '</b><p>' + desc + '</p>' +
+      (actionLabel ? '<button class="btn btn-soft" type="button" data-act="' + action + '">' + actionLabel + '</button>' : '') +
+      '</div>';
+  }
+
+  /* ---------------- 渲染 ---------------- */
+  function render() {
+    var rows = Q.listScenes(state.q);
+    $('sceneList').innerHTML = rows.length
+      ? rows.map(sceneCard).join('')
+      : emptyBox('没有找到「' + state.q + '」', '换一个词试试，比如「厨房」「烫伤」「噎住」。', '清空搜索', 'clear');
+    $('countText').textContent = state.q
+      ? '命中 ' + rows.length + ' 个场景'
+      : rows.length + ' 个场景 · ' + KB.links.length + ' 条对应知识';
+    $('hint').textContent = '点场景卡展开';
+    $('clear').hidden = !state.q;
+
+    openFromHash();
+    /* 搜索命中时展开第一个场景，省掉一次点击；带 hash 时以 hash 为准 */
+    if (state.q && rows.length && !location.hash) {
+      var first = document.querySelector('[data-scene="' + rows[0].scene.id + '"]');
+      if (first) { closeAll(); openCard(first); }
+    }
+  }
+
+  /* ---------------- 交互 ---------------- */
+  var timer = null;
+  $('q').addEventListener('input', function (e) {
+    clearTimeout(timer);
+    var v = e.target.value.trim();
+    timer = setTimeout(function () { state.q = v; writeURL(); render(); }, 120);
+  });
+
+  $('clear').addEventListener('click', function () {
+    state.q = ''; $('q').value = ''; writeURL(); render(); $('q').focus();
+  });
+
+  function closeAll() {
+    Array.prototype.forEach.call(document.querySelectorAll('.kb-scene.is-open'), function (c) {
+      c.classList.remove('is-open');
+      var b = c.querySelector('.kb-scene-btn');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  function openCard(card, scroll) {
+    card.classList.add('is-open');
+    var b = card.querySelector('.kb-scene-btn');
+    if (b) b.setAttribute('aria-expanded', 'true');
+    if (scroll) card.scrollIntoView({ block: 'start' });
+    /* 展开态进 URL：从详情页返回仍是展开的；同时不覆盖 ?q */
+    history.replaceState(history.state, '', location.pathname + location.search + '#' + card.id);
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('.kb-scene-btn');
+    if (btn) {
+      var card = btn.closest('.kb-scene');
+      var willOpen = !card.classList.contains('is-open');
+      closeAll();                       /* 原位展开，同时只开一个 */
+      if (willOpen) openCard(card);
+      return;
+    }
+    var act = e.target.closest('[data-act="clear"]');
+    if (act) { state.q = ''; $('q').value = ''; writeURL(); render(); }
+  });
+
+  /* 从详情页「相关场景」跳回时自动展开对应场景 */
+  function openFromHash() {
+    var id = (location.hash || '').replace('#scene-', '');
+    if (!id) return;
+    var card = document.querySelector('[data-scene="' + id + '"]');
+    if (card) { closeAll(); openCard(card, true); }
+  }
+
+  readURL(); render();
+  window.addEventListener('hashchange', openFromHash);
+})();
+</script>
+<script>
+/* 离线：只在 http(s) 下注册（file:// 不支持 Service Worker） */
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () { /* 失败不影响页面 */ });
+  });
+}
+</script>
+</body>
+</html>

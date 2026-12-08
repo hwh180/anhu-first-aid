@@ -3,21 +3,7 @@
    约定：页面级样式一律加 body.page-xxx 前缀，避免五个人互相污染
    ============================================================ */
 
-/* ---------------- 顶部紧急条 ---------------- */
-.page-home .emergency-strip { background: var(--urgent-600); color: #fff; }
-.page-home .emergency-strip-inner {
-  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-  min-height: 48px; padding-block: 8px;
-}
-.page-home .emergency-strip-tag {
-  flex: none; padding: 3px 9px; border-radius: var(--r-pill);
-  font-size: 12px; font-weight: 700; letter-spacing: .06em;
-  background: rgba(255, 255, 255, .18);
-}
-.page-home .emergency-strip-text { font-size: 15px; }
-.page-home .emergency-strip-text strong {
-  font-family: var(--font-num); font-size: 19px; font-weight: 800; margin: 0 2px;
-}
+/* 顶部紧急条样式已上移到 assets/site-header.css（全站共用） */
 
 /* ---------------- Hero ---------------- */
 .page-home .hero {
@@ -132,8 +118,7 @@
 .page-home .flow-step:hover .flow-num { color: var(--brand-700); }
 .page-home .flow-step.is-out .flow-num { color: var(--urgent-600); }
 .page-home .flow-step.is-out:hover { background: var(--urgent-50); }
-.page-home .flow-num svg { transition: transform .22s var(--ease); }
-.page-home .flow-step:hover .flow-num svg { transform: scale(1.12); }
+/* 阶段标签：纯文字，不带图标 */
 .page-home .flow-num {
   font-family: var(--font-num); font-size: 14px; font-weight: 800;
   color: var(--brand-600); letter-spacing: .08em;
@@ -186,29 +171,7 @@
 }
 .page-home .hero-glow { animation: fa-drift 18s ease-in-out infinite alternate; }
 
-/* 紧急条脉冲点 */
-@keyframes fa-ping {
-  0%   { transform: scale(.55); opacity: .9; }
-  100% { transform: scale(1.9);  opacity: 0; }
-}
-.page-home .emergency-strip-tag { display: inline-flex; align-items: center; gap: 7px; }
-.page-home .strip-dot {
-  position: relative; flex: none; width: 7px; height: 7px;
-  border-radius: 50%; background: #fff;
-}
-.page-home .strip-dot::after {
-  content: ""; position: absolute; inset: -4px; border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, .75);
-  animation: fa-ping 2.1s var(--ease) infinite;
-}
-
-/* 适用范围的小图标 */
-.page-home .flow-num { display: inline-flex; align-items: center; gap: 6px; }
-.page-home .flow-num svg {
-  width: 15px; height: 15px; flex: none;
-  stroke: currentColor; fill: none; stroke-width: 2;
-  stroke-linecap: round; stroke-linejoin: round;
-}
+/* 紧急条脉冲点已上移到 assets/site-header.css */
 
 /* 悬停微交互 */
 .page-home .icon-box { transition: background .22s var(--ease), transform .22s var(--ease); }

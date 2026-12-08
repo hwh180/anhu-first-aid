@@ -13,9 +13,8 @@
   var NAV = [
     { href: 'index.html',       label: '首页' },
     { href: 'navigation.html',  label: '就医导航' },
-    { href: 'scenarios.html',   label: '场景科普' },
+    { href: 'kb/knowledge.html', label: '急救科普' },
     { href: 'calc/index.html', label: '费用测算' },
-    { href: 'media/index.html', label: '视频科普' }
   ];
 
   /* 页面所在层级：默认根目录；子目录页面在 <html data-site-root="../"> 声明 */
@@ -23,12 +22,12 @@
 
   /* 子页面归属：让 detail.html 也高亮「场景科普」，测算子页高亮「费用测算」 */
   var ALIAS = {
-    'detail.html': 'scenarios.html',
+    'detail.html': 'kb/knowledge.html',
     'calc/index.html': 'calc/index.html',
     'calc/calc.html': 'calc/index.html',
     'calc/scan.html': 'calc/index.html',
     'calc/exam-scanner.html': 'calc/index.html',
-    'media/index.html': 'media/index.html'
+    'media/index.html': 'kb/knowledge.html'
   };
 
   /* 品牌标：心形 + 医疗十字，避免被误读成「新增」按钮 */
@@ -69,6 +68,14 @@
     }).join('');
 
     mount.outerHTML =
+      '<div class="site-header">' +
+      /* 紧急提示条：全站第一行，文案与首页一致；红条 + 顶栏合并吸顶，切页不位移 */
+      '<div class="emergency-strip" role="note" aria-label="紧急提示">' +
+        '<div class="container emergency-strip-inner">' +
+          '<span class="emergency-strip-tag"><span class="strip-dot" aria-hidden="true"></span>正在发生意外</span>' +
+          '<span class="emergency-strip-text">请先拨打 <strong class="num">120</strong></span>' +
+        '</div>' +
+      '</div>' +
       '<header class="topbar">' +
         '<div class="container topbar-inner">' +
           '<a class="brand" href="' + ROOT + 'index.html' + QS + '">' +
@@ -78,12 +85,13 @@
           '<nav class="nav" aria-label="主导航">' + links + '</nav>' +
           '<div class="topbar-search" id="site-search-slot"></div>' +
         '</div>' +
-      '</header>';
+      '</header>' +
+      '</div>';
   }
 
-  /* 顶栏高度会随断点与搜索框变化，写入 CSS 变量供吸顶元素对齐 */
+  /* 吸顶整块（红条 + 顶栏）的高度会随断点变化，写入 CSS 变量供吸顶元素对齐 */
   function syncHeaderHeight() {
-    var header = document.querySelector('.topbar');
+    var header = document.querySelector('.site-header') || document.querySelector('.topbar');
     if (!header) return;
     document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
   }
@@ -99,12 +107,8 @@
             '<strong>安护 · 急救通</strong>　公益急救科普项目' +
             '<div class="footer-note mt-2">内容参考红十字会救护教材与 AHA 指南，仅用于科普，<strong>不替代专业培训与急救呼叫</strong>。</div>' +
           '</div>' +
-          '<div class="footer-note">© <span id="site-year"></span>　小组设计作品</div>' +
         '</div>' +
       '</footer>';
-
-    var year = document.getElementById('site-year');
-    if (year) year.textContent = new Date().getFullYear();
   }
 
   function init() {
@@ -112,7 +116,7 @@
     buildFooter();
     syncHeaderHeight();
 
-    var header = document.querySelector('.topbar');
+    var header = document.querySelector('.site-header') || document.querySelector('.topbar');
     if (header && 'ResizeObserver' in window) {
       new ResizeObserver(syncHeaderHeight).observe(header);
     }

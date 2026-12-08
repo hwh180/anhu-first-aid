@@ -318,8 +318,18 @@ img, video { max-width: 100%; display: block; }
 @media (max-width: 900px) {
   .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nav { display: none; }
   .section { padding: var(--sp-12) 0; }
+  /* 与全站完全一致的小屏顶栏：品牌一行、导航换行成整条可横滑（原来这里直接 display:none，
+     导致手机上没法切页，本页才额外写了一套覆盖） */
+  .topbar-inner { height: auto; padding-block: 10px; flex-wrap: wrap; gap: var(--sp-3); }
+  .nav {
+    display: flex; order: 3; width: 100%; margin-left: 0; gap: 2px;
+    overflow-x: auto; -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; padding-bottom: 2px;
+  }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav a { white-space: nowrap; padding: 7px 12px; }
+  .topbar-actions { margin-left: auto; }
 }
 @media (max-width: 620px) {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
@@ -335,3 +345,7 @@ img, video { max-width: 100%; display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* 顶栏搜索槽：与全站一致，空时不占位 */
+.topbar-search { display: flex; align-items: center; flex: none; }
+.topbar-search:empty { display: none; }

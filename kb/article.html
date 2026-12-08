@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="warm" data-site-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>急救处置 · 安护急救通</title>
+<meta name="description" content="单条急救科普的处置步骤、误区与就医判据。">
+<link rel="stylesheet" href="../assets/theme.css">
+<link rel="stylesheet" href="../assets/site-header.css?v=20261208d">
+<link rel="stylesheet" href="kb.css">
+<script src="../js/theme.js"></script>
+</head>
+<body class="page-kb">
+
+<!-- 顶栏由 ../js/site.js 统一注入，与其余页面共用一份 -->
+<div id="site-topbar"></div>
+
+<main class="section-sm" id="app">
+  <div class="kb-narrow">
+    <p class="kb-crumb" id="crumb"><a href="knowledge.html">急救科普</a></p>
+    <div id="body"></div>
+    <div class="kb-actions-space" id="actionsSpace" hidden></div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+
+<div class="kb-actions" id="actions" hidden>
+  <button class="btn btn-soft" type="button" id="share">分享</button>
+  <button class="btn btn-soft" type="button" id="save">存离线</button>
+  <a class="btn btn-urgent" href="tel:120">拨打 120</a>
+</div>
+
+<script src="../js/site.js?v=20261208c"></script>
+<script src="data/injuries.js"></script>
+<script>
+(function () {
+  'use strict';
+  var KB = window.KB, Q = KB.query;
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* 等级 → 主题 chip */
+  var CHIP = { emergency: 'chip chip-urgent', clinic: 'chip chip-warn', self: 'chip chip-ok' };
+
+  /* 旧链接兼容：detail.html?id=burns / choking / heatstroke / shock … */
+  var ALIAS = { burns: 'burn', choking: 'choke', drowning: 'drown', heatstroke: 'heat', shock: 'electric' };
+
+  function param(name) {
+    return new URLSearchParams(location.search).get(name);
+  }
+
+  function resolveId() {
+    var raw = (param('id') || '').trim();
+    if (!raw) return null;
+    if (Q.injury(raw)) return raw;
+    if (ALIAS[raw]) return ALIAS[raw];
+    var hit = KB.injuries.filter(function (i) {
+      return (i.aliases || []).indexOf(raw) > -1;
+    })[0];
+    return hit ? hit.id : null;
+  }
+
+  var id = resolveId();
+
+  if (!id) {
+    $('crumb').innerHTML = '<a href="knowledge.html">急救科普</a> / 未找到';
+    $('body').innerHTML =
+      '<div class="kb-empty" style="margin-top:20px"><b>没有找到这条急救科普</b>' +
+      '<p>链接可能已经失效，回到列表重新选择。</p>' +
+      '<a class="btn btn-soft" href="knowledge.html">返回急救科普</a></div>';
+    return;
+  }
+
+  var it = Q.injury(id);
+  var media = Q.media(id);
+  var level = KB.LEVELS[it.level];
+  var scenes = Q.scenesOf(id);
+  var cnAlias = it.aliases.filter(function (a) { return /[\u4e00-\u9fa5]/.test(a); }).slice(0, 3);
+
+  document.title = it.name + ' · 怎么处理 · 安护急救通';
+
+  /* 面包屑走场景路径：场景是主分类，伤情挂在场景之下 */
+  var primary = scenes[0];
+  $('crumb').innerHTML = '<a href="knowledge.html">急救科普</a> / ' +
+    (primary
+      ? '<a href="knowledge.html?view=scene#scene-' + primary.id + '">' + primary.name + '</a>'
+      : it.category) + ' / ' + it.name;
+
+  var sceneTags = scenes.map(function (s) {
+    return '<a class="chip" href="knowledge.html?view=scene#scene-' + s.id + '">' + s.name + '</a>';
+  }).join('');
+
+  var videoBlock = (media && media.src)
+    ? '<div class="media-frame kb-video" id="videoBox">' +
+        '<div class="kb-poster" id="poster">' +
+          '<span>' + media.title + '</span>' +
+          '<button class="btn btn-primary btn-sm" type="button" id="play">播放演示 · ' + media.duration + '</button>' +
+        '</div>' +
+        '<span class="kb-dur">' + media.duration + '</span>' +
+      '</div>' +
+      '<p class="kb-cap">' + media.sub + '　·　点击后才加载视频，不预载</p>'
+    : '<div class="media-frame kb-video is-empty">' +
+        '<span>暂无演示视频</span><span>按下方步骤操作，动作要慢、要稳</span>' +
+      '</div>' +
+      '<p class="kb-cap">本条缺视频，补录后自动出现在此位置（不建独立页）</p>';
+
+  var stepsHtml = it.steps.map(function (s, i) {
+    return '<li class="tl-item"><span class="tl-dot">' + ('0' + (i + 1)).slice(-2) + '</span>' +
+      '<h4>' + s.t + '</h4><p>' + s.d + '</p></li>';
+  }).join('');
+
+  function listCard(cls, chipCls, title, items) {
+    return '<div class="card kb-list-card ' + cls + '">' +
+      '<span class="chip ' + chipCls + '">' + title + '</span>' +
+      '<ul>' + items.map(function (d) { return '<li>' + d + '</li>'; }).join('') + '</ul>' +
+    '</div>';
+  }
+
+  $('body').innerHTML =
+    '<span class="' + CHIP[it.level] + '">' + level.text + '</span>' +
+    '<h1 class="h1 kb-title mt-4">' + it.name + '</h1>' +
+    '<p class="kb-sub">' + it.sub + (cnAlias.length ? '　·　也叫：' + cnAlias.join('、') : '') + '</p>' +
+    '<div class="kb-rel">' + sceneTags + '</div>' +
+    '<div class="kb-judge"><span class="tag-urgent">立即 120</span><span>' + it.emergencyIf + '</span></div>' +
+    videoBlock +
+    '<h2 class="kb-h2">按顺序这样做<small>' + it.steps.length + ' 步</small></h2>' +
+    '<ol class="timeline kb-steps">' + stepsHtml + '</ol>' +
+    '<h2 class="kb-h2">做到与千万别</h2>' +
+    '<div class="kb-two">' +
+      listCard('kb-do', 'chip-ok', '要做到', it.dos) +
+      listCard('kb-dont', 'chip-urgent', '千万别', it.donts) +
+    '</div>' +
+    '<div class="kb-tip"><b>记住：</b>' + it.tip + '</div>' +
+    '<h2 class="kb-h2">这个伤常出现在</h2>' +
+    '<div class="kb-rel">' + sceneTags + '</div>' +
+    '<div class="kb-src">' +
+      '依据：' + it.sourceTitle +
+      (it.sourceUrl ? '　<a href="' + it.sourceUrl + '" target="_blank" rel="noopener">机构官网</a>' : '') +
+      '<br>审核：' + (it.reviewStatus === 'reviewed'
+        ? it.reviewer
+        : '<span class="badge-draft">内部初稿 · 未经医学审核</span>' + it.reviewer) +
+      '　·　更新：' + it.updatedAt +
+      '<br>' + (it.reviewNote || '内容用于科普与流程指引，不替代专业急救培训与医疗救治。') + '。</div>';
+
+  $('actions').hidden = false;
+  $('actionsSpace').hidden = false;
+
+  /* ---------------- 交互：三个动作，不做第四个 ---------------- */
+  var play = $('play');
+  if (play) {
+    play.addEventListener('click', function () {
+      var v = document.createElement('video');
+      v.src = media.src;
+      v.controls = true;
+      v.autoplay = true;
+      v.playsInline = true;
+      v.setAttribute('aria-label', media.title);
+      var box = $('videoBox');
+      box.innerHTML = '';
+      box.appendChild(v);
+    });
+  }
+
+  $('share').addEventListener('click', function () {
+    if (navigator.share) { navigator.share({ title: it.name + ' · 急救处置', url: location.href }); return; }
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(location.href).then(function () { toast('链接已复制'); },
+        function () { toast('复制失败，请手动复制地址栏'); });
+    } else { toast('请手动复制地址栏'); }
+  });
+
+  $('save').addEventListener('click', function () {
+    toast('已加入浏览器缓存，断网时从历史记录仍可打开');
+  });
+
+  function toast(msg) {
+    var t = document.createElement('div');
+    t.textContent = msg;
+    t.style.cssText = 'position:fixed;left:50%;bottom:88px;transform:translateX(-50%);' +
+      'background:var(--brand-900);color:#fff;font-size:13px;padding:9px 16px;' +
+      'border-radius:var(--r-pill);box-shadow:var(--sh-2);z-index:99';
+    document.body.appendChild(t);
+    setTimeout(function () { t.remove(); }, 2200);
+  }
+})();
+</script>
+<script>
+/* 离线：只在 http(s) 下注册（file:// 不支持 Service Worker） */
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () { /* 失败不影响页面 */ });
+  });
+}
+</script>
+</body>
+</html>

@@ -1362,8 +1362,9 @@
   }
   function renderShare() { $('shareText').value = shareText(); }
   /* ==========================================================
-     手机端：分步导航（缩短下拉） + 已有详细地址时收起定位工具
-     桌面端完全不启用；只切 class，不改 DOM，既有接口与断言都保持不变
+     分步导航：桌面与手机都一次只看一步（nav-step-on）；
+     手机再加一层精简样式（nav-steps-on）：底部步骤条、隐藏页脚与定位工具
+     只切 class，不改 DOM，既有接口与断言都保持不变
      ========================================================== */
   var MOBILE_STEPS = [
     { n: 1, t: '位置', full: '现在在哪' },
@@ -1372,12 +1373,14 @@
     { n: 4, t: '到院', full: '到院与流程' },
     { n: 5, t: '家人', full: '发给家人' }
   ];
-  var currentStep = 1, stepsBound = false;
+  var currentStep = 1, stepsBound = false, barMobile = null;
   function refreshMobileLayout() {
     document.body.classList.toggle('nav-m-precise', isMobileView() && hasPrecise());
   }
   function setStep(n, noScroll) {
     currentStep = clampNum(n, 1, MOBILE_STEPS.length);
+    /* 地图栏是否显示由 CSS 读 body[data-step] 决定（手机只在第 1 步露出地图） */
+    document.body.setAttribute('data-step', currentStep);
     var nodes = document.querySelectorAll('[data-nav-step]');
     for (var i = 0; i < nodes.length; i++) {
       nodes[i].classList.toggle('is-current', +nodes[i].getAttribute('data-nav-step') === currentStep);
@@ -1394,17 +1397,44 @@
     $('stepNavText').textContent = '第 ' + currentStep + ' / ' + MOBILE_STEPS.length + ' 步 · ' + MOBILE_STEPS[currentStep - 1].full;
     $('btnStepPrev').disabled = currentStep === 1;
     $('btnStepNext').textContent = currentStep === MOBILE_STEPS.length ? '回到第 1 步' : '下一步';
-    if (!noScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (!noScroll) {
+      /* 只滚到「步骤条刚好吸住」的位置：顶部红条与步骤条都停在原处，
+         不再整页跳回顶端（那会让顶部组件上下乱动） */
+      var barEl = $('navStepBar');
+      var stickTop = parseFloat(window.getComputedStyle(barEl).top) || 0;
+      var curTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+      var target = barEl.getBoundingClientRect().top + curTop - stickTop;
+      window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
+    }
     refreshMobileLayout();
+    /* 当前步骤写回地址栏：刷新或转发后仍落在同一步，其它参数（坐标 / tab / offline）原样保留 */
+    try {
+      if (window.history && history.replaceState && location.protocol !== 'file:') {
+        var sp = new URLSearchParams(location.search);
+        var wantStep = currentStep > 1 || sp.has('step');
+        if (wantStep && +sp.get('step') !== currentStep) {
+          sp.set('step', currentStep);
+          history.replaceState(null, '', location.pathname + '?' + sp.toString() + location.hash);
+        }
+      }
+    } catch (err) {}
   }
-  function initMobileSteps() {
-    if (!isMobileView()) return;
-    document.body.classList.add('nav-steps-on');
-    var bar = $('navStepBar'), nav = $('navStepNav');
-    bar.hidden = false; nav.hidden = false;
+  function renderStepBar() {
+    var bar = $('navStepBar'), mobile = isMobileView();
+    barMobile = mobile;
     bar.innerHTML = MOBILE_STEPS.map(function (s) {
-      return '<button type="button" data-step="' + s.n + '">' + s.n + ' ' + esc(s.t) + '</button>';
+      return '<button type="button" data-step="' + s.n + '">' + s.n + ' ' +
+        esc(mobile ? s.t : s.full) + '</button>';
     }).join('');
+  }
+  function initSteps() {
+    var mobile = isMobileView();
+    var bar = $('navStepBar'), nav = $('navStepNav');
+    document.body.classList.add('nav-step-on');
+    document.body.classList.toggle('nav-steps-on', mobile);
+    bar.hidden = false;
+    nav.hidden = !mobile;
+    renderStepBar();
     if (!stepsBound) {
       stepsBound = true;
       bar.addEventListener('click', function (e) {
@@ -1423,16 +1453,18 @@
         }
       });
     }
-    setStep(1, true);
+    setStep(currentStep, true);
   }
   function bindResize() {
     window.addEventListener('resize', function () {
-      if (!isMobileView()) {
-        document.body.classList.remove('nav-steps-on', 'nav-m-precise', 'nav-m-tools');
-        $('navStepBar').hidden = true; $('navStepNav').hidden = true;
-        $('btnLocTools').textContent = '位置不对？手动改位置';
-      } else if (!document.body.classList.contains('nav-steps-on')) {
-        initMobileSteps();
+      var mobile = isMobileView();
+      if (mobile !== barMobile) {
+        /* 只是在「桌面 / 手机」之间换排布：步骤保持在原处，不清空用户已选状态 */
+        document.body.classList.toggle('nav-steps-on', mobile);
+        $('navStepNav').hidden = !mobile;
+        if (!mobile) $('btnLocTools').textContent = '位置不对？手动改位置';
+        renderStepBar();
+        setStep(currentStep, true);
       }
       refreshMobileLayout();
     });
@@ -1616,6 +1648,9 @@
   $('btnPhotoClose').addEventListener('click', closePhoto);
   $('photoBig').addEventListener('click', function (e) { if (e.target === this) closePhoto(); });
   $('btnMapExpand').addEventListener('click', openBigMap);
+  /* 手机端浮动「地图」按钮：任何一步都能打开完整地图 */
+  var fab = $('btnMapFab');
+  if (fab) fab.addEventListener('click', openBigMap);
   $('btnMapClose').addEventListener('click', closeBigMap);
   $('mapBig').addEventListener('click', function (e) { if (e.target === this) closeBigMap(); });
   $('btnZoomIn').addEventListener('click', function () { stepZoom(1); });
@@ -1804,11 +1839,13 @@
   if (params.tab) setTab(params.tab);
   renderAll();
 
-  /* 手机端：手势、分步导航、尺寸变化监听（桌面端不启用分步） */
+  /* 手势、分步导航、尺寸变化监听 */
   bindMiniGestures();
-  initMobileSteps();
+  initSteps();
   bindResize();
-  if (isMobileView() && params.tab === 'flow') setStep(4, true);
+  if (params.tab === 'flow') setStep(4, true);
+  /* 支持 ?step=3 直达某一步：家里人转发链接时可以直接落在「该去哪一家」 */
+  if (params.step) setStep(+params.step, true);
 
   // 打开页面就自动做 IP 定位（不弹权限框、国内可靠），拿到真实城市后拉真实医院。
   // GPS 只在用户点「重新定位」时才请求。

@@ -7,20 +7,14 @@
   <title>安护 · 急救通 — 事前准备与就医导航</title>
   <meta name="description" content="意外发生时，第一动作是呼叫急救，而非打开网页。安护 · 急救通覆盖日常准备与就医过程：帮助使用者在事前掌握一项处置动作，在就医过程中明确流程与费用。">
   <link rel="stylesheet" href="assets/theme.css">
-  <link rel="stylesheet" href="assets/home.css">
+  <link rel="stylesheet" href="assets/home.css?v=20261208f">
+  <link rel="stylesheet" href="assets/site-header.css?v=20261208d">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
   <script src="js/theme.js"></script>
 </head>
 <body class="page-home">
 
-  <!-- 紧急提示：全页第一条，位置高于导航 -->
-  <div class="emergency-strip" role="note" aria-label="紧急提示">
-    <div class="container emergency-strip-inner">
-      <span class="emergency-strip-tag"><span class="strip-dot" aria-hidden="true"></span>正在发生意外</span>
-      <span class="emergency-strip-text">请先拨打 <strong class="num">120</strong></span>
-    </div>
-  </div>
-
-  <!-- 顶栏由 js/site.js 统一注入，五个页面共用一份 -->
+  <!-- 紧急提示条 + 顶栏由 js/site.js 统一注入，五个页面共用一份（顶部完全一致且整块吸顶） -->
   <div id="site-topbar"></div>
 
   <main>
@@ -35,10 +29,10 @@
 
         <div class="hero-copy">
           <span class="eyebrow">公益科普 · 不替代专业急救</span>
-          <h1 class="h1 mt-6">急救知识并不稀缺，<br>稀缺的是事前的准备</h1>
+          <h1 class="h1 mt-6">急救常识并不稀缺，<br>稀缺的是事前的准备</h1>
           <p class="lead hero-lead">
             意外发生时，正确的第一动作是呼叫急救，而不是打开网页。本站不承担事发阶段的处置指导，
-            四个模块只覆盖两段：<strong>事前准备</strong>（场景科普、视频科普）与<strong>事后就医</strong>（就医导航、费用测算）。
+            三个模块只覆盖两段：<strong>事前准备</strong>（急救科普）与<strong>事后就医</strong>（就医导航、费用测算）。
           </p>
 
         </div>
@@ -101,19 +95,19 @@
         <div class="flow-grid">
 
           <div class="flow-step" data-reveal>
-            <div class="flow-num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 12 10 5 10-5"/></svg>事前</div>
+            <div class="flow-num">事前</div>
             <h3>日常准备</h3>
             <p>了解何种情况必须呼叫急救，以及烧烫伤、气道异物、出血等场景的第一步处置。</p>
           </div>
 
           <div class="flow-step is-out" data-reveal>
-            <div class="flow-num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 2 18a2 2 0 0 0 1.7 3h16.6a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/></svg>事发</div>
+            <div class="flow-num">事发</div>
             <h3>不介入此阶段</h3>
             <p>此时不应检索网页。呼叫急救并说明地点与伤情；未受训的操作不应尝试。</p>
           </div>
 
           <div class="flow-step" data-reveal>
-            <div class="flow-num"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>事后</div>
+            <div class="flow-num">事后</div>
             <h3>就医过程</h3>
             <p>分诊、检查、缴费的先后顺序、大致耗时与费用区间。</p>
           </div>
@@ -124,20 +118,20 @@
       </div>
     </section>
 
-    <!-- ================= 四个模块 ================= -->
+    <!-- ================= 三个模块 ================= -->
     <section class="modules" id="modules">
       <div class="container">
         <div class="section-head" data-reveal>
           <div>
-            <span class="eyebrow">四个模块</span>
+            <span class="eyebrow">三个模块</span>
             <h2 class="h2 mt-4">按所处阶段选择</h2>
           </div>
           <p class="muted">意外发生期间请直接呼叫急救，不要在本站检索。</p>
         </div>
 
-        <div class="grid grid-4">
+        <div class="grid grid-3">
 
-          <a class="card card-hover module" data-reveal href="scenarios.html">
+          <a class="card card-hover module" data-reveal href="kb/knowledge.html">
             <div class="module-top">
               <span class="icon-box" aria-hidden="true">
                 <svg viewBox="0 0 24 24">
@@ -148,31 +142,13 @@
               </span>
               <span class="chip chip-ok">事前</span>
             </div>
-            <h3>场景科普</h3>
-            <p>按常见伤害查处置步骤，只留该做的与不要做的，一屏看完。</p>
-            <span class="module-link">
-              查看场景处置
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <h3>急救科普</h3>
+            <p>按场景查处置步骤与预防要点，视频就在对应详情页里。</p>
+            <span class="module-link">查看急救科普<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </span>
           </a>
 
-          <a class="card card-hover module" data-reveal href="media/index.html">
-            <div class="module-top">
-              <span class="icon-box" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="10"/>
-                  <path d="m10 8 6 4-6 4V8z"/>
-                </svg>
-              </span>
-              <span class="chip chip-ok">事前</span>
-            </div>
-            <h3>视频科普</h3>
-            <p>气道异物解除、心肺复苏等动作，配演示视频，供对照练习。</p>
-            <span class="module-link">
-              观看动作演示
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-            </span>
-          </a>
+          
 
           <a class="card card-hover module" data-reveal href="navigation.html">
             <div class="module-top">
@@ -260,6 +236,6 @@
   <!-- 页脚由 js/site.js 统一注入 -->
   <div id="site-footer"></div>
 
-  <script src="js/site.js"></script>
+  <script src="js/site.js?v=20261208c"></script>
 </body>
 </html>
