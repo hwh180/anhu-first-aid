@@ -436,7 +436,7 @@ function recognize(attempt){
   renderLoading(n===0 ? '正在调用视觉模型识别急救费用项目与金额…'
                       : '识别服务不稳定，正在第 '+n+' 次自动重试…');
   $('resultState').textContent = n===0 ? '识别中' : '重试 '+n+'/'+MAX_RETRY;
-  H.callHunyuanAPI(state.base64,{apiUrl:apiUrl(),timeoutMs:H.CONFIG.TIMEOUT_MS})
+  return H.callHunyuanAPI(state.base64,{apiUrl:apiUrl(),timeoutMs:H.CONFIG.TIMEOUT_MS})
     .then(function(text){ renderItems(H.parseExpense(text)); })
     .catch(function(e){
       var code = e&&e.code||'UNKNOWN';
