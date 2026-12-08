@@ -12,8 +12,8 @@
 
   var NAV = [
     { href: 'index.html',       label: '首页' },
-    { href: 'navigation.html',  label: '就医导航' },
     { href: 'kb/knowledge.html', label: '急救科普' },
+    { href: 'navigation.html',  label: '就医导航' },
     { href: 'calc/index.html', label: '费用测算' },
   ];
 
