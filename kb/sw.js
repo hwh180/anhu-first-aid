@@ -8,7 +8,7 @@
    ========================================================================== */
 'use strict';
 
-const VERSION = 'kb-v3-2026-12';
+const VERSION = 'kb-v4-20261209a';
 const SHELL = [
   './knowledge.html',
   './article.html',
@@ -23,7 +23,11 @@ const SHELL = [
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.open(VERSION).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(VERSION)
+      /* cache:'reload' 绕过 HTTP 缓存：宿主页面常有 max-age=600，
+         用普通请求会把刚上线的改动又装回缓存里（这是"改了没变"的根源之一） */
+      .then((c) => c.addAll(SHELL.map((u) => new Request(u, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
 });
 
@@ -46,7 +50,8 @@ function networkFirst(req, timeoutMs) {
       });
     }, timeoutMs);
 
-    fetch(req).then((res) => {
+    /* 导航文档一定要拿网络上的最新版本，不能吃 HTTP 缓存里 10 分钟的旧 HTML */
+    fetch(new Request(req.url, { cache: 'reload', credentials: 'same-origin' })).then((res) => {
       if (!settled) {
         settled = true;
         clearTimeout(timer);
@@ -71,7 +76,7 @@ function staleWhileRevalidate(req) {
     const refresh = fetch(req).then((res) => {
       if (res && res.ok) caches.open(VERSION).then((c) => c.put(req, res.clone()));
       return res;
-    }).catch(() => hit);
+    }).catch(() => hit || caches.match(req, { ignoreSearch: true }));
     return hit || refresh;
   });
 }

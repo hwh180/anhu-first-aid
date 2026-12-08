@@ -185,8 +185,20 @@
 <script>
 /* 离线：只在 http(s) 下注册（file:// 不支持 Service Worker） */
 if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  /* 新版本 SW 接管后立刻刷新一次：否则这一屏还是旧外壳（导航顺序会对不上） */
+  var swReloaded = false;
+  var hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange', function () {
+    if (swReloaded || !hadController) return;
+    swReloaded = true;
+    try { if (sessionStorage.getItem('sw-reload-once') === '1') return; sessionStorage.setItem('sw-reload-once', '1'); } catch (e) {}
+    location.reload();
+  });
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('sw.js').catch(function () { /* 失败不影响页面 */ });
+    /* updateViaCache:'none' 让 sw.js 自己也不吃 HTTP 缓存，改动才能及时生效 */
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' })
+      .then(function (reg) { if (reg && reg.update) reg.update(); })
+      .catch(function () { /* 失败不影响页面 */ });
   });
 }
 </script>
