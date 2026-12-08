@@ -1377,6 +1377,45 @@
   function refreshMobileLayout() {
     document.body.classList.toggle('nav-m-precise', isMobileView() && hasPrecise());
   }
+
+  /* 手机（≤900px，与地图栏 CSS 断点一致）：地图默认收起成一条横条，
+     省下 ~170px 竖向空间；用户手动展开后，同一次浏览里尊重他的选择 */
+  function initMapCollapse() {
+    var side = document.querySelector('.nav-side');
+    var btn = $('btnMapToggle');
+    if (!side || !btn) return;
+    var userTouched = false;
+    function narrow() {
+      return !!(window.matchMedia && window.matchMedia('(max-width: 900px)').matches);
+    }
+    function setCollapsed(on) {
+      side.classList.toggle('is-collapsed', on);
+      btn.textContent = on ? '展开地图' : '收起地图';
+      btn.setAttribute('aria-expanded', on ? 'false' : 'true');
+    }
+    btn.addEventListener('click', function () {
+      userTouched = true;
+      setCollapsed(!side.classList.contains('is-collapsed'));
+    });
+    /* 整条标题也可点：手指点小按钮容易偏，扩大触摸热区 */
+    var head = side.querySelector('.nav-map-head');
+    if (head) {
+      head.addEventListener('click', function (e) {
+        if (e.target.closest && e.target.closest('button')) return;
+        if (!narrow()) return;
+        userTouched = true;
+        setCollapsed(!side.classList.contains('is-collapsed'));
+      });
+    }
+    function apply() {
+      var n = narrow();
+      btn.hidden = !n;
+      if (n) setCollapsed(userTouched ? side.classList.contains('is-collapsed') : true);
+      else side.classList.remove('is-collapsed');
+    }
+    apply();
+    window.addEventListener('resize', apply);
+  }
   function setStep(n, noScroll) {
     currentStep = clampNum(n, 1, MOBILE_STEPS.length);
     /* 地图栏是否显示由 CSS 读 body[data-step] 决定（手机只在第 1 步露出地图） */
@@ -1842,6 +1881,7 @@
   /* 手势、分步导航、尺寸变化监听 */
   bindMiniGestures();
   initSteps();
+  initMapCollapse();
   bindResize();
   if (params.tab === 'flow') setStep(4, true);
   /* 支持 ?step=3 直达某一步：家里人转发链接时可以直接落在「该去哪一家」 */

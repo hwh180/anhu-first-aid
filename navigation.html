@@ -259,6 +259,8 @@
 .nav-split { display: block; }
 .nav-side { margin-top: var(--sp-4); }
 .nav-map-fab { display: none; }
+/* 手机专用的「展开 / 收起」开关：桌面不显示，地图常驻 */
+.nav-map-toggle { display: none; }
 
 @media (min-width: 901px) {
   body.nav-step-on .nav-split {
@@ -291,7 +293,24 @@
     position: sticky; top: calc(var(--header-h, 68px) + 8px); z-index: 20;
   }
   body.nav-step-on .nav-side .nav-map-view { height: 168px; }
-  body.nav-step-on .nav-side .nav-map-head { padding: 10px 14px 8px; gap: 8px; }
+  body.nav-step-on .nav-side .nav-map-head { padding: 10px 14px 8px; gap: 8px; flex-wrap: nowrap; }
+  body.nav-step-on .nav-side .nav-map-head > div { min-width: 0; flex: 1 1 auto; }
+  /* 手机默认收起：只剩一条 ~44px 的横条，点「展开地图」才露出缩略图，给正文腾出 170px */
+  body.nav-step-on .nav-side .nav-map-toggle {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    min-height: 28px; padding: 5px 11px; border-radius: var(--r-pill);
+    border: 1px solid var(--line); background: var(--surface);
+    color: var(--brand-700); font-size: 12.5px; font-weight: 600; line-height: 1;
+    white-space: nowrap;
+  }
+  body.nav-step-on .nav-side .nav-map-toggle:active { transform: scale(.97); }
+  body.nav-step-on .nav-side.is-collapsed .nav-map-view { display: none; }
+  /* 收起时把卡片内边距也去掉，整条只剩标题行，约 48px */
+  body.nav-step-on .nav-side.is-collapsed .nav-map-card { padding: 0; }
+  body.nav-step-on .nav-side.is-collapsed .nav-map-head { padding: 9px 14px; }
+  body.nav-step-on .nav-side.is-collapsed .nav-map-title {
+    font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   body.nav-step-on .nav-side .nav-map-title { font-size: 13.5px; }
   body.nav-step-on .nav-side .nav-map-sub { display: none; }
   body.nav-step-on .nav-side .nav-map-foot { display: none; }
@@ -582,6 +601,7 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
           <h2 class="nav-map-title" id="mapTitle">你在哪 · 附近医院在哪</h2>
           <div class="nav-map-sub">双指可放大缩小、单指可拖动；点右下角打开完整地图。</div>
         </div>
+        <button class="nav-map-toggle" id="btnMapToggle" type="button" aria-controls="mapMini" aria-expanded="false">展开地图</button>
         <button class="btn btn-soft btn-sm" id="btnMapExpand" type="button">放大地图</button>
       </div>
       <div class="nav-map-view" id="mapMini">
@@ -656,7 +676,7 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
 <script src="nav/assets/location.js?v=20261115a"></script>
 <script src="nav/assets/amap.js?v=20261115a"></script>
 <script src="nav/assets/capabilities.js?v=20261115a"></script>
-<script src="nav/assets/nav-app.js?v=20261208c"></script>
+<script src="nav/assets/nav-app.js?v=20261209b"></script>
 <script>
   /* 放大按钮有两个（卡片内 + 地图上），统一绑定 */
   document.getElementById('btnMapExpand2').addEventListener('click', function () {
