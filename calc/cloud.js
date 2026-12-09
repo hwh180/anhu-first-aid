@@ -204,7 +204,7 @@
   }
 
   function renderRows(rows) {
-    if (!rows.length) return '<div class="wbc-empty">还没有云端记录，点击上方按钮保存本次结果</div>';
+    if (!rows.length) return '<div class="wbc-empty">还没有云端记录。点上方「保存到云端」才会写入，不点就只留在本机</div>';
     return '<div class="wbc-list">' + rows.map(function (r) {
       var left, right;
       if (r._kind === 'calc') {
@@ -236,11 +236,11 @@
         '<div class="wbc-h"><b>云端记录</b>' +
           '<span class="wbc-state' + (initError ? ' off' : '') + '" id="wbcState">' +
             (initError ? '云服务未就绪' : '云数据库已连接') + '</span></div>' +
-        '<div class="wbc-note">测算记录与急救费用报销方案可保存到云端，按本机标识归类查看。' +
-          '请不要在其中填写真实姓名、身份证号等个人信息。</div>' +
+        '<div class="wbc-note">保存是可选的：不点保存，数据就只留在当前页面。' +
+          '费用测算只存参保地、金额与比例；拍照识别只存金额、报销额与项目数，不上传单据文字。</div>' +
         '<div id="wbcMsg"></div>' +
         '<div class="wbc-btns">' +
-          '<button class="wbc-btn" id="wbcSave">保存本次结果到云端</button>' +
+          '<button class="wbc-btn" id="wbcSave">保存到云端</button>' +
           '<button class="wbc-btn ghost" id="wbcRefresh">刷新记录</button>' +
         '</div>' +
         '<div id="wbcList"><div class="wbc-empty">正在读取云端记录…</div></div>' +

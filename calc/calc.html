@@ -461,7 +461,7 @@ tr.is-demo td:first-child{white-space:nowrap}
       </div>
     </div>
     <div class="chips">
-      <span class="chip">纯本地计算，数据不上传</span>
+      <span class="chip">本地测算，不自动上传</span>
       <span class="chip">参数全部可编辑</span>
       <span class="chip">适用职工医保 / 居民医保</span>
       <span class="chip">含异地急诊抢救规则</span>
@@ -810,7 +810,7 @@ tr.is-demo td:first-child{white-space:nowrap}
             <thead><tr><th>按钮</th><th>位置</th><th>默认状态</th><th>禁用条件</th><th>点击反馈与校验</th></tr></thead>
             <tbody>
               <tr><td>开始测算</td><td>分区导航条最右侧（蓝色主按钮）</td><td>费用明细非空时可用</td><td>费用明细为空 / 测算进行中</td><td>测算前与测算中结果区始终隐藏；按当前参数计算并校验有效性；通过后弹出「个人预计支出」弹窗，失败或总额为 0 时不弹窗并给出提示</td></tr>
-              <tr><td>保存本次结果</td><td>左侧「结果处理」卡片</td><td>本次有效结果生成且云数据库就绪后可用</td><td>未确认结果 / 结果已作废 / 云服务未就绪</td><td>仅保存本次弹窗所展示的结果快照并读回，提示记录编号；失败提示具体原因</td></tr>
+              <tr><td>保存到云端</td><td>左侧「结果处理」卡片</td><td>本次有效结果生成且云数据库就绪后可用</td><td>未确认结果 / 结果已作废 / 云服务未就绪</td><td>仅保存本次弹窗所展示的结果快照并读回，提示记录编号；失败提示具体原因</td></tr>
               <tr><td>查看结果与明细</td><td>右侧结果卡指标区下方</td><td>本次有效结果生成后可用</td><td>无测算结果 / 结果已作废</td><td>定位到结果区并展开「逐步计算过程」</td></tr>
               <tr><td>导出明细</td><td>左侧「结果处理」卡片</td><td>本次有效结果生成后可用</td><td>无测算结果 / 结果已作废</td><td>下载与本次结果一致的 CSV，提示已导出</td></tr>
               <tr><td>重置测算</td><td>顶部工具条右侧</td><td>始终可用</td><td>无</td><td>二次确认后恢复初始参数与空明细，刷新后提示「已重置」</td></tr>
@@ -828,7 +828,7 @@ tr.is-demo td:first-child{white-space:nowrap}
       <div class="card-h"><h2>结果处理</h2></div>
       <p class="card-desc" style="margin-left:0">基于右侧当前测算结果保存与导出，与费用录入分区分开排布。</p>
       <div class="btn-row">
-        <button class="btn op-btn" id="opSave">保存本次结果</button>
+        <button class="btn op-btn" id="opSave">保存到云端</button>
         <button class="btn op-btn" id="opExport">导出明细</button>
       </div>
     </div>
@@ -910,7 +910,7 @@ tr.is-demo td:first-child{white-space:nowrap}
 </div>
 
 <div class="footer">
-  急救医疗费用与医保报销测算工具 · 纯前端本地运算，所有输入仅保存在当前浏览器页面，不会上传或写入任何服务器<br>
+  急救医疗费用与医保报销测算工具 · 测算在浏览器本地完成，填入的费用与参数默认不上传；只有你在「云端记录」点保存时，才会把参保地、金额与比例写入云端供你自己回看<br>
   相关工具：<a href="scan.html">急救费用拍照识别与报销方案</a> · 图片识别功能会将所选图片发送至混元接口 · <a href="index.html">返回导航首页</a><br>
   政策依据参考：国家医保局 财政部《关于进一步做好基本医疗保险跨省异地就医直接结算工作的通知》（医保发〔2022〕22号）及公开政策解读；各地具体待遇以参保地医保部门发布为准
 </div>

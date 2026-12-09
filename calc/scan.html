@@ -392,7 +392,7 @@ details.fold .fold-body{padding:14px 20px 20px;border-top:1px solid var(--line2)
         <label class="switch" hidden><input type="checkbox" id="cfgProxy"><span>本地联调</span></label>
       </div>
       <div style="margin-top:10px;color:var(--muted);font-size:12px">
-        图片仅用于本次识别，不做留存；接口地址与密钥均由服务端管理。
+        图片仅用于本次识别，不做留存；识别出的文字只在你点保存时才写入云端记录。接口地址与密钥均由服务端管理。
       </div>
     </div>
   </details>
@@ -806,7 +806,7 @@ function renderPlan(){
   window.AppSnapshot = { get: function(){ return {
     kind:'expense', title:'急救费用识别方案',
     total:r.total, reimbursed:r.totalReimburse, selfPay:r.finalSelf,
-    itemCount:state.items.length, rawText:state.rawText.slice(0,2000)
+    itemCount:state.items.length, rawText:''
   }; } };
 }
 ['pDeductible','pPrepay','pRate','pCeiling','pAdjust'].forEach(function(id){
