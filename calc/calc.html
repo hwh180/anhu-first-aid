@@ -912,6 +912,7 @@ body.modal-open{overflow:hidden}
 <!-- ==================== CALCULATION ENGINE (pure, DOM-free) ==================== -->
 <script src="engine.js"></script>
 <script src="policy-store.js?v=20261209d"></script>
+<script src="policy-health.js?v=20261210a"></script>
 
 <!-- ==================== UI ==================== -->
 <script>
@@ -1896,7 +1897,17 @@ function piLoadRegions(){
       (piRegionsMeta.version ? '　<b>版本：</b>' + esc(piRegionsMeta.version) : '') +
       (piRegionsMeta.verifiedAt ? '　<b>逐条核验：</b>' + esc(piRegionsMeta.verifiedAt) : '') +
       (piRegionsMeta.overlayCount ? '　<b style="color:#8a6320">本地变更：</b>' + piRegionsMeta.overlayCount + ' 项未发布' : '') +
-      (piRegionsMeta.overlayStale ? '　<b style="color:#8f463a">本地变更已因库升级失效</b>' : '');
+      (piRegionsMeta.overlayStale ? '　<b style="color:#8f463a">本地变更已因库升级失效</b>' : '') +
+      (function(){
+        /* 核验时效角标：只在出现高优先待复核项时提示，不打扰正常使用 */
+        if (!window.PolicyHealth) return '';
+        try {
+          var q = window.PolicyHealth.quick(bundle);
+          if (!q || !q.high) return '';
+          return '　<a href="policy-admin.html" style="color:#8f463a;text-decoration:underline" ' +
+            'title="按生效期与核验时间算出的待复核清单">待复核 ' + q.high + ' 处高优先</a>';
+        } catch (e) { return ''; }
+      })();
     return piRegionsCache;
   });
 }

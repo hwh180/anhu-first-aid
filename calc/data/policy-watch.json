@@ -1,0 +1,1712 @@
+{
+ "schema": "policy-watch/v1",
+ "version": "2026-12-10a",
+ "note": "监控源清单：每条政策的官方原文 + 省级政策栏目。由 tools/watch-policy.mjs 定时抓取，比对标题/正文指纹，发现失效或内容变更即写入 findings。",
+ "updatedAt": "2026-12-09T11:36:21Z",
+ "sources": [
+  {
+   "key": "doc:hefei",
+   "kind": "doc",
+   "regionId": "hefei",
+   "name": "合肥市",
+   "role": "primary",
+   "url": "https://ybj.hefei.gov.cn/bshd/dwzskx/zgyb/15577677.html",
+   "title": "合肥市医疗保障局《2026 年合肥医保政策系列解读——1.职工医保待遇（含门诊、住院、慢性病、生育）》",
+   "docNo": ""
+  },
+  {
+   "key": "doc:hefei:x0",
+   "kind": "doc",
+   "regionId": "hefei",
+   "name": "合肥市",
+   "role": "extra",
+   "url": "https://www.hefei.gov.cn/public/14091/112413710.html",
+   "title": "合肥市人民政府《【政策标准】基本医疗保险政策文件》（住院起付标准与支付比例条文）"
+  },
+  {
+   "key": "doc:hefei:x1",
+   "kind": "doc",
+   "regionId": "hefei",
+   "name": "合肥市",
+   "role": "extra",
+   "url": "https://ybj.ah.gov.cn/public/7071/150611111.html",
+   "title": "安徽省医保局等《规范统一全省职工基本医疗保险筹资与待遇政策的指导方案》（皖医保发〔2026〕12 号，2027-01-01 施行）"
+  },
+  {
+   "key": "doc:guangzhou",
+   "kind": "doc",
+   "regionId": "guangzhou",
+   "name": "广州市",
+   "role": "primary",
+   "url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsylbzj/content/post_8689748.html",
+   "title": "广州市医保局等《关于广州市职工医疗保险和生育保险待遇标准的通知》",
+   "docNo": ""
+  },
+  {
+   "key": "doc:guangzhou:x0",
+   "kind": "doc",
+   "regionId": "guangzhou",
+   "name": "广州市",
+   "role": "extra",
+   "url": "https://www.gz.gov.cn/gz12345/kmInterfGov/kmPointDetail.do?id=1410084",
+   "title": "广州市政府 12345 知识库《2026 年职工医保待遇怎么样？》（2026 年度最高支付限额 986,658 元，更新于 2026-01-05）"
+  },
+  {
+   "key": "doc:shenzhen",
+   "kind": "doc",
+   "regionId": "shenzhen",
+   "name": "深圳市",
+   "role": "primary",
+   "url": "https://hsa.sz.gov.cn/zwgk/zcfgjzcjd/zcfg/ylbx/content/post_10826882.html",
+   "title": "深圳市人民政府令第 358 号《深圳市医疗保障办法》第三十六、三十七、三十八条",
+   "docNo": "深圳市人民政府令第 358 号"
+  },
+  {
+   "key": "doc:shenzhen:x0",
+   "kind": "doc",
+   "regionId": "shenzhen",
+   "name": "深圳市",
+   "role": "extra",
+   "url": "https://hsa.sz.gov.cn/",
+   "title": "深圳市医保局 2026 年度基本医保待遇偿付基数 177,057 元/年（据此计算连续参保满 72 个月的 6 倍限额）"
+  },
+  {
+   "key": "doc:foshan",
+   "kind": "doc",
+   "regionId": "foshan",
+   "name": "佛山市",
+   "role": "primary",
+   "url": "https://www.foshan.gov.cn/fsybj/gkmlpt/content/7/7131/post_7131138.html",
+   "title": "佛山市医疗保障局《佛山市基本医疗保险待遇保障管理办法》（佛医保〔2026〕14 号）第五、六、七条",
+   "docNo": "佛医保〔2026〕14 号"
+  },
+  {
+   "key": "doc:foshan:x0",
+   "kind": "doc",
+   "regionId": "foshan",
+   "name": "佛山市",
+   "role": "extra",
+   "url": "https://www.foshan.gov.cn/zsk/?kCode=CFS00015662",
+   "title": "佛山市政府知识库《佛山市医保待遇标准表》（2026 年 1 月 1 日起限额：在职满 12 个月 695,022 元、退休 764,524 元）"
+  },
+  {
+   "key": "doc:dongguan",
+   "kind": "doc",
+   "regionId": "dongguan",
+   "name": "东莞市",
+   "role": "primary",
+   "url": "https://www.dg.gov.cn/attachment/0/229/229273/4128108.docx",
+   "title": "《东莞市医疗保障办法》（东府〔2023〕60 号）第三十七条，东莞市医疗保障局 12345 答复引用原文",
+   "docNo": "东府〔2023〕60 号"
+  },
+  {
+   "key": "doc:dongguan:x0",
+   "kind": "doc",
+   "regionId": "dongguan",
+   "name": "东莞市",
+   "role": "extra",
+   "url": "https://www.dg.gov.cn/attachment/0/423/423401/4559128.pdf",
+   "title": "东莞市人民政府公报 2026 年第 17 期（规范最高支付限额为 6 倍，低于 2026 年度实际限额时暂按 2026 年度执行）"
+  },
+  {
+   "key": "doc:zhongshan",
+   "kind": "doc",
+   "regionId": "zhongshan",
+   "name": "中山市",
+   "role": "primary",
+   "url": "https://www.zs.gov.cn/zwgk/zfgb/zfgb202618/szfwj/content/post_2655663.html",
+   "title": "《中山市医疗保障办法》第三十一、三十二、三十三条（2026-12-01 施行）",
+   "docNo": ""
+  },
+  {
+   "key": "doc:zhongshan:x0",
+   "kind": "doc",
+   "regionId": "zhongshan",
+   "name": "中山市",
+   "role": "extra",
+   "url": "https://hsa.zs.gov.cn/attachment/0/558/558340/2583314.pdf",
+   "title": "中山市医保局《2026 年度中山市职工医疗保险缴费标准及待遇表》（统账结合三级 800 元 / 在职 90% / 退休 92%，限额 1,309,476 元）"
+  },
+  {
+   "key": "doc:zhuhai",
+   "kind": "doc",
+   "regionId": "zhuhai",
+   "name": "珠海市",
+   "role": "primary",
+   "url": "https://www.zhuhai.gov.cn/attachment/0/408/408411/3811971.pdf",
+   "title": "《珠海市人民政府关于印发珠海市基本医疗保险办法的通知》第三十三条住院支付比例",
+   "docNo": ""
+  },
+  {
+   "key": "doc:zhuhai:x0",
+   "kind": "doc",
+   "regionId": "zhuhai",
+   "name": "珠海市",
+   "role": "extra",
+   "url": "https://zhsi.zhuhai.gov.cn/rdwt/content/post_3752050.html",
+   "title": "珠海市社会保险基金管理中心《医疗保险热点问题》（起付标准与报销比例问答，2026 年更新）"
+  },
+  {
+   "key": "doc:huizhou",
+   "kind": "doc",
+   "regionId": "huizhou",
+   "name": "惠州市",
+   "role": "primary",
+   "url": "https://www.dayawan.gov.cn/gzdt/bmdt/content/mpost_5719698.html",
+   "title": "《惠州市社会基本医疗保险实施细则》（惠医保规〔2024〕1 号）住院待遇条款",
+   "docNo": "惠医保规〔2024〕1 号"
+  },
+  {
+   "key": "doc:huizhou:x0",
+   "kind": "doc",
+   "regionId": "huizhou",
+   "name": "惠州市",
+   "role": "extra",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzU4MTg5MTk4MA==&mid=2247524139&idx=1&sn=b952e6771348b375a56344a7d7258882",
+   "title": "惠州医保《“惠保保”讲医保⑨：职工医保详细解读》（住院、大病、大额补助口径）"
+  },
+  {
+   "key": "doc:jiangmen",
+   "kind": "doc",
+   "regionId": "jiangmen",
+   "name": "江门市",
+   "role": "primary",
+   "url": "https://www.jiangmen.gov.cn/jmybj/gkmlpt/content/3/3418/mpost_3418470.html",
+   "title": "江门市医保局、财政局、卫健局《关于公布 2026 年度江门市基本医疗保险（含生育保险）待遇标准的通知》",
+   "docNo": ""
+  },
+  {
+   "key": "doc:jiangmen:x0",
+   "kind": "doc",
+   "regionId": "jiangmen",
+   "name": "江门市",
+   "role": "extra",
+   "url": "https://www.jiangmen.gov.cn/bmpd/jmsylbzj/zwgk/bmwj/content/post_3418597.html",
+   "title": "江门市医保局《解读文本：2026 年度江门市基本医疗保险（含生育保险）待遇标准》（含大病保险 24 万元、合计 82 万元口径）"
+  },
+  {
+   "key": "doc:shantou",
+   "kind": "doc",
+   "regionId": "shantou",
+   "name": "汕头市",
+   "role": "primary",
+   "url": "https://www.shantou.gov.cn/ylbzj/zwgk/zcfg/content/post_2305862.html",
+   "title": "汕头市医保局《汕头市职工医保和生育保险规定知识库》（2026-06-05 更新，表 1-7 住院待遇）",
+   "docNo": ""
+  },
+  {
+   "key": "doc:shantou:x0",
+   "kind": "doc",
+   "regionId": "shantou",
+   "name": "汕头市",
+   "role": "extra",
+   "url": "https://12345.shantou.gov.cn/kmDetail.html?klpId=1122238",
+   "title": "汕头市医保局《关于公布我市 2027 年度职工和城乡居民年度统筹基金及普通门诊年度最高支付限额的通知》（2026-11-10，连续参保超 12 个月 5 倍即 55 万元）"
+  },
+  {
+   "key": "doc:zhanjiang",
+   "kind": "doc",
+   "regionId": "zhanjiang",
+   "name": "湛江市",
+   "role": "primary",
+   "url": "https://www.zhanjiang.gov.cn/hdjlpt/detail?pid=984578",
+   "title": "湛江市医疗保障局《湛江市医疗保险待遇表》（职工住院：三类医院起付 800 元 / 在职 80% / 退休 83%）",
+   "docNo": ""
+  },
+  {
+   "key": "doc:zhanjiang:x0",
+   "kind": "doc",
+   "regionId": "zhanjiang",
+   "name": "湛江市",
+   "role": "extra",
+   "url": "https://www.zhanjiang.gov.cn/hdjlpt/detail?pid=3399846",
+   "title": "湛江市人民政府 12345 答复（退休职工三甲住院报销 83%、统筹基金最高支付限额 10 万元、大病保险超限额部分 90%）"
+  },
+  {
+   "key": "doc:zhaoqing",
+   "kind": "doc",
+   "regionId": "zhaoqing",
+   "name": "肇庆市",
+   "role": "primary",
+   "url": "https://www.zhaoqing.gov.cn/sybj/content/post_2747872.html",
+   "title": "《肇庆市人民政府关于印发〈肇庆市基本医疗保险办法〉的通知》（肇府规〔2022〕8 号）第二十五条",
+   "docNo": "肇府规〔2022〕8 号"
+  },
+  {
+   "key": "doc:zhaoqing:x0",
+   "kind": "doc",
+   "regionId": "zhaoqing",
+   "name": "肇庆市",
+   "role": "extra",
+   "url": "https://mp.weixin.qq.com/s?__biz=Mzg2MTIwODY4OA==&mid=2247541876&idx=1&sn=9b1004b54fd21530cf103db71b2c0647",
+   "title": "肇庆市医保局《收藏！肇庆职工医保待遇一文说清》（2026 年大病保险起付 1 万元、限额 75 万元）"
+  },
+  {
+   "key": "doc:maoming",
+   "kind": "doc",
+   "regionId": "maoming",
+   "name": "茂名市",
+   "role": "primary",
+   "url": "http://www.xinyi.gov.cn/zdly/ylwsxx/ywgk/xyszyy/ylfwgk/content/mpost_1624815.html",
+   "title": "茂名市医疗保障局《茂名市职工医保政策待遇一览表（2026 年版）》",
+   "docNo": ""
+  },
+  {
+   "key": "doc:maoming:x0",
+   "kind": "doc",
+   "regionId": "maoming",
+   "name": "茂名市",
+   "role": "extra",
+   "url": "http://www.maoming.gov.cn/zwgk/jytabljggb/content/post_1626441.html",
+   "title": "茂名市医疗保障局《关于市十三届人大七次会议第 20260101 号建议答复的函》（职工住院三级在职 80%、封顶 30 万元、大病 1 万元起付 80%）"
+  },
+  {
+   "key": "doc:qingyuan",
+   "kind": "doc",
+   "regionId": "qingyuan",
+   "name": "清远市",
+   "role": "primary",
+   "url": "https://www.gdqy.gov.cn/qyylbzj/gkmlpt/content/1/1653/post_1653708.html",
+   "title": "清远市医保局、财政局《关于建立清远市医疗保障待遇清单制度的实施方案》（职工三级 88%、退休提高 3%）",
+   "docNo": ""
+  },
+  {
+   "key": "doc:qingyuan:x0",
+   "kind": "doc",
+   "regionId": "qingyuan",
+   "name": "清远市",
+   "role": "extra",
+   "url": "https://12345.gdqy.gov.cn/201809/page/km/FAQ/faqDetail.html?klpId=857351",
+   "title": "清远市 12345《2026 年清远市医疗保障待遇支付简表》（本地三级起付 1200 元、在职 88%、退休 91%，统筹限额 6.5 万元 + 大额 53.5 万元 + 大病 30 万元）"
+  },
+  {
+   "key": "doc:shaoguan",
+   "kind": "doc",
+   "regionId": "shaoguan",
+   "name": "韶关市",
+   "role": "primary",
+   "url": "https://www.sg.gov.cn/zfxxgkml/content/post_2335315.html",
+   "title": "《韶关市基本医疗保险实施办法》（韶府规〔2022〕18 号）第二十七至二十九条",
+   "docNo": "韶府规〔2022〕18 号"
+  },
+  {
+   "key": "doc:shaoguan:x0",
+   "kind": "doc",
+   "regionId": "shaoguan",
+   "name": "韶关市",
+   "role": "extra",
+   "url": "https://wlwz.sg.gov.cn/201904/page/order/detail.html?formId=8ba09b724f8bc72f80fb4836b5901833",
+   "title": "韶关市医保局 12345 答复（市内三级起付 1000 元、职工 80%、大额补助超限额 85%）"
+  },
+  {
+   "key": "doc:meizhou",
+   "kind": "doc",
+   "regionId": "meizhou",
+   "name": "梅州市",
+   "role": "primary",
+   "url": "https://www.meizhou.gov.cn/zzzs/fggw/content/mpost_2435149.html",
+   "title": "《梅州市人民政府关于印发梅州市职工基本医疗保险和生育保险办法的通知》第二十九条",
+   "docNo": ""
+  },
+  {
+   "key": "doc:meizhou:x0",
+   "kind": "doc",
+   "regionId": "meizhou",
+   "name": "梅州市",
+   "role": "extra",
+   "url": "https://www.meizhou.gov.cn/zwgk/zfjg/sylbzj/ybzs/content/mpost_2715631.html",
+   "title": "梅州市医保局《2026 年梅州市职工医保报销待遇标准一览表》（三级 650 元 / 在职 85% / 退休 90%，基本 15 万元 + 大额 55 万元 = 70 万元）"
+  },
+  {
+   "key": "doc:yangjiang",
+   "kind": "doc",
+   "regionId": "yangjiang",
+   "name": "阳江市",
+   "role": "primary",
+   "url": "http://www.yangjiang.gov.cn/yjylbzj/gkmlpt/content/0/813/mpost_813364.html",
+   "title": "阳江市医保局、财政局《关于调整我市职工医保及城乡居民医保待遇标准的通知》（阳医保通〔2024〕35 号）",
+   "docNo": "阳医保通〔2024〕35 号"
+  },
+  {
+   "key": "doc:yangjiang:x0",
+   "kind": "doc",
+   "regionId": "yangjiang",
+   "name": "阳江市",
+   "role": "extra",
+   "url": "http://www.yangjiang.gov.cn/yjylbzj/attachment/0/66/66629/833828.pdf",
+   "title": "阳江市医保局政策解读（三级在职 82%、退休 84%，基本 15 万元 + 大额补助 70 万元）"
+  },
+  {
+   "key": "doc:chaozhou",
+   "kind": "doc",
+   "regionId": "chaozhou",
+   "name": "潮州市",
+   "role": "primary",
+   "url": "https://www.chaozhou.gov.cn/zwgk/zfwj/content/post_3998723.html",
+   "title": "《潮州市人民政府关于印发〈潮州市基本医疗保险规定〉的通知》第三十三、三十六条",
+   "docNo": ""
+  },
+  {
+   "key": "doc:chaozhou:x0",
+   "kind": "doc",
+   "regionId": "chaozhou",
+   "name": "潮州市",
+   "role": "extra",
+   "url": "https://www.chaozhou.gov.cn/attachment/0/552/552229/3931025.pdf",
+   "title": "潮州市医保局、财政局《关于 2025 至 2027 年度潮州市大病保险及公务员补充医疗保险有关问题的通知》（职工大病 1 万元起付、本地 95%、限额 60 万元）"
+  },
+  {
+   "key": "doc:jieyang",
+   "kind": "doc",
+   "regionId": "jieyang",
+   "name": "揭阳市",
+   "role": "primary",
+   "url": "http://www.jieyang.gov.cn/attachment/0/164/164588/704935.pdf",
+   "title": "《揭阳市人民政府关于印发揭阳市职工基本医疗保险实施办法的通知》（揭府规〔2022〕6 号）第二十四条",
+   "docNo": "揭府规〔2022〕6 号"
+  },
+  {
+   "key": "doc:jieyang:x0",
+   "kind": "doc",
+   "regionId": "jieyang",
+   "name": "揭阳市",
+   "role": "extra",
+   "url": "http://www.jieyang.gov.cn/attachment/0/147/147370/923656.pdf",
+   "title": "揭阳市医疗保障事业管理中心《揭阳市医疗保障就医指南》（职工市内普通疾病三级 85%、市外 75%）"
+  },
+  {
+   "key": "doc:shanwei",
+   "kind": "doc",
+   "regionId": "shanwei",
+   "name": "汕尾市",
+   "role": "primary",
+   "url": "https://www.shanwei.gov.cn:443/attachment/0/81/81008/1218439.pdf",
+   "title": "汕尾市医保局、财政局《汕尾市医疗保障待遇清单（2026 年版）》",
+   "docNo": ""
+  },
+  {
+   "key": "doc:shanwei:x0",
+   "kind": "doc",
+   "regionId": "shanwei",
+   "name": "汕尾市",
+   "role": "extra",
+   "url": "https://www.shanwei.gov.cn/swsybj/gkmlpt/content/1/1259/post_1259375.html",
+   "title": "汕尾市医保局《汕尾市医保待遇保障政策一览表（更新）》（2026-06-29 成文：三级起付 800 元、85%、年度限额 75.4 万元）"
+  },
+  {
+   "key": "doc:heyuan",
+   "kind": "doc",
+   "regionId": "heyuan",
+   "name": "河源市",
+   "role": "primary",
+   "url": "https://www.heyuan.gov.cn/hysylbzj/gkmlpt/content/0/650/post_650206.html",
+   "title": "河源市医疗保障局《河源市基本医疗保险住院待遇政策》（起付标准与职工支付比例）",
+   "docNo": ""
+  },
+  {
+   "key": "doc:heyuan:x0",
+   "kind": "doc",
+   "regionId": "heyuan",
+   "name": "河源市",
+   "role": "extra",
+   "url": "https://www.heping.gov.cn/zfxxgkml/xylbzj/qt/content/post_588015.html",
+   "title": "和平县医保中心《2024 年河源市基本医疗保险政策宣传（住院报销政策）》（基本 45 万元 + 补充 57 万元）"
+  },
+  {
+   "key": "doc:yunfu",
+   "kind": "doc",
+   "regionId": "yunfu",
+   "name": "云浮市",
+   "role": "primary",
+   "url": "https://www.yunfu.gov.cn/xb/jcxxgk/zfgb/2024/d1q/content/post_1973220.html",
+   "title": "《云浮市人民政府办公室关于印发云浮市基本医疗保险管理办法的通知》（云府办〔2024〕1 号）第二十六条",
+   "docNo": "云府办〔2024〕1 号"
+  },
+  {
+   "key": "doc:yunfu:x0",
+   "kind": "doc",
+   "regionId": "yunfu",
+   "name": "云浮市",
+   "role": "extra",
+   "url": "https://yunfu.gov.cn/ybj/zwgk/gzdt/content/post_1877113.html",
+   "title": "云浮市医保局《关于 2025 年职工基本医疗保险和生育保险年度调整有关事项的通知》（云医保函〔2024〕419 号，统筹基金限额 553,116 元）"
+  },
+  {
+   "key": "doc:beijing",
+   "kind": "doc",
+   "regionId": "beijing",
+   "name": "北京市",
+   "role": "primary",
+   "url": "https://ybj.beijing.gov.cn/zwgk/2020_zfxxgk/2020_xxgkml/202501/t20250120_3994118.html",
+   "title": "北京市医疗保障局《城镇职工医保 门诊、住院医疗费用报销比例是多少？看这里！》",
+   "docNo": ""
+  },
+  {
+   "key": "doc:beijing:x0",
+   "kind": "doc",
+   "regionId": "beijing",
+   "name": "北京市",
+   "role": "extra",
+   "url": "https://www.beijing.gov.cn/so/topics/ylbx/ylbx.html",
+   "title": "首都之窗《北京市城镇职工基本医疗保险待遇》住院待遇表（分段至 10 万–50 万）"
+  },
+  {
+   "key": "doc:shanghai",
+   "kind": "doc",
+   "regionId": "shanghai",
+   "name": "上海市",
+   "role": "primary",
+   "url": "https://ybj.sh.gov.cn/gfxwj/20260630/dbe0d00f57084f95925e6c6df2f0e15a.html",
+   "title": "上海市医疗保障局《关于本市职工基本医疗保险 2026 医保年度转换有关事项的通知》",
+   "docNo": "沪医保规〔2026〕4 号"
+  },
+  {
+   "key": "doc:hangzhou",
+   "kind": "doc",
+   "regionId": "hangzhou",
+   "name": "杭州市",
+   "role": "primary",
+   "url": "https://www.hangzhou.gov.cn/col/col1229051171/xszfwj/art/2025/art_be0c5ecb219a497491621830b71bc2c8.html",
+   "title": "杭州市人民政府《杭州市基本医疗保障办法》",
+   "docNo": ""
+  },
+  {
+   "key": "doc:chengdu",
+   "kind": "doc",
+   "regionId": "chengdu",
+   "name": "成都市",
+   "role": "primary",
+   "url": "https://ylbzj.sc.gov.cn/scsybj/nc030401/hd_xjxq1648547759935.shtml",
+   "title": "四川省医疗保障局对成都市本级职工医保住院报销比例问题的公开答复",
+   "docNo": ""
+  },
+  {
+   "key": "doc:wuhan",
+   "kind": "doc",
+   "regionId": "wuhan",
+   "name": "武汉市",
+   "role": "primary",
+   "url": "https://www.wuhan.gov.cn/hdjl/lxgs/202607/t20260728_2826562.shtml",
+   "title": "武汉市医疗保障局关于职工医保住院及大额医保待遇的公开答复",
+   "docNo": ""
+  },
+  {
+   "key": "doc:nanjing",
+   "kind": "doc",
+   "regionId": "nanjing",
+   "name": "南京市",
+   "role": "primary",
+   "url": "https://ybj.nanjing.gov.cn/mailbox/xj-detail.html?metadataId=421641&siteId=137",
+   "title": "南京市医疗保障局信箱答复（明确三级医院起付 1000 元、在职个人自付 10%、退休 7%）",
+   "docNo": ""
+  },
+  {
+   "key": "doc:nanjing:x0",
+   "kind": "doc",
+   "regionId": "nanjing",
+   "name": "南京市",
+   "role": "extra",
+   "url": "https://ybj.nanjing.gov.cn/mailbox/xj-detail.html?metadataId=419659&siteId=137",
+   "title": "南京市医保局答复（日间住院与普通住院起付线、自付比例，2025-12-11）"
+  },
+  {
+   "key": "doc:tianjin",
+   "kind": "doc",
+   "regionId": "tianjin",
+   "name": "天津市",
+   "role": "primary",
+   "url": "https://rclk.hrss.tj.gov.cn/ecdomain/cjtynew/cjty_shbx2_2_1.html",
+   "title": "天津市人力资源和社会保障局《城镇职工基本医疗保险住院待遇标准》",
+   "docNo": ""
+  },
+  {
+   "key": "doc:tianjin:x0",
+   "kind": "doc",
+   "regionId": "tianjin",
+   "name": "天津市",
+   "role": "extra",
+   "url": "http://www.bhxqzyyy.com/system/2026/07/22/030194879.shtml",
+   "title": "天津市滨海新区中医医院《2025 年度城镇职工基本医疗保险待遇标准》（公示版，在职 12 万以下 85%、12–45 万 80%）"
+  },
+  {
+   "key": "doc:tianjin:x1",
+   "kind": "doc",
+   "regionId": "tianjin",
+   "name": "天津市",
+   "role": "extra",
+   "url": "https://fzgg.tj.gov.cn/zwgk_47325/zcjd/202503/t20250327_6894907.html",
+   "title": "天津市发展和改革委员会《关于提升城市服务保障水平促进新市民安居乐业的若干措施》政策解读（住院起付 270–1700 元、封顶 45 万元、政策范围内报销约 85%）"
+  },
+  {
+   "key": "doc:chongqing",
+   "kind": "doc",
+   "regionId": "chongqing",
+   "name": "重庆市",
+   "role": "primary",
+   "url": "https://ylbzj.cq.gov.cn/hdjl_535/gkxx/lxxd/detail.html?metadataId=1011216",
+   "title": "重庆市医疗保障局《我市职工医保一档和二档报销比例、限额是多少？》局长信箱答复",
+   "docNo": ""
+  },
+  {
+   "key": "doc:chongqing:x0",
+   "kind": "doc",
+   "regionId": "chongqing",
+   "name": "重庆市",
+   "role": "extra",
+   "url": "https://ylbzj.cq.gov.cn/zwgk_535/fdzdgknr/qtfdxx/jyta/2026nd/202608/t20260831_16008844.html",
+   "title": "重庆市医疗保障局《关于市六届人大四次会议第0153号代表建议办理情况的答复函》（在职一/二/三级 90%、87%、85%，起付 200/440/880 元）"
+  },
+  {
+   "key": "doc:xian",
+   "kind": "doc",
+   "regionId": "xian",
+   "name": "西安市",
+   "role": "primary",
+   "url": "https://ybj.xa.gov.cn/szyw/ybdt/xaybdt/641bae18f8fd1c163f6e8685.html",
+   "title": "西安市医疗保障局《关于西安医保 你关心的报销比例在这里》",
+   "docNo": ""
+  },
+  {
+   "key": "doc:xian:x0",
+   "kind": "doc",
+   "regionId": "xian",
+   "name": "西安市",
+   "role": "extra",
+   "url": "http://www.weiyang.gov.cn/ztzl/ydjyfw/fwzn/czzgbxblhfw/1.html",
+   "title": "西安市未央区人民政府《城镇职工报销比例和范围》（起付与分段比例条文）"
+  },
+  {
+   "key": "doc:suzhou",
+   "kind": "doc",
+   "regionId": "suzhou",
+   "name": "苏州市",
+   "role": "primary",
+   "url": "https://www.suzhou.gov.cn/szsrmzf/szfgfxwjk/202203/63f5aa5467ee499fb6e8b7b10e4acbcd.shtml",
+   "title": "苏州市人民政府《苏州市基本医疗保险和生育保险市级统筹基本政策和待遇标准调整方案》（职工住院待遇表）",
+   "docNo": ""
+  },
+  {
+   "key": "doc:suzhou:x0",
+   "kind": "doc",
+   "regionId": "suzhou",
+   "name": "苏州市",
+   "role": "extra",
+   "url": "https://www.sipspf.org.cn/publish/main/346/2022/20221103124911000005171/20221103124911000005171_.html",
+   "title": "苏州工业园区社会保险基金和公积金管理中心《职工医疗保险住院待遇》"
+  },
+  {
+   "key": "doc:qingdao",
+   "kind": "doc",
+   "regionId": "qingdao",
+   "name": "青岛市",
+   "role": "primary",
+   "url": "http://ybj.qingdao.gov.cn/ybyw_117/ybdt_117/202602/t20260206_10505705.shtml",
+   "title": "青岛市医疗保障局《参保职工可享受哪些普通住院待遇?》",
+   "docNo": ""
+  },
+  {
+   "key": "doc:qingdao:x0",
+   "kind": "doc",
+   "regionId": "qingdao",
+   "name": "青岛市",
+   "role": "extra",
+   "url": "http://ybj.qingdao.gov.cn/gg_117/202602/t20260204_10502903.shtml",
+   "title": "青岛市医疗保障局《青岛市社会医疗保险政策简表（2026）》"
+  },
+  {
+   "key": "doc:zhengzhou",
+   "kind": "doc",
+   "regionId": "zhengzhou",
+   "name": "郑州市",
+   "role": "primary",
+   "url": "https://zzrmyy.com/NewsDetail-17455.html",
+   "title": "郑州市医疗保障局《郑州市职工医保待遇政策明白卡》（市级三级 600 元 / 在职 90%、退休 95%）",
+   "docNo": ""
+  },
+  {
+   "key": "doc:zhengzhou:x0",
+   "kind": "doc",
+   "regionId": "zhengzhou",
+   "name": "郑州市",
+   "role": "extra",
+   "url": "https://www.zdsfy.net/kpzs/146929.jhtml",
+   "title": "郑州大学第三附属医院《郑州市医保患者住院须知》（在职 88%、基本封顶 15 万、大额 90%、合计 40 万）"
+  },
+  {
+   "key": "doc:changsha",
+   "kind": "doc",
+   "regionId": "changsha",
+   "name": "长沙市（湖南全省统一）",
+   "role": "primary",
+   "url": "https://ybj.hunan.gov.cn/ybj/first113541/firstF/f2113606/202301/t20230105_29175342.html",
+   "title": "湖南省人民政府办公厅《湖南省职工基本医疗保险实施办法》（湘政办发〔2022〕66 号）",
+   "docNo": "湘政办发〔2022〕66 号"
+  },
+  {
+   "key": "doc:changsha:x0",
+   "kind": "doc",
+   "regionId": "changsha",
+   "name": "长沙市（湖南全省统一）",
+   "role": "extra",
+   "url": "https://ybj.hunan.gov.cn/ybj/first113541/f4113601/202606/t20260622_34009417.html",
+   "title": "湖南省医疗保障局《一文读懂湖南医保：从参保到报销》（2026-06 更新，含住院与大病标准）"
+  },
+  {
+   "key": "doc:kunming",
+   "kind": "doc",
+   "regionId": "kunming",
+   "name": "昆明市",
+   "role": "primary",
+   "url": "https://wsjkw.km.gov.cn/c/2025-12-31/5046337.shtml",
+   "title": "昆明市医疗保障局、昆明市财政局《昆明市医疗保障制度筹资及待遇政策实施细则（2021 年版）》（昆医保通〔2022〕8 号）",
+   "docNo": "昆医保通〔2022〕8 号"
+  },
+  {
+   "key": "doc:kunming:x0",
+   "kind": "doc",
+   "regionId": "kunming",
+   "name": "昆明市",
+   "role": "extra",
+   "url": "http://www.kmgd.gov.cn/c/2025-07-10/7029006.shtml",
+   "title": "昆明市官渡区人民政府《昆明市基本医疗保险待遇简表》（三级 880 元、在职 85%、退休 89%、基本 8 万 + 大病 42 万）"
+  },
+  {
+   "key": "list:gd-zcfg",
+   "kind": "list",
+   "name": "广东省医保局·政策法规",
+   "url": "https://hsa.gd.gov.cn/zwgk/zcfg/",
+   "covers": "gd",
+   "coversIds": [
+    "guangzhou",
+    "shenzhen",
+    "foshan",
+    "dongguan",
+    "zhongshan",
+    "zhuhai",
+    "huizhou",
+    "jiangmen",
+    "shantou",
+    "zhanjiang",
+    "zhaoqing",
+    "maoming",
+    "qingyuan",
+    "shaoguan",
+    "meizhou",
+    "yangjiang",
+    "chaozhou",
+    "jieyang",
+    "shanwei",
+    "heyuan",
+    "yunfu"
+   ]
+  },
+  {
+   "key": "list:gd-zcjd",
+   "kind": "list",
+   "name": "广东省医保局·政策解读",
+   "url": "https://hsa.gd.gov.cn/zwgk/zcjd/",
+   "covers": "gd",
+   "coversIds": [
+    "guangzhou",
+    "shenzhen",
+    "foshan",
+    "dongguan",
+    "zhongshan",
+    "zhuhai",
+    "huizhou",
+    "jiangmen",
+    "shantou",
+    "zhanjiang",
+    "zhaoqing",
+    "maoming",
+    "qingyuan",
+    "shaoguan",
+    "meizhou",
+    "yangjiang",
+    "chaozhou",
+    "jieyang",
+    "shanwei",
+    "heyuan",
+    "yunfu"
+   ]
+  }
+ ],
+ "snapshots": {
+  "doc:hefei": {
+   "at": "2026-12-09T11:36:06Z",
+   "status": 521,
+   "lastCode": "BLOCKED"
+  },
+  "doc:hefei:x0": {
+   "at": "2026-12-09T11:36:06Z",
+   "status": 521,
+   "lastCode": "BLOCKED"
+  },
+  "doc:hefei:x1": {
+   "status": 200,
+   "title": "关于印发《规范统一全省职工基本医疗保险筹资与待遇政策的指导方案》的通知_安徽省医保局",
+   "len": 3642,
+   "hash": "192889d3fbbb",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:guangzhou": {
+   "status": 200,
+   "title": "广州市医疗保障局 广州市财政局 广州市卫生健康委员会关于广州市职工医疗保险和生育保险待遇标准的通知 - 广州市人民政府门户网站",
+   "len": 9564,
+   "hash": "9ddd85e205a3",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:guangzhou:x0": {
+   "status": 200,
+   "title": "广州12345政务服务便民热线",
+   "len": 166,
+   "hash": "7faedeb71e74",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:shenzhen": {
+   "status": 0,
+   "error": "fetch failed",
+   "lastCode": "UNREACHABLE",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:shenzhen:x0": {
+   "status": 0,
+   "error": "fetch failed",
+   "lastCode": "UNREACHABLE",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:foshan": {
+   "status": 200,
+   "title": "佛山市医疗保障局关于印发《佛山市基本医疗保险待遇保障管理办法》的通知",
+   "len": 9109,
+   "hash": "0244bdfcfeaa",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:foshan:x0": {
+   "status": 200,
+   "title": "佛山市人民政府门户网站",
+   "len": 75,
+   "hash": "97a67477c571",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:dongguan": {
+   "status": 200,
+   "title": "",
+   "len": 22226,
+   "hash": "f6e23762ad05",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:dongguan:x0": {
+   "status": 200,
+   "title": "",
+   "len": 222719,
+   "hash": "ac513aaf6e19",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:zhongshan": {
+   "status": 200,
+   "title": "中山市人民政府关于印发《中山市医疗保障办法》的通知 - 中山市人民政府门户网站（中山市人民政府办公室）",
+   "len": 16029,
+   "hash": "c5d462faa553",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:zhongshan:x0": {
+   "status": 200,
+   "title": "",
+   "len": 104336,
+   "hash": "d7cba2160941",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:zhuhai": {
+   "status": 200,
+   "title": "",
+   "len": 368250,
+   "hash": "cec834ace81e",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:zhuhai:x0": {
+   "status": 200,
+   "title": "珠海市社会保险基金管理中心网站",
+   "len": 5344,
+   "hash": "a48cdee4ec4d",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:huizhou": {
+   "status": 200,
+   "title": "社保热点问题｜我在异地住院的费用报销怎么计算的？惠州大亚湾经济技术开发区管理委员会门户网站",
+   "len": 1397,
+   "hash": "f3c94afbda0d",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:huizhou:x0": {
+   "status": 200,
+   "title": "",
+   "len": 65,
+   "hash": "c9fde04b9aa6",
+   "finalUrl": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCU9GWujQn8rdKYTmZEZaPHcllXYilj14NUn_5b6&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%3F__biz%3DMzU4MTg5MTk4MA%3D%3D%26mid%3D2247524139%26idx%3D1%26sn%3Db952e6771348b375a56344a7d7258882",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:jiangmen": {
+   "status": 200,
+   "title": "关于公布2026年度江门市基本医疗保险（含生育保险）待遇标准的通知",
+   "len": 7724,
+   "hash": "0c4a07f11d8d",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:jiangmen:x0": {
+   "status": 200,
+   "title": "解读文本：2026年度江门市基本医疗保险（含生育保险）待遇标准_政策解读_江门市医疗保障局",
+   "len": 2121,
+   "hash": "a18ca0e82bec",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:shantou": {
+   "status": 200,
+   "title": "汕头市职工医保和生育保险规定知识库（2026年10月8日更新）",
+   "len": 8786,
+   "hash": "ed5decf32826",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:shantou:x0": {
+   "status": 200,
+   "title": "知识库搜索-知识详情",
+   "len": 74,
+   "hash": "0615e0926e85",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:zhanjiang": {
+   "status": 200,
+   "title": "互动交流 - 湛江市人民政府门户网站",
+   "len": 639,
+   "hash": "a8fb6fe86a5e",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:zhanjiang:x0": {
+   "status": 200,
+   "title": "互动交流 - 湛江市人民政府门户网站",
+   "len": 818,
+   "hash": "580a6bd08c1e",
+   "at": "2026-12-09T11:36:06Z"
+  },
+  "doc:zhaoqing": {
+   "status": 200,
+   "title": "正在跳转到对应公开目录：肇庆市人民政府关于印发《肇庆市基本医疗保险办法》的通知",
+   "len": 39,
+   "hash": "d63153e917bf",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:zhaoqing:x0": {
+   "status": 200,
+   "title": "",
+   "len": 65,
+   "hash": "c9fde04b9aa6",
+   "finalUrl": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HCU9GWujiMIE9Rn29nbQ9SPFd609HSA63ui0XmmK&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%3F__biz%3DMzg2MTIwODY4OA%3D%3D%26mid%3D2247541876%26idx%3D1%26sn%3D9b1004b54fd21530cf103db71b2c0647",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:maoming": {
+   "status": 200,
+   "title": "茂名市职工医保政策待遇一览表（2026年版）-信宜市人民政府网",
+   "len": 1363,
+   "hash": "11bf5963ae82",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:maoming:x0": {
+   "status": 200,
+   "title": "茂名市医疗保障局关于市十三届人大七次会议第20260101号建议答复的函 茂名市人民政府门户网站",
+   "len": 2263,
+   "hash": "bebd6c00c930",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:qingyuan": {
+   "at": "2026-12-09T11:36:07Z",
+   "status": 405,
+   "lastCode": "BLOCKED"
+  },
+  "doc:qingyuan:x0": {
+   "status": 200,
+   "title": "清远市12345政务服务便民热线",
+   "len": 49,
+   "hash": "512f5e82d399",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:shaoguan": {
+   "status": 200,
+   "title": "《韶关市基本医疗保险实施办法》（韶府规〔2022〕18 号） - 韶关市人民政府门户网站",
+   "len": 11565,
+   "hash": "d35c0fc92b50",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:shaoguan:x0": {
+   "status": 200,
+   "title": "市民诉求",
+   "len": 80,
+   "hash": "1d5e3bb1e7ab",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:meizhou": {
+   "status": 200,
+   "title": "梅州市人民政府门户网站 法规公文 梅州市人民政府关于印发梅州市职工基本医疗保险和生育保险办法的通知",
+   "len": 9013,
+   "hash": "6c62fa18aa34",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:meizhou:x0": {
+   "status": 200,
+   "title": "梅州市职工医保、城乡居民医保报销待遇标准一览表 医保知识 梅州市医疗保障局 梅州市人民政府门户网站",
+   "len": 1145,
+   "hash": "d41dcae38673",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:yangjiang": {
+   "status": 0,
+   "error": "fetch failed",
+   "lastCode": "UNREACHABLE",
+   "at": "2026-12-09T11:36:21Z"
+  },
+  "doc:yangjiang:x0": {
+   "status": 200,
+   "title": "",
+   "len": 1200988,
+   "hash": "bcd14f257c4a",
+   "finalUrl": "https://www.yangjiang.gov.cn/yjylbzj/attachment/0/66/66629/833828.pdf",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:chaozhou": {
+   "status": 200,
+   "title": "潮州市人民政府关于印发《潮州市基本医疗保险规定》的通知 - 潮州市人民政府门户网站",
+   "len": 14262,
+   "hash": "9fc592efd0e4",
+   "at": "2026-12-09T11:36:10Z"
+  },
+  "doc:chaozhou:x0": {
+   "status": 200,
+   "title": "",
+   "len": 1368183,
+   "hash": "b50b0faa1de8",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:jieyang": {
+   "status": 200,
+   "title": "",
+   "len": 2440819,
+   "hash": "50781b326bf8",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:jieyang:x0": {
+   "status": 404,
+   "title": "",
+   "len": 0,
+   "hash": "",
+   "lastCode": "DOC_GONE",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:shanwei": {
+   "status": 200,
+   "title": "",
+   "len": 266884,
+   "hash": "0115b84ecbae",
+   "finalUrl": "https://www.shanwei.gov.cn/attachment/0/81/81008/1218439.pdf",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:shanwei:x0": {
+   "status": 200,
+   "title": "汕尾市医保待遇保障政策一览表（更新）",
+   "len": 3090,
+   "hash": "7e0c51d3124d",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:heyuan": {
+   "status": 200,
+   "title": "河源市医疗保障就医指南",
+   "len": 12539,
+   "hash": "0a72ad1b962a",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:heyuan:x0": {
+   "status": 0,
+   "error": "fetch failed",
+   "lastCode": "UNREACHABLE",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:yunfu": {
+   "status": 200,
+   "title": "云浮市人民政府办公室关于印发云浮市基本医疗保险管理办法的通知(云府办〔2024〕1号) 云浮市人民政府门户网站",
+   "len": 21004,
+   "hash": "63edca4cda2e",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:yunfu:x0": {
+   "status": 0,
+   "error": "fetch failed",
+   "lastCode": "UNREACHABLE",
+   "at": "2026-12-09T11:36:07Z"
+  },
+  "doc:beijing": {
+   "status": 200,
+   "title": "北京市医疗保障局_政务公开_政府信息公开_政府信息公开目录_城镇职工医保 | 门诊、住院医疗费用报销比例是多少？看这里！",
+   "len": 1155,
+   "hash": "5f4817ba9211",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:beijing:x0": {
+   "status": 200,
+   "title": "首都之窗-北京市政务门户网站",
+   "len": 902,
+   "hash": "1ed9f9f13476",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:shanghai": {
+   "status": 200,
+   "title": "关于本市职工基本医疗保险2026医保年度转换有关事项的通知",
+   "len": 6338,
+   "hash": "abc3db8bd6ee",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:hangzhou": {
+   "status": 200,
+   "title": "杭州市人民政府关于印发杭州市基本医疗保障办法的通知",
+   "len": 21373,
+   "hash": "aacfe89357b8",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:chengdu": {
+   "status": 200,
+   "title": "四川省医疗保障局",
+   "len": 487,
+   "hash": "f940db7366f3",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:wuhan": {
+   "status": 200,
+   "title": "咨询武汉普通退休职工医保慢特病等相关政策 - 武汉市人民政府门户网站",
+   "len": 2501,
+   "hash": "b68315211065",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:nanjing": {
+   "status": 200,
+   "title": "信箱详情",
+   "len": 34,
+   "hash": "d28184a77524",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:nanjing:x0": {
+   "status": 200,
+   "title": "信箱详情",
+   "len": 34,
+   "hash": "d28184a77524",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:tianjin": {
+   "status": 200,
+   "title": "天津市人力资源和社会保障局",
+   "len": 1010,
+   "hash": "673747f7d058",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:tianjin:x0": {
+   "status": 200,
+   "title": "城镇职工基本医疗保险",
+   "len": 1511,
+   "hash": "6527e0c38486",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:tianjin:x1": {
+   "status": 200,
+   "title": "政策解读_天津市发展和改革委员会网站_政务信息",
+   "len": 5294,
+   "hash": "c7e55adf83c6",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "doc:chongqing": {
+   "status": 200,
+   "title": "信件详情_重庆市医疗保障局",
+   "len": 262,
+   "hash": "ce981cc1e908",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:chongqing:x0": {
+   "status": 200,
+   "title": "重庆市医疗保障局关于市六届人大四次会议第0153号代表建议办理情况的答复函_重庆市医疗保障局",
+   "len": 2421,
+   "hash": "911e48200fb8",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:xian": {
+   "status": 200,
+   "title": "关于西安医保 你关心的报销比例在这里--西安市医疗保障局",
+   "len": 1865,
+   "hash": "4a9962439ccc",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:xian:x0": {
+   "status": 200,
+   "title": "城镇职工报销比例和范围-西安市未央区人民政府",
+   "len": 1814,
+   "hash": "4099523f7519",
+   "at": "2026-12-09T11:36:08Z"
+  },
+  "doc:suzhou": {
+   "status": 200,
+   "title": "市政府关于印发苏州市基本医疗保险和生育保险市级统筹基本政策和待遇标准调整方案的通知 - 苏州市人民政府",
+   "len": 5617,
+   "hash": "7dcacdb01660",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "doc:suzhou:x0": {
+   "status": 200,
+   "title": "苏州工业园区社会保险基金和公积金管理中心-办事指南—医疗保险—城镇职工",
+   "len": 2672,
+   "hash": "f1f7f3e67b89",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "doc:qingdao": {
+   "status": 200,
+   "title": "参保职工可享受哪些普通住院待遇？",
+   "len": 656,
+   "hash": "ce18e2a87a06",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "doc:qingdao:x0": {
+   "status": 200,
+   "title": "青岛市社会医疗保险政策简表（2026）",
+   "len": 936,
+   "hash": "0bee5a982394",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "doc:zhengzhou": {
+   "status": 200,
+   "title": "郑州市职工医保待遇政策明白卡 - 医保须知 - 郑州人民医院",
+   "len": 4535,
+   "hash": "b0d6b46d3a4a",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "doc:zhengzhou:x0": {
+   "status": 200,
+   "title": "郑州市医保患者住院须知-郑州大学第三附属医院",
+   "len": 1716,
+   "hash": "46d842048a39",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "doc:changsha": {
+   "status": 0,
+   "error": "fetch failed",
+   "lastCode": "UNREACHABLE",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "doc:changsha:x0": {
+   "status": 0,
+   "error": "fetch failed",
+   "lastCode": "UNREACHABLE",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "doc:kunming": {
+   "status": 200,
+   "title": "关于昆明市第十五届人大五次会议第155212号建议答复的函-2025年-昆明市卫生健康委",
+   "len": 2701,
+   "hash": "a2b4b2ca20d2",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "doc:kunming:x0": {
+   "status": 200,
+   "title": "昆明市基本医疗保险待遇简表_昆明市官渡区人民政府_公示公告",
+   "len": 2824,
+   "hash": "f6cdda2a5825",
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "list:gd-zcfg": {
+   "status": 200,
+   "len": 33820,
+   "items": [
+    {
+     "t": "广东省医疗保障局 广东省财政厅关于延长《广东省医疗保障局 广东省财政厅关于违法违规使用医疗保障基金举报奖励办法实施细则》有效期的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4991774.html"
+    },
+    {
+     "t": "广东省医疗保障局关于印发《广东省长期护理保险护理服务机构定点管理实施细则》的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4975637.html"
+    },
+    {
+     "t": "广东省医疗保障局关于印发《广东省长期护理保险经办规程》的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4972565.html"
+    },
+    {
+     "t": "广东省医疗保障局关于提升参保人基层就医保障水平的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4966426.html"
+    },
+    {
+     "t": "广东省医疗保障局转发国家医疗保障局关于做好长期护理保险支付管理工作指导意见的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/zhgl/content/post_4957583.html"
+    },
+    {
+     "t": "广东省医疗保障局关于继续延长《广东省基本医疗保险门诊特定病种业务经办规程（试行）》有效期的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4956834.html"
+    },
+    {
+     "t": "广东省医疗保障局关于继续延长《广东省基本医疗保险门诊特定病种管理办法》有效期的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4955418.html"
+    },
+    {
+     "t": "广东省医疗保障局办公室转发国家医疗保障局办公室关于印发“医保病理云索引”编码规范的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/zhgl/content/post_4948256.html"
+    },
+    {
+     "t": "广东省医疗保障局关于优化企业职工生育津贴发放方式的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4943374.html"
+    },
+    {
+     "t": "广东省医疗保障局关于优化企业职工生育津贴发放方式的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/content/post_4943373.html"
+    },
+    {
+     "t": "广东省医疗保障局 广东省人力资源和社会保障厅关于公布健康照护师（长期照护师）职业社会培训评价组织的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4937773.html"
+    },
+    {
+     "t": "广东省医疗保障局办公室转发国家医疗保障局办公室关于印发医保医用设备（成像类）编码规则和方法的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4913107.html"
+    },
+    {
+     "t": "国家医疗保障局关于印发《医疗保障基金监督检查五年行动计划（2026年—2030年）》的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/zhgl/content/post_4908670.html"
+    },
+    {
+     "t": "广东省医疗保障局 广东省人力资源和社会保障厅关于开展健康照护师（长期照护师）职业社会培训评价组织遴选工作的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4900570.html"
+    },
+    {
+     "t": "广东省医疗保障局关于做好超声刀头和预充式导管冲洗器等两类医用耗材接续采购第二年采购协议签订工作的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4879034.html"
+    },
+    {
+     "t": "广东省医疗保障局关于印发《广东省按病种付费医疗保障经办管理规程》的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4866997.html"
+    },
+    {
+     "t": "医疗保障基金使用监督管理条例实施细则",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/zhgl/content/post_4860218.html"
+    },
+    {
+     "t": "广东省医疗保障局 广东省财政厅转发国家医保局 财政部关于做好职工基本医疗保险个人账户跨省共济工作的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcfg/ylbz/content/post_4856918.html"
+    }
+   ],
+   "count": 18,
+   "at": "2026-12-09T11:36:09Z"
+  },
+  "list:gd-zcjd": {
+   "status": 200,
+   "len": 33693,
+   "items": [
+    {
+     "t": "【图解政策】一图读懂《广东省医疗保障局关于提升参保人基层就医保障水平的通知》",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4991198.html"
+    },
+    {
+     "t": "《广东省医疗保障局关于建立定点零售药店职工医保个人账户支付白名单制度的通知》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4987943.html"
+    },
+    {
+     "t": "《广东省医疗保障事业发展“十五五”规划》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4986455.html"
+    },
+    {
+     "t": "《广东省医疗保障局关于提升参保人基层就医保障水平的通知》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4979707.html"
+    },
+    {
+     "t": "《广东省医疗保障局 广东省卫生健康委关于医保支持基层医疗卫生服务发展的实施意见》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4979009.html"
+    },
+    {
+     "t": "《广东省长期护理保险护理服务机构定点管理实施细则》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4975641.html"
+    },
+    {
+     "t": "《广东省长期护理保险经办规程》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4972569.html"
+    },
+    {
+     "t": "【图解政策】一图读懂《广东省医疗保障局关于优化企业职工生育津贴发放方式的通知》",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4955349.html"
+    },
+    {
+     "t": "《广东省医疗保障局关于优化企业职工生育津贴发放方式的通知》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4949180.html"
+    },
+    {
+     "t": "【图解政策】一图读懂《广东省医疗保障局 广东省人力资源和社会保障厅关于加强长期照护师职业技能培训和等级认定工作的通知》",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4888003.html"
+    },
+    {
+     "t": "【图解政策】一图读懂《广东省按病种付费医疗保障经办管理规程》",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4887383.html"
+    },
+    {
+     "t": "《广东省医疗保障局关于开展医保定点医药机构资源配置规划工作的通知》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4886704.html"
+    },
+    {
+     "t": "《广东省医疗保障局 广东省人力资源和社会保障厅关于加强长期照护师职业技能培训和等级认定工作的通知》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4883651.html"
+    },
+    {
+     "t": "《广东省按病种付费医疗保障经办管理规程》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4866999.html"
+    },
+    {
+     "t": "【图解政策】一图读懂《广东省基本医疗保险按疾病诊断相关分组付费管理办法》",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4851738.html"
+    },
+    {
+     "t": "【图解政策】一图读懂《广东省医疗保障局关于完善公立医疗机构医疗服务价格管理机制的通知》",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4850294.html"
+    },
+    {
+     "t": "【图解政策】一图读懂广东省医疗保障局 广东省财政厅 国家税务总局广东省税务局关于印发《广东省基本医疗保险参保管理经办规程》的通知",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4848753.html"
+    },
+    {
+     "t": "【图解政策】一图读懂《广东省基本医疗保险、生育保险和工伤保险药品目录（2026年版）》及《商业健康保险创新药品目录（2025年）》",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4845161.html"
+    },
+    {
+     "t": "《广东省医疗保障局关于公布综合诊查类医疗服务价格项目的通知》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4840212.html"
+    },
+    {
+     "t": "《广东省基本医疗保险按疾病诊断相关分组付费管理办法》政策解读",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4839513.html"
+    }
+   ],
+   "count": 20,
+   "at": "2026-12-09T11:36:09Z"
+  }
+ },
+ "findings": [
+  {
+   "level": "low",
+   "code": "HTTP_ODD",
+   "key": "doc:qingyuan",
+   "name": "清远市",
+   "regionId": "qingyuan",
+   "url": "https://www.gdqy.gov.cn/qyylbzj/gkmlpt/content/1/1653/post_1653708.html",
+   "text": "返回了意外状态码 405",
+   "at": "2026-12-09T11:36:07Z",
+   "prevStatus": 412
+  },
+  {
+   "level": "low",
+   "code": "UNREACHABLE",
+   "key": "doc:yangjiang",
+   "name": "阳江市",
+   "regionId": "yangjiang",
+   "url": "http://www.yangjiang.gov.cn/yjylbzj/gkmlpt/content/0/813/mpost_813364.html",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试",
+   "at": "2026-12-09T11:36:21Z",
+   "note": "connect"
+  }
+ ],
+ "history": [
+  {
+   "at": "2026-12-09T11:35:11Z",
+   "key": "doc:jieyang:x0",
+   "name": "揭阳市",
+   "code": "DOC_GONE",
+   "level": "high",
+   "text": "原文链接返回 404，文件可能已被撤下或换了地址"
+  },
+  {
+   "at": "2026-12-09T11:35:10Z",
+   "key": "doc:hefei",
+   "name": "合肥市",
+   "code": "BLOCKED",
+   "level": "low",
+   "text": "目标站点返回 521（反爬或维护），非政策变更，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:10Z",
+   "key": "doc:hefei:x0",
+   "name": "合肥市",
+   "code": "BLOCKED",
+   "level": "low",
+   "text": "目标站点返回 521（反爬或维护），非政策变更，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:10Z",
+   "key": "doc:shenzhen",
+   "name": "深圳市",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:10Z",
+   "key": "doc:shenzhen:x0",
+   "name": "深圳市",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:11Z",
+   "key": "doc:qingyuan",
+   "name": "清远市",
+   "code": "BLOCKED",
+   "level": "low",
+   "text": "目标站点返回 412（反爬或维护），非政策变更，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:11Z",
+   "key": "doc:heyuan:x0",
+   "name": "河源市",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:11Z",
+   "key": "doc:yunfu:x0",
+   "name": "云浮市",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:12Z",
+   "key": "doc:changsha",
+   "name": "长沙市（湖南全省统一）",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:12Z",
+   "key": "doc:changsha:x0",
+   "name": "长沙市（湖南全省统一）",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:27Z",
+   "key": "doc:hefei:x1",
+   "name": "合肥市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:27Z",
+   "key": "doc:guangzhou",
+   "name": "广州市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:27Z",
+   "key": "doc:foshan",
+   "name": "佛山市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:27Z",
+   "key": "doc:zhongshan",
+   "name": "中山市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:27Z",
+   "key": "doc:jiangmen",
+   "name": "江门市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:27Z",
+   "key": "doc:shantou",
+   "name": "汕头市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:28Z",
+   "key": "doc:shaoguan",
+   "name": "韶关市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:28Z",
+   "key": "doc:meizhou",
+   "name": "梅州市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:41Z",
+   "key": "doc:yangjiang",
+   "name": "阳江市",
+   "code": "DOC_GONE",
+   "level": "high",
+   "text": "原文链接返回 404，文件可能已被撤下或换了地址"
+  },
+  {
+   "at": "2026-12-09T11:35:29Z",
+   "key": "doc:chaozhou",
+   "name": "潮州市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:28Z",
+   "key": "doc:jieyang:x0",
+   "name": "揭阳市",
+   "code": "DOC_GONE",
+   "level": "high",
+   "text": "原文链接返回 404，文件可能已被撤下或换了地址"
+  },
+  {
+   "at": "2026-12-09T11:35:28Z",
+   "key": "doc:shanwei:x0",
+   "name": "汕尾市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:28Z",
+   "key": "doc:heyuan",
+   "name": "河源市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:28Z",
+   "key": "doc:yunfu",
+   "name": "云浮市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:29Z",
+   "key": "doc:hangzhou",
+   "name": "杭州市",
+   "code": "REPEAL_FLAG",
+   "level": "high",
+   "text": "正文新出现「废止 / 失效 / 停止执行」字样，该文件可能已不再适用"
+  },
+  {
+   "at": "2026-12-09T11:35:27Z",
+   "key": "doc:hefei",
+   "name": "合肥市",
+   "code": "BLOCKED",
+   "level": "low",
+   "text": "目标站点返回 521（反爬或维护），非政策变更，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:27Z",
+   "key": "doc:hefei:x0",
+   "name": "合肥市",
+   "code": "BLOCKED",
+   "level": "low",
+   "text": "目标站点返回 521（反爬或维护），非政策变更，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:27Z",
+   "key": "doc:shenzhen",
+   "name": "深圳市",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:27Z",
+   "key": "doc:shenzhen:x0",
+   "name": "深圳市",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:28Z",
+   "key": "doc:qingyuan",
+   "name": "清远市",
+   "code": "BLOCKED",
+   "level": "low",
+   "text": "目标站点返回 412（反爬或维护），非政策变更，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:28Z",
+   "key": "doc:heyuan:x0",
+   "name": "河源市",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:28Z",
+   "key": "doc:yunfu:x0",
+   "name": "云浮市",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:29Z",
+   "key": "doc:changsha",
+   "name": "长沙市（湖南全省统一）",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:35:29Z",
+   "key": "doc:changsha:x0",
+   "name": "长沙市（湖南全省统一）",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  },
+  {
+   "at": "2026-12-09T11:36:07Z",
+   "key": "doc:qingyuan",
+   "name": "清远市",
+   "code": "HTTP_ODD",
+   "level": "low",
+   "text": "返回了意外状态码 405"
+  },
+  {
+   "at": "2026-12-09T11:36:21Z",
+   "key": "doc:yangjiang",
+   "name": "阳江市",
+   "code": "UNREACHABLE",
+   "level": "low",
+   "text": "本机网络暂时打不开（fetch failed），不代表政策失效，下次再试"
+  }
+ ],
+ "lastRun": {
+  "at": "2026-12-09T11:36:21Z",
+  "date": "2026-12-09",
+  "sources": 72,
+  "ok": 70,
+  "baseline": 0,
+  "counts": {
+   "high": 0,
+   "mid": 0,
+   "low": 2
+  }
+ }
+}

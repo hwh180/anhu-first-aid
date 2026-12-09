@@ -132,12 +132,39 @@ details.ev .evb{margin-top:5px;background:#fdf9f2;border:1px solid var(--line2);
 .chg-list{margin:6px 0 0;padding-left:16px;font-size:12px;color:var(--ink2)}
 .chg-list li{margin:2px 0}
 
+/* 核验雷达 */
+.statgrid.five{grid-template-columns:repeat(5,1fr)}
+.stat.p5 .v.hi{color:var(--red)}
+.hrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.hrow .chip{font-size:11.5px;padding:4px 10px;border-radius:20px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer}
+.hrow .chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.hrow .chip b{font-variant-numeric:tabular-nums}
+.why{font-size:12px;line-height:1.65;color:var(--ink2)}
+.why i{font-style:normal;color:var(--muted)}
+.act{font-size:12px;line-height:1.65;color:#4a3f33}
+
+/* 发布面板 */
+.pstep{display:flex;gap:9px;align-items:flex-start;padding:6px 0;border-bottom:1px dashed var(--line2);font-size:12.5px}
+.pstep:last-child{border-bottom:0}
+.pstep .ic{width:17px;height:17px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:11px;font-weight:700;margin-top:1px}
+.pstep.run .ic{background:var(--brand-soft);color:var(--brand)}
+.pstep.ok .ic{background:#d9e7cd;color:#4e6b3d}
+.pstep.warn .ic{background:var(--amber-soft);color:var(--amber)}
+.pstep.err .ic{background:var(--red-soft);color:var(--red)}
+.pstep .lb{flex:none;min-width:104px;color:var(--ink2)}
+.pstep .dt{color:var(--muted);word-break:break-all}
+.pstep.err .dt{color:var(--red)}
+.tokbox{background:#fdf9f2;border:1px solid var(--line2);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--ink2);line-height:1.75}
+
 @media(max-width:760px){
   .statgrid{grid-template-columns:repeat(2,1fr)}
+  .statgrid.five{grid-template-columns:repeat(2,1fr)}
   .row2,.row3{grid-template-columns:1fr}
   .wrap{padding:0 14px 48px}
   .card-b{padding:14px}
   .toplinks{display:none}
+  .pstep{flex-wrap:wrap}
+  .pstep .lb{min-width:0;width:100%}
 }
 </style>
 </head>
@@ -165,11 +192,12 @@ details.ev .evb{margin-top:5px;background:#fdf9f2;border:1px solid var(--line2);
 
 <div class="wrap">
 
-  <div class="statgrid">
+  <div class="statgrid five">
     <div class="stat"><div class="k">政策库版本</div><div class="v" id="sVer">—</div></div>
     <div class="stat"><div class="k">收录地区</div><div class="v" id="sRegions">—<small>个</small></div></div>
     <div class="stat"><div class="k">本地未发布变更</div><div class="v" id="sOverlay">—<small>条</small></div></div>
     <div class="stat"><div class="k">变更记录</div><div class="v" id="sAudit">—<small>条</small></div></div>
+    <div class="stat p5"><div class="k">待复核地区</div><div class="v" id="sHealth">—<small>个</small></div></div>
   </div>
 
   <!-- 步骤 1 -->
@@ -286,18 +314,116 @@ details.ev .evb{margin-top:5px;background:#fdf9f2;border:1px solid var(--line2);
     </div>
   </div>
 
+  <!-- 步骤 5 -->
+  <div class="card" id="cardHealth">
+    <div class="card-h">
+      <div class="step">5</div><h2>政策核验时效</h2>
+      <div class="sp">
+        <button class="btn ghost sm" id="btnHealthMd">导出待复核清单</button>
+      </div>
+    </div>
+    <div class="card-b">
+      <div class="hrow" id="healthChips">
+        <button class="chip on" data-hf="all">全部 <b id="hcAll">0</b></button>
+        <button class="chip" data-hf="high">高优先 <b id="hcHigh">0</b></button>
+        <button class="chip" data-hf="overdue">已逾期 <b id="hcOver">0</b></button>
+        <button class="chip" data-hf="soon">30 天内到期 <b id="hcSoon">0</b></button>
+      </div>
+      <div id="healthMsg"></div>
+      <div id="healthBox"><div class="empty">正在计算…</div></div>
+      <div class="hint" id="healthRule"></div>
+    </div>
+  </div>
+
+  <!-- 步骤 6 -->
+  <div class="card" id="cardPublish">
+    <div class="card-h">
+      <div class="step">6</div><h2>发布到线上</h2>
+      <div class="sp">校验通过后，让所有访客看到新政策</div>
+    </div>
+    <div class="card-b">
+      <div class="row3 mb">
+        <div><div class="k" style="font-size:11.5px;color:var(--muted)">目标仓库</div><div id="pubRepo" style="font-weight:600;font-size:13px">—</div></div>
+        <div><div class="k" style="font-size:11.5px;color:var(--muted)">线上版本</div><div id="pubRemote" style="font-weight:600;font-size:13px">—</div></div>
+        <div><div class="k" style="font-size:11.5px;color:var(--muted)">待发布内容</div><div id="pubOverlay" style="font-weight:600;font-size:13px">—</div></div>
+      </div>
+
+      <div class="tokbox mb">
+        <b>GitHub 凭据</b><br>
+        需要一枚 <b>fine-grained token</b>：Repository access 只选 <code>hwh180/anhu-first-aid</code>，
+        Permissions 里把 <code>Contents</code> 设为 <b>Read and write</b>（想用「等构建完成」再加 <code>Pages: Read</code>）。
+        建议有效期设 90 天。凭据只存在这台机器的浏览器里，不会写进代码库、也不会出现在导出文件里。
+        <div id="tokenState" style="margin-top:7px;color:var(--muted)">未配置凭据</div>
+      </div>
+
+      <div class="row2 mb">
+        <div>
+          <label class="f">凭据（粘贴后点保存）</label>
+          <input type="password" id="fToken" placeholder="github_pat_xxxxxxxxxxxx" autocomplete="off">
+        </div>
+        <div>
+          <label class="f">提交说明 <span>（可选，留空自动生成）</span></label>
+          <input type="text" id="fCommitMsg" placeholder="政策库更新：佛山市 起付线 1000 → 1200 元">
+        </div>
+      </div>
+      <div class="btnrow" style="margin-top:0">
+        <button class="btn ghost sm" id="btnSaveToken">保存凭据</button>
+        <button class="btn ghost sm" id="btnClearToken">清除凭据</button>
+        <button class="btn ghost sm" id="btnProbe">检查远端状态（演练，不写入）</button>
+      </div>
+
+      <div id="pubMsg"></div>
+      <div id="pubSteps" style="margin-top:10px"></div>
+
+      <div class="btnrow">
+        <button class="btn" id="btnPublish">发布到线上</button>
+        <button class="btn ghost sm" id="btnVerify">重新核对上线结果</button>
+        <button class="btn danger sm" id="btnRevert" style="display:none">回退本次发布</button>
+        <span id="pubCommit" class="hint" style="margin:0"></span>
+      </div>
+      <div class="hint">
+        发布会改写仓库里的 <code>calc/data/policy-regions.json</code>，GitHub Pages 重新构建（一般 30–90 秒）后全站生效。
+        提交前会核对线上版本，若别人已经先发布过会中止并提示，不会覆盖他人改动。
+      </div>
+    </div>
+  </div>
+
+  <!-- 步骤 7 -->
+  <div class="card" id="cardWatch">
+    <div class="card-h">
+      <div class="step">7</div><h2>政策监控</h2>
+      <div class="sp">
+        <button class="btn ghost sm" id="btnWatchReload">刷新监控结果</button>
+      </div>
+    </div>
+    <div class="card-b">
+      <div id="watchSum"><div class="empty">正在读取监控结果…</div></div>
+      <div id="watchMsg"></div>
+      <div id="watchBox"></div>
+      <div class="hint">
+        监控由本机定时任务运行 <code>tools/watch-policy.mjs</code> 完成：逐个打开库里引用的官方原文，
+        比对标题与正文指纹，并识别「废止 / 失效 / 停止执行」字样。抓不到时会明确区分
+        <b>站点反爬</b> 与 <b>文件真的没了</b>，避免误报。发现变化后，把该条原文贴到上面第 1 步生成补丁即可。
+      </div>
+    </div>
+  </div>
+
   <div class="msg info" style="margin-top:4px">
-    <b>关于「自动更新」的边界（请务必了解）</b>
+    <b>现在这套东西是怎么闭环的</b>
     <ul>
-      <li>本站是纯静态站点，浏览器无法直接改写服务器上的 <code>data/policy-regions.json</code>。因此变更写入的是<b>本地覆盖层</b>，在本机立即生效、可随时回滚。</li>
-      <li>要让所有访客都看到新政策，需在确认无误后点「导出合并后的政策库」，用它替换 <code>data/policy-regions.json</code> 并发布；或把补丁包放到远端地址，让其他人在本页面「拉取并比对」后应用。</li>
-      <li>基线版本号变化（站点发新版）时，旧覆盖层会自动忽略，避免旧补丁打在新规则上。</li>
+      <li><b>发现</b>：第 7 步的监控每天打开库里引用的官方原文，发现失效或修订就列出来（第 5 步同时按生效期与核验时间算出「谁该复核了」）。</li>
+      <li><b>改对</b>：把变化后的原文贴到第 1 步，自动抽字段 → 差异分类 → 三重校验（schema、取值域、引擎试算）→ 写入本地覆盖层，可逐条回滚。</li>
+      <li><b>传出去</b>：第 6 步把校验通过的整库提交到 GitHub，Pages 重建后所有访客生效；提交前记下 HEAD，发错了能一键退回。</li>
+      <li><b>边界</b>：凭据只在本机；别人拿不到你的 token，也就改不了你的库。基线版本号变化时旧覆盖层自动忽略，防止旧补丁打在新规则上。</li>
+      <li><b>仍需人判断的部分</b>：原文抽取是启发式的，置信度低的候选必须你自己挑；「超限型二次报销」等未建模口径仍会在高额费用时高估自付。</li>
     </ul>
   </div>
 </div>
 
 <script src="engine.js"></script>
 <script src="policy-store.js?v=20261209d"></script>
+<script src="policy-health.js?v=20261210a"></script>
+<script src="policy-publish.js?v=20261210a"></script>
 <script>
 (function(){
   'use strict';
@@ -312,6 +438,12 @@ details.ev .evb{margin-top:5px;background:#fdf9f2;border:1px solid var(--line2);
   function yuan(n){ if(n===null||n===undefined) return '—'; return Number(n).toLocaleString('zh-CN'); }
   function msg(html, kind){
     var el = $('#loadMsg');
+    el.innerHTML = html ? '<div class="msg ' + (kind||'info') + '">' + html + '</div>' : '';
+  }
+  /* 给任意卡片写提示，避免所有消息都堆到第 1 步 */
+  function cardMsg(sel, html, kind){
+    var el = $(sel);
+    if (!el) return;
     el.innerHTML = html ? '<div class="msg ' + (kind||'info') + '">' + html + '</div>' : '';
   }
 
@@ -330,6 +462,7 @@ details.ev .evb{margin-top:5px;background:#fdf9f2;border:1px solid var(--line2);
         }).join('');
         refreshStats();
         renderAudit();
+        onBaseReady();
       })
       .catch(function(e){
         msg('<b>政策库加载失败</b>：' + esc(e.message) + '<br>请确认本页与 <code>data/policy-regions.json</code> 在同一站点目录下。', 'err');
@@ -767,6 +900,385 @@ details.ev .evb{margin-top:5px;background:#fdf9f2;border:1px solid var(--line2);
     if (!confirm('清空本机变更记录？（已生效的变更不受影响）')) return;
     PS.clearAudit(); renderAudit(); refreshStats(); msg('变更记录已清空。', 'ok');
   });
+
+  /* ================= 核验时效雷达 ================= */
+  var PH = window.PolicyHealth, PPub = window.PolicyPublish;
+  var healthRes = null, healthFilter = 'all';
+
+  function todayISO(){
+    var d = new Date();
+    function p(n){ return ('0' + n).slice(-2); }
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+  }
+  function nameOf(id){
+    var r = (baseBundle && baseBundle.regions || []).filter(function(x){ return x.id === id; })[0];
+    return r ? r.name : id;
+  }
+
+  function renderHealth(){
+    if (!PH || !baseBundle) return;
+    var merged = PS.mergeOverlay(baseBundle);
+    healthRes = PH.assess(merged, { today: todayISO() });
+    var c = healthRes.counts, over = 0, soon = 0, todo = 0;
+    healthRes.items.forEach(function(x){
+      if (x.level === 'ok') return;
+      todo++;
+      if (x.reviewIn < 0) over++;
+      else if (x.reviewIn <= 30) soon++;
+    });
+    $('#hcAll').textContent = todo;
+    $('#hcHigh').textContent = c.high;
+    $('#hcOver').textContent = over;
+    $('#hcSoon').textContent = soon;
+
+    var sv = $('#sHealth');
+    sv.innerHTML = c.high + '<small>高</small> · ' + todo + '<small>待办</small>';
+    sv.className = 'v' + (c.high ? ' hi' : '');
+
+    $('#healthRule').innerHTML = '判定规则：' + PH.RULES.map(function(r){
+      return '<b>' + esc(r.name) + '</b>';
+    }).join('、') + '。下次复核日按地区错开，避免同一天集中到期；核验日以库内记录为准，不会因为「发布」而被刷新。';
+    renderHealthRows();
+  }
+
+  function renderHealthRows(){
+    if (!healthRes) return;
+    var items = healthRes.items.filter(function(x){
+      if (healthFilter === 'high') return x.level === 'high';
+      if (healthFilter === 'overdue') return x.level !== 'ok' && x.reviewIn < 0;
+      if (healthFilter === 'soon') return x.level !== 'ok' && x.reviewIn >= 0 && x.reviewIn <= 30;
+      return true;
+    });
+    if (!items.length) {
+      $('#healthBox').innerHTML = '<div class="empty">这个筛选条件下没有地区。</div>';
+      return;
+    }
+    var lvName = { high: '高', mid: '中', low: '低', ok: '—' };
+    var lvCls = { high: 'bad', mid: 'medium', low: 'low', ok: 'ok' };
+    var rows = items.map(function(x){
+      var why = x.reasons.map(function(r){
+        return '<div>' + esc(r.text) + '</div>';
+      }).join('') || '<i>暂无风险</i>';
+      var dueTxt = x.reviewIn < 0
+        ? '<span style="color:var(--red)">已逾期 ' + (-x.reviewIn) + ' 天</span>'
+        : (x.reviewIn === 0 ? '今日' : '还剩 ' + x.reviewIn + ' 天');
+      return '<tr>' +
+        '<td><b>' + esc(x.name) + '</b>' + (x.regionId ? '<div style="font-size:11px;color:var(--muted)">' + esc(x.regionId) + '</div>' : '') + '</td>' +
+        '<td><span class="bdg ' + (lvCls[x.level] || 'low') + '">' + (lvName[x.level] || '') + '</span></td>' +
+        '<td class="why">' + why + '</td>' +
+        '<td class="act">' + esc(x.action || '—') + '</td>' +
+        '<td class="num">' + esc(x.due) + '<div style="font-size:11px">' + dueTxt + '</div></td>' +
+        '<td>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">原文</a>' : '<i>缺</i>') + '</td>' +
+      '</tr>';
+    }).join('');
+    $('#healthBox').innerHTML = '<div class="tw"><table>' +
+      '<thead><tr><th>地区</th><th>优先级</th><th>待复核原因</th><th>建议动作</th><th>下次复核</th><th>原文</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div>';
+  }
+
+  Array.prototype.forEach.call(document.querySelectorAll('#healthChips .chip'), function(ch){
+    ch.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#healthChips .chip'), function(x){ x.classList.remove('on'); });
+      ch.classList.add('on');
+      healthFilter = ch.dataset.hf;
+      renderHealthRows();
+    });
+  });
+
+  $('#btnHealthMd').addEventListener('click', function(){
+    if (!healthRes) return;
+    var md = PH.toMarkdown(healthRes, { only: 'actionable' });
+    var blob = new Blob([md], { type: 'text/markdown;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'policy-review-todo-' + todayISO() + '.md';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    cardMsg('#healthMsg', '已导出待复核清单（Markdown），可直接贴进任务系统或发给同事。', 'ok');
+  });
+
+  /* ================= 发布到线上 ================= */
+  var LS_LASTPUB = 'wb_pub_last_v1';
+  var publishing = false;
+
+  function lastPub(){
+    try { return JSON.parse(localStorage.getItem(LS_LASTPUB) || 'null'); } catch (e) { return null; }
+  }
+
+  function renderPublishState(){
+    if (!PPub) return;
+    $('#pubRepo').textContent = PPub.CFG.owner + '/' + PPub.CFG.repo + ' · ' + PPub.CFG.branch;
+    var ti = PPub.tokenInfo();
+    $('#tokenState').innerHTML = ti.has
+      ? ('已保存凭据 <b>' + esc(ti.hint) + '</b>，保存于 ' + esc(fmtTime(ti.savedAt)) +
+         (ti.looksFine ? '' : ' <span style="color:#8a6320">（前缀不像 GitHub token，请确认）</span>'))
+      : '未配置凭据：可以演练检查，但不能发布。';
+
+    var ov = PS.getOverlay();
+    var n = (ov.patches || []).reduce(function(a, p){ return a + (p.changes || []).length; }, 0);
+    var lp = lastPub();
+    var merged = PS.mergeOverlay(baseBundle);
+    var nextVer = PPub.nextVersion((merged.meta && merged.meta.version) || '', todayISO());
+    $('#pubOverlay').innerHTML = (n ? n + ' 项本地变更' : '无本地变更（可发布全库）') +
+      '<div style="font-size:11px;color:var(--muted);font-weight:400">发布后版本 ' + esc(nextVer) + '</div>';
+
+    if (lp && lp.head) {
+      $('#btnRevert').style.display = '';
+      $('#pubCommit').innerHTML = '上次发布 ' + esc(fmtTime(lp.at)) + ' · commit ' +
+        (lp.url ? '<a href="' + esc(lp.url) + '" target="_blank" rel="noopener">' + esc(String(lp.sha).slice(0, 7)) + '</a>' : esc(String(lp.sha).slice(0, 7)));
+    } else {
+      $('#btnRevert').style.display = 'none';
+      $('#pubCommit').textContent = '';
+    }
+  }
+
+  function pubMsg(html, kind){
+    $('#pubMsg').innerHTML = html ? '<div class="msg ' + (kind || 'info') + '">' + html + '</div>' : '';
+  }
+  function clearSteps(){ $('#pubSteps').innerHTML = ''; }
+
+  function renderPubStep(s){
+    var box = $('#pubSteps');
+    var el = box.querySelector('[data-k="' + s.key + '"]');
+    if (!el) { el = document.createElement('div'); el.setAttribute('data-k', s.key); box.appendChild(el); }
+    var ic = { run: '·', ok: '✓', warn: '!', err: '×' }[s.status] || '·';
+    el.className = 'pstep ' + s.status;
+    el.innerHTML = '<div class="ic">' + ic + '</div><div class="lb">' + esc(s.label) + '</div>' +
+      '<div class="dt">' + esc(s.detail || '') + '</div>';
+  }
+
+  function buildPublishPayload(){
+    if (!baseBundle) return null;
+    var merged = PS.mergeOverlay(baseBundle);
+    merged.meta = merged.meta || {};
+    var cur = merged.meta.version || '';
+    merged.meta.version = PPub.nextVersion(cur, todayISO());
+    merged.meta.publishedAt = todayISO();
+
+    var text = PS.serializeBundle(merged);
+    var bundle = JSON.parse(text);
+
+    var ov = PS.getOverlay();
+    var changes = [], expect = [];
+    (ov.patches || []).forEach(function(p){
+      (p.changes || []).forEach(function(c){
+        changes.push({
+          regionId: c.regionId,
+          regionName: nameOf(c.regionId),
+          path: c.path,
+          label: PS.FIELD_LABELS[c.path] || c.path,
+          beforeText: PS.displayValue(c.path, c.before),
+          afterText: PS.displayValue(c.path, c.after)
+        });
+      });
+    });
+    changes.slice(0, 2).forEach(function(c){
+      var v = PS.getPath(merged.regions.filter(function(r){ return r.id === c.regionId; })[0], c.path);
+      expect.push({ regionId: c.regionId, path: c.path, value: v });
+    });
+
+    var firstSrc = (((ov.patches || [])[0] || {}).source) || {};
+    return {
+      text: text,
+      bundle: bundle,
+      expect: expect,
+      ctx: {
+        changes: changes,
+        regionNames: changes.map(function(c){ return c.regionName; }).filter(function(v, i, a){ return a.indexOf(v) === i; }),
+        sourceTitle: firstSrc.title || '',
+        docNo: firstSrc.docNo || '',
+        sourceUrl: firstSrc.url || ''
+      }
+    };
+  }
+
+  async function doPublish(dry){
+    if (publishing || !PPub) return;
+    var prep = null;
+    try { prep = buildPublishPayload(); } catch (e) {
+      pubMsg('准备发布内容时出错：' + esc(e.message || e), 'err');
+      return;
+    }
+    if (!prep) { pubMsg('政策库尚未载入完成。', 'err'); return; }
+
+    if (!dry) {
+      var lp = lastPub();
+      var tip = '即将改写线上仓库 ' + PPub.CFG.owner + '/' + PPub.CFG.repo + ' 的 ' + PPub.CFG.path +
+        '，版本 ' + prep.bundle.meta.version + '，共 ' + prep.bundle.regions.length + ' 个地区。\n\n' +
+        '提交后约 30–90 秒全站生效。' + (lp && lp.head ? '如需撤销，可点「回退本次发布」。' : '') + '\n\n确定发布吗？';
+      if (!confirm(tip)) return;
+    }
+
+    publishing = true;
+    clearSteps();
+    pubMsg('');
+    $('#btnPublish').disabled = $('#btnProbe').disabled = true;
+
+    try {
+      var res = await PPub.publish({
+        text: prep.text,
+        bundle: prep.bundle,
+        baseVersion: baseVersion,
+        dryRun: !!dry,
+        message: ($('#fCommitMsg') ? $('#fCommitMsg').value.trim() : ''),
+        messageCtx: prep.ctx,
+        expect: prep.expect,
+        onStep: renderPubStep
+      });
+
+      if (dry) {
+        var warn = (res.steps || []).filter(function(s){ return s.status === 'warn' || s.status === 'err'; });
+        pubMsg('演练完成：没有写入任何内容。' + (warn.length ? '有 ' + warn.length + ' 处提示，建议先处理。' : '各项检查通过，可以发布。'), warn.length ? 'warn' : 'ok');
+      } else {
+        var lp2 = { at: new Date().toISOString(), sha: res.commit.sha, url: res.commit.url, head: res.commit.head, version: prep.bundle.meta.version };
+        try { localStorage.setItem(LS_LASTPUB, JSON.stringify(lp2)); } catch (e) {}
+        var vOk = res.verify && res.verify.ok;
+        pubMsg('已提交到线上（commit ' + String(res.commit.sha).slice(0, 7) + '）。' +
+          (vOk ? '回读校验通过：线上已是 <b>' + esc(res.verify.version) + '</b>，' + res.verify.regions + ' 个地区。'
+               : '回读暂未确认（CDN 可能有几分钟延迟），可点「重新核对上线结果」。') +
+          '<br><span style="color:#6b5c4c">本地覆盖层仍保留；刷新后若线上已是新版本，覆盖层会自动失效不再叠加，不必手动清。</span>',
+          vOk ? 'ok' : 'warn');
+        renderPublishState();
+        renderAudit();
+      }
+    } catch (e) {
+      pubMsg('<b>发布未完成</b>：' + esc(e.message || e) +
+        ((e.steps && e.steps.length) ? '<br><span style="font-size:12px">已完成的步骤见下方，未写入任何内容的部分可安全重试。</span>' : ''), 'err');
+    } finally {
+      publishing = false;
+      $('#btnPublish').disabled = $('#btnProbe').disabled = false;
+    }
+  }
+
+  $('#btnPublish').addEventListener('click', function(){ doPublish(false); });
+  $('#btnProbe').addEventListener('click', function(){ doPublish(true); });
+
+  $('#btnSaveToken').addEventListener('click', function(){
+    var v = $('#fToken').value.trim();
+    if (!v) { pubMsg('请先粘贴凭据，再点保存。', 'warn'); return; }
+    PPub.setToken(v);
+    $('#fToken').value = '';
+    renderPublishState();
+    pubMsg('凭据已保存在本机浏览器。建议随后点「检查远端状态」验证一下权限是否够。', 'ok');
+  });
+  $('#btnClearToken').addEventListener('click', function(){
+    if (!confirm('清除本机保存的 GitHub 凭据？清除后无法再发布，直到重新填入。')) return;
+    PPub.clearToken(); renderPublishState(); pubMsg('凭据已清除。', 'ok');
+  });
+
+  $('#btnVerify').addEventListener('click', async function(){
+    if (!PPub) return;
+    var merged = PS.mergeOverlay(baseBundle);
+    var lp = lastPub();
+    var expectVer = (lp && lp.version) || PPub.nextVersion((merged.meta && merged.meta.version) || '', todayISO());
+    pubMsg('正在核对线上文件…', 'info');
+    try {
+      var v = await PPub.verifyRemote({ expectVersion: expectVer, expectRegions: merged.regions.length });
+      if (v.ok) pubMsg('核对通过：线上版本 <b>' + esc(v.version) + '</b>，' + v.regions + ' 个地区，核验日 ' + esc(v.verifiedAt || '—') + '。', 'ok');
+      else pubMsg('核对未通过：<br>' + v.problems.map(esc).join('<br>') + '<br><span style="font-size:12px">若刚发布，可能是 CDN 尚未刷新，稍等几分钟再试。</span>', 'warn');
+    } catch (e) {
+      pubMsg('核对失败：' + esc(e.message || e), 'err');
+    }
+  });
+
+  $('#btnRevert').addEventListener('click', async function(){
+    var lp = lastPub();
+    if (!lp || !lp.head) { pubMsg('没有可回退的目标版本。', 'warn'); return; }
+    if (!confirm('把线上分支指回本次发布前（' + String(lp.head).slice(0, 7) + '）？\n\n这会立刻影响所有访客，Pages 重建约 1 分钟。')) return;
+    try {
+      var r = await PPub.revert({ targetSha: lp.head });
+      pubMsg(r.unchanged ? '线上已在目标版本，无需回退。'
+        : '已回退到 ' + String(r.sha).slice(0, 7) + '（原 ' + String(r.from).slice(0, 7) + '）。Pages 重建约 1 分钟后全站生效。', 'ok');
+      try { localStorage.removeItem(LS_LASTPUB); } catch (e) {}
+      renderPublishState();
+    } catch (e) {
+      pubMsg('回退失败：' + esc(e.message || e), 'err');
+    }
+  });
+
+  /* ================= 政策监控 ================= */
+  var watchData = null;
+
+  function loadWatch(){
+    fetch('data/policy-watch.json', { cache: 'no-cache' })
+      .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(d){ watchData = d; renderWatch(); })
+      .catch(function(e){
+        $('#watchSum').innerHTML = '<div class="msg warn">监控结果读取失败：' + esc(e.message) +
+          '。若文件尚未生成，先在本机运行 <code>node tools/watch-policy.mjs</code>。</div>';
+      });
+  }
+
+  function renderWatch(){
+    var d = watchData || {};
+    var lr = d.lastRun || {};
+    var f = d.findings || [];
+    var hi = f.filter(function(x){ return x.level === 'high'; }).length;
+    var mid = f.filter(function(x){ return x.level === 'mid'; }).length;
+    var lo = f.filter(function(x){ return x.level === 'low'; }).length;
+    var srcN = (d.sources || []).length;
+
+    $('#watchSum').innerHTML =
+      '<div class="hrow" style="margin-bottom:8px">' +
+        '<span class="bdg ' + (hi ? 'bad' : 'ok') + '">高 ' + hi + '</span>' +
+        '<span class="bdg medium">中 ' + mid + '</span>' +
+        '<span class="bdg low">低 ' + lo + '</span>' +
+        '<span class="at" style="font-size:12px;color:var(--muted)">' +
+          (lr.date ? ('最近检查 ' + esc(lr.date) + ' · 抓取 ' + esc(lr.sources || srcN) + ' 个源 · 正常 ' + esc(lr.ok || 0)) : '尚未运行过') +
+        '</span>' +
+      '</div>';
+
+    if (!f.length) {
+      $('#watchBox').innerHTML = '<div class="empty">' +
+        (lr.date ? '本轮没有发现需要处理的变化。' : '还没有监控结果。在本机运行 <code>node tools/watch-policy.mjs</code> 建立基线，之后每天定时跑一次即可。') +
+        '</div>';
+      return;
+    }
+
+    var lvName = { high: '高', mid: '中', low: '低' };
+    var lvCls = { high: 'bad', mid: 'medium', low: 'low' };
+    var rows = f.map(function(x){
+      var act = '';
+      if (x.code === 'DOC_GONE' || x.code === 'REPEAL_FLAG' || x.code === 'CONTENT_CHANGED' || x.code === 'TITLE_CHANGED') {
+        act = '<button class="btn ghost sm" data-usefix="' + esc(x.url) + '" data-usename="' + esc(x.name || '') + '">填入第 1 步</button>';
+      }
+      return '<tr>' +
+        '<td><span class="bdg ' + (lvCls[x.level] || 'low') + '">' + (lvName[x.level] || '') + '</span></td>' +
+        '<td>' + esc(x.name || '') + '</td>' +
+        '<td><code style="font-size:11px">' + esc(x.code) + '</code></td>' +
+        '<td>' + esc(x.text) + (x.link ? '<div style="font-size:11.5px"><a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.link.length > 60 ? x.link.slice(0, 58) + '…' : x.link) + '</a></div>' : '') + '</td>' +
+        '<td>' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">原文</a>' : '') + '</td>' +
+        '<td>' + act + '</td>' +
+      '</tr>';
+    }).join('');
+
+    $('#watchBox').innerHTML = '<div class="tw"><table>' +
+      '<thead><tr><th>级别</th><th>地区</th><th>类型</th><th>说明</th><th>链接</th><th></th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div>';
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-usefix]'), function(b){
+      b.addEventListener('click', function(){
+        $('#fUrl').value = b.dataset.usefix;
+        $('#fTitle').value = (b.dataset.usename || '') + ' 政策更新（待核对）';
+        Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){ t.classList.remove('on'); });
+        Array.prototype.forEach.call(document.querySelectorAll('.pane'), function(p){ p.classList.remove('on'); });
+        var tab = document.querySelector('.tab[data-tab="text"]');
+        if (tab) tab.classList.add('on');
+        $('#pane-text').classList.add('on');
+        $('#fText').focus();
+        $('#cardHealth').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        cardMsg('#watchMsg', '已把该来源填入第 1 步（页面上方）：打开原文，把正文粘贴到下框，再点「解析原文，生成候选」。', 'info');
+      });
+    });
+  }
+
+  $('#btnWatchReload').addEventListener('click', loadWatch);
+
+  function onBaseReady(){
+    renderHealth();
+    renderPublishState();
+    loadWatch();
+  }
 
   boot();
 })();
