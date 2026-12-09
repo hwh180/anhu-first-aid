@@ -95,6 +95,26 @@ input[type=file]{display:none}
 .err b{display:block;font-size:13px;margin-bottom:4px}
 .placeholder{text-align:center;color:var(--muted);font-size:12.5px;padding:20px 10px}
 .params{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+/* 参保地政策库：选一下就能套用，不用手填参数 */
+.policy-bar{display:grid;grid-template-columns:1fr 1fr;gap:9px 12px;margin-bottom:10px}
+.pb-item{display:flex;align-items:center;gap:8px;min-width:0}
+.pb-item label{font-size:12px;color:var(--ink2);font-weight:550;flex:0 0 auto}
+.pb-item select{flex:1 1 auto;min-width:0;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:36px;background:#fffaf2;color:var(--ink);font-size:13px}
+.policy-bar select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(154,90,49,.13)}
+.policy-note{font-size:12px;line-height:1.75;color:var(--ink2);background:#faf1e2;border:1px solid var(--line);border-radius:9px;padding:9px 11px;margin-bottom:14px}
+.policy-note b{color:var(--ink)}
+.policy-note a{color:var(--blue2)}
+.policy-note.err{background:var(--amber-soft);color:#8a5a24}
+.params-fold{margin-bottom:14px}
+.params-fold>summary{cursor:pointer;font-size:12px;color:var(--blue2);font-weight:600;padding:6px 0;list-style:none}
+.params-fold>summary::-webkit-details-marker{display:none}
+.params-fold>summary::before{content:"▸";margin-right:5px}
+.params-fold[open]>summary::before{content:"▾"}
+.policy-extra{font-size:11.5px;line-height:1.7;color:var(--muted);margin-top:10px}
+.policy-extra:empty{display:none}
+.params-fold .params{margin-top:10px}
+.policy-src{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.policy-src a{color:var(--blue2)}
 .field label{display:block;font-size:12px;color:var(--ink2);font-weight:550;margin-bottom:5px}
 .field label span{color:var(--muted);font-weight:400}
 input[type=text],input[type=number]{width:100%;border:1px solid var(--line);background:#fffaf2;border-radius:8px;padding:8px 10px;color:var(--ink);outline:none;min-height:36px}
@@ -128,6 +148,8 @@ details.cfg[open] summary::before{transform:rotate(90deg)}
 .switch input:checked::after{left:19px}
 .foot{text-align:center;color:var(--muted);font-size:11.5px;line-height:1.8;padding-top:8px}
 @media(max-width:720px){.params,.metrics{grid-template-columns:1fr 1fr}.top .in,.page{padding-left:14px;padding-right:14px}.card{padding:16px}.btn-blue{flex:1;min-width:140px}}
+@media(max-width:620px){.policy-bar{grid-template-columns:1fr}}
+@media(max-width:480px){.btn-blue{flex:1 1 100%;min-width:0}}
 
 /* ============================================================
    接入全站：只接「颜色」变量，不动尺寸、圆角、间距、字体。
@@ -220,21 +242,35 @@ details.cfg[open] summary::before{transform:rotate(90deg)}
 
   <div class="card" id="planCard">
     <h2><span class="step">2</span>报销方案</h2>
-    <p class="desc">基于识别出的费用明细，按下面的参保地政策参数即时测算；可调整参数，方案会同步更新。</p>
-    <div class="params">
-      <div class="field"><label>起付线 <span>元</span></label><input type="number" id="pDeductible" value="800" min="0" step="any"></div>
-      <div class="field"><label>乙类先自付 <span>%</span></label><input type="number" id="pPrepay" value="10" min="0" max="100" step="any"></div>
-      <div class="field"><label>报销比例 <span>%</span></label><input type="number" id="pRate" value="85" min="0" max="100" step="any"></div>
-      <div class="field"><label>年度封顶线 <span>元，留空不限</span></label><input type="number" id="pCeiling" value="300000" min="0" step="any"></div>
-      <div class="field"><label>异地比例调整 <span>百分点，负数为下调</span></label><input type="number" id="pAdjust" value="0" step="any"></div>
-      <div class="field"><label>就医情形</label>
-        <select id="pScenario" style="width:100%;border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:36px;background:#fffaf2;color:var(--ink)">
-          <option value="local">参保地本地急诊</option>
+    <p class="desc">规则不用你填：选一下参保地，直接套用政策库里该地的起付线、分段比例与封顶线；识别完成即出结果。</p>
+
+    <div class="policy-bar">
+      <div class="pb-item">
+        <label for="pRegion">参保地</label>
+        <select id="pRegion"><option value="">通用演示口径（不含地区差异）</option></select>
+      </div>
+      <div class="pb-item">
+        <label for="pScenario">情形</label>
+        <select id="pScenario">
+          <option value="local">本地急诊</option>
           <option value="emergency">异地急诊抢救（视同备案）</option>
           <option value="unregistered">异地非急诊未备案</option>
         </select>
       </div>
     </div>
+    <div class="policy-note" id="pPolicyNote">正在加载参保地政策库…</div>
+
+    <details class="params-fold" id="paramsFold">
+      <summary>高级参数（已由政策库带出，可微调）</summary>
+      <div class="params">
+        <div class="field"><label>起付线 <span>元</span></label><input type="number" id="pDeductible" value="800" min="0" step="any"></div>
+        <div class="field"><label>乙类先自付 <span>%</span></label><input type="number" id="pPrepay" value="10" min="0" max="100" step="any"></div>
+        <div class="field" id="fRate"><label>报销比例 <span>%</span></label><input type="number" id="pRate" value="85" min="0" max="100" step="any"></div>
+        <div class="field"><label>年度封顶线 <span>元，留空不限</span></label><input type="number" id="pCeiling" value="300000" min="0" step="any"></div>
+        <div class="field"><label>异地比例调整 <span>百分点，负数为下调</span></label><input type="number" id="pAdjust" value="0" step="any"></div>
+      </div>
+      <div class="policy-extra" id="pFoldNote"></div>
+    </details>
     <div id="planBody"><div class="placeholder">等待识别结果，生成报销方案后在此展示。</div></div>
     <div class="btn-row" style="margin-top:16px">
       <button class="btn-blue ghost" id="btnTransfer" disabled>把明细带入测算模块 →</button>
@@ -295,7 +331,7 @@ function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
 function money(v){ return '¥' + (Math.round(Number(v||0)*100)/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function bytes(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
 
-var state = { base64:'', fileName:'', fileSize:0, dim:'', encodedKB:0, items:[], rawText:'', plan:null, loading:false };
+var state = { base64:'', fileName:'', fileSize:0, dim:'', encodedKB:0, items:[], rawText:'', plan:null, loading:false, region:null, segs:null };
 
 /* ---- 图片选择 ---- */
 function handleFile(file){
@@ -333,10 +369,122 @@ var drop=$('drop');
 drop.addEventListener('drop',function(e){ if(e.dataTransfer.files&&e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]); });
 document.addEventListener('paste',function(e){ var f=e.clipboardData&&e.clipboardData.files; if(f&&f[0]) handleFile(f[0]); });
 
+/* ---- 参保地政策库：识别完直接套政策，不用手填参数 ---- */
+var POLICY_BASE = 'https://emergency-med-calc.app.workbuddy.host';
+var POLICY_CODE = 'OXMKYNFLIT';
+var policyRegions = [], policyMeta = null, policyLoaded = false;
+
+function policyUrl(p){
+  return POLICY_BASE + p + (p.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + POLICY_CODE;
+}
+function policyNote(html, isErr){
+  var el = $('pPolicyNote');
+  el.className = 'policy-note' + (isErr ? ' err' : '');
+  el.innerHTML = html;
+}
+function loadPolicyRegions(){
+  return fetch(policyUrl('/api/site-config')).then(function(r){
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.json();
+  }).then(function(j){
+    var d = (j && j.ok && j.data && Array.isArray(j.data.regions) && j.data.regions.length) ? j.data : null;
+    if (!d) throw new Error('政策库暂无内容');
+    policyRegions = d.regions;
+    policyMeta = d.meta || {};
+    var sel = $('pRegion');
+    policyRegions.forEach(function(r){
+      var o = document.createElement('option');
+      o.value = r.id; o.textContent = r.name;
+      sel.appendChild(o);
+    });
+    policyLoaded = true;
+    // 只有一个地区可选时不必让用户再点一次
+    var only = policyRegions.length === 1 ? policyRegions[0].id : '';
+    try {
+      var saved = localStorage.getItem('wb_scan_region');
+      if (saved && policyRegions.some(function(x){ return x.id === saved; })) only = saved;
+    } catch(e){}
+    if (only){ sel.value = only; applyRegion(only); } else { describePolicy(); }
+    return true;
+  }).catch(function(e){
+    policyNote('参保地政策库暂时加载失败（' + esc(e.message) +
+      '），已回退到下方「高级参数」的通用口径，识别仍可正常生成方案。', true);
+    $('paramsFold').open = true;
+    return false;
+  });
+}
+function yuan(v){
+  var n = Number(v) || 0;
+  return n.toLocaleString('zh-CN', { maximumFractionDigits: 0 }) + ' 元';
+}
+function segText(segs){
+  return (segs || []).map(function(s){
+    return (s.cap === null || s.cap === undefined || s.cap === '' ? '以上' : yuan(s.cap) + '以内') + ' ' + s.rate + '%';
+  }).join('　');
+}
+function applyRegion(id){
+  var r = policyRegions.filter(function(x){ return x.id === id; })[0];
+  state.region = r || null;
+  state.segs = (r && Array.isArray(r.policy && r.policy.segments) && r.policy.segments.length) ? r.policy.segments : null;
+  if (r){
+    var p = r.policy || {};
+    if (p.deductible !== null && p.deductible !== undefined) $('pDeductible').value = p.deductible;
+    if (p.ceiling !== null && p.ceiling !== undefined && p.ceiling !== '') $('pCeiling').value = p.ceiling;
+    else $('pCeiling').value = '';
+    $('pAdjust').value = (p.rateAdjust === null || p.rateAdjust === undefined) ? 0 : p.rateAdjust;
+    if (p.prepayRate !== null && p.prepayRate !== undefined) $('pPrepay').value = p.prepayRate;
+    // 有分段比例时，单一「报销比例」输入让位给分段表
+    $('fRate').style.display = state.segs ? 'none' : '';
+    try { localStorage.setItem('wb_scan_region', r.id); } catch(e){}
+  } else {
+    $('fRate').style.display = '';
+  }
+  describePolicy();
+  renderPlan();
+}
+function describePolicy(){
+  var r = state.region;
+  if (!r){
+    $('pFoldNote').innerHTML = '';
+    policyNote('<b>当前：通用演示口径</b>　起付线 ' + yuan($('pDeductible').value) +
+      ' · 比例 ' + (Number($('pRate').value) || 0) + '%　（不含地区差异；选上方参保地可自动套用当地政策）');
+    return;
+  }
+  var p = r.policy || {};
+  var bits = [];
+  // 显示的是「当前生效值」（可能已在高级参数里微调过），而不是政策库原始值
+  var curD = Number($('pDeductible').value) || 0;
+  var curC = $('pCeiling').value === '' ? null : Number($('pCeiling').value);
+  bits.push('起付线 ' + yuan(curD) + (p.deductible !== null && p.deductible !== undefined && Math.abs(Number(p.deductible)-curD) > 0.005 ? '（库值 ' + yuan(p.deductible) + '）' : ''));
+  if (state.segs) bits.push('分段 ' + segText(state.segs));
+  else if (p.segments && p.segments.length) bits.push('分段 ' + segText(p.segments));
+  bits.push('封顶 ' + (curC === null ? '不限' : yuan(curC)));
+  var scope = [r.insuranceType, r.hospitalLevel, r.visitType, r.year].filter(Boolean).join(' · ');
+  policyNote('<b>已套用：' + esc(r.name) + '（' + esc(scope) + '）</b><br>' + esc(bits.join('　')) +
+    (p.prepayRate === null || p.prepayRate === undefined ? '<br>政策库未写明乙类先自付，按 ' + (Number($('pPrepay').value) || 0) + '% 估算。' : ''));
+  var extra = [];
+  if (r.notes) extra.push('<b>政策备注：</b>' + esc(r.notes));
+  if (r.source && r.source.title) extra.push('<b>来源：</b>' + esc(r.source.title));
+  $('pFoldNote').innerHTML = extra.join('<br>');
+}
+function policySourceLine(){
+  var r = state.region;
+  if (!r) return '按通用演示口径测算，未套用地区政策。';
+  var src = '按「' + esc(r.name) + '」政策库测算';
+  if (r.source && r.source.url)
+    src += ' · <a href="' + esc(r.source.url) + '" target="_blank" rel="noopener">官方来源 ↗</a>';
+  if (policyMeta && policyMeta.version) src += ' · 库版本 ' + esc(policyMeta.version);
+  src += '<br>' + esc((policyMeta && policyMeta.disclaimer) || '仅供估算参考，实际待遇以参保地医保局文件与结算单为准。');
+  return src;
+}
+
 /* ---- 报销方案参数 ---- */
 function buildPolicy(){
   var sc = $('pScenario').value;
   var autoAdjust = sc==='unregistered' ? -20 : 0;
+  var segs = (state.segs && state.segs.length)
+    ? state.segs.map(function(s){ return { cap: s.cap, rate: s.rate }; })
+    : [{ cap:'', rate: Number($('pRate').value) || 0 }];
   return {
     insured:true,
     prepayRate:Number($('pPrepay').value)||0,
@@ -345,7 +493,7 @@ function buildPolicy(){
     ceiling:$('pCeiling').value===''?'':Number($('pCeiling').value),
     rateAdjust:(Number($('pAdjust').value)||0)+autoAdjust,
     retireBonus:0, usedDeductible:0, usedBasicReimburse:0,
-    segments:[{cap:'',rate:Number($('pRate').value)||0}],
+    segments:segs,
     critical:{enabled:false}, rescue:{enabled:false}
   };
 }
@@ -360,7 +508,8 @@ function renderPlan(){
   if (r.flags.hitCeiling) tips.push(['warn','已触及基本医保年度最高支付限额，超出部分需由大病保险或个人承担。']);
   if ($('pScenario').value==='emergency') tips.push(['info','异地急诊抢救视同已备案，请确认医院按急诊抢救标识录入；部分地区支付比例最多下调 10 个百分点。']);
   if ($('pScenario').value==='unregistered') tips.push(['info','建议在出院结算前补办异地就医备案，可明显提高报销水平。']);
-  if (!tips.length) tips.push(['ok','已按当前参数生成方案，请对照费用清单与结算单核对分类。']);
+  if (state.region) tips.push(['info','已套用「'+esc(state.region.name)+'」政策库：'+esc([state.region.insuranceType,state.region.hospitalLevel,state.region.visitType].filter(Boolean).join(' · '))+'。门诊、退休、二次住院等差异未纳入，结果仅供估算。']);
+  if (!tips.length) tips.push(['ok','已按当前策略生成方案，请对照费用清单与结算单核对分类。']);
 
   $('planBody').innerHTML =
     '<div class="metrics">'+
@@ -372,7 +521,8 @@ function renderPlan(){
     '<div class="bar"><i style="width:'+Math.min(100,Math.max(0,pct)).toFixed(1)+'%"></i></div>'+
     '<div style="font-size:11.5px;color:var(--muted);margin-top:6px">政策范围内费用 '+money(r.compliant)+
       ' · 目录外自费 '+money(r.outOfScope)+' · 起付线自付 '+money(r.deductibleSelf)+'</div>'+
-    '<div class="tips">'+tips.map(function(x){return '<div class="tip '+x[0]+'">'+esc(x[1])+'</div>';}).join('')+'</div>';
+    '<div class="tips">'+tips.map(function(x){return '<div class="tip '+x[0]+'">'+esc(x[1])+'</div>';}).join('')+'</div>'+
+    '<div class="policy-src">'+policySourceLine()+'</div>';
 
   window.AppSnapshot = { get: function(){ return {
     kind:'expense', title:'急救费用识别方案',
@@ -380,10 +530,12 @@ function renderPlan(){
     itemCount:state.items.length, rawText:state.rawText.slice(0,2000)
   }; } };
 }
-['pDeductible','pPrepay','pRate','pCeiling','pAdjust','pScenario'].forEach(function(id){
-  $(id).addEventListener('input',renderPlan);
-  $(id).addEventListener('change',renderPlan);
+['pDeductible','pPrepay','pRate','pCeiling','pAdjust'].forEach(function(id){
+  $(id).addEventListener('input',function(){ describePolicy(); renderPlan(); });
+  $(id).addEventListener('change',function(){ describePolicy(); renderPlan(); });
 });
+$('pScenario').addEventListener('change',renderPlan);
+$('pRegion').addEventListener('change',function(){ applyRegion($('pRegion').value); });
 
 $('btnTransfer').addEventListener('click',function(){
   try { localStorage.setItem('wb_transfer_items', JSON.stringify(state.items)); } catch(e){}
@@ -479,6 +631,9 @@ $('btnRecognize').addEventListener('click',function(){
   recognize(0).then(function(){ setLoading(false); });
 });
 $('btnRecognize').disabled=true;
+
+/* 参保地政策库：优先加载，识别完即可直接套用，无需手填参数 */
+loadPolicyRegions();
 })();
 </script>
 <div id="site-footer"></div>
