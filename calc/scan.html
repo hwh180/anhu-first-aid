@@ -182,6 +182,83 @@ details.cfg[open] summary::before{transform:rotate(90deg)}
   --shadow: var(--sh-1);
 }
 /* 页面自带横幅：默认主题保持原色，切换后随主题走 */
+
+/* ============================================================
+   上传即出结果：结论优先的界面
+   ============================================================ */
+.up-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.up-title{font-size:17px;margin:0;font-weight:650;letter-spacing:-.01em;line-height:1.4}
+.up-sub{font-size:12.5px;color:var(--muted);margin:6px 0 16px;line-height:1.7}
+/* 参保地胶囊：原生 select 透明盖在上层，点胶囊即点下拉 */
+.region-wrap{position:relative;display:inline-block;flex:none}
+.region-pill{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+  border-radius:20px;padding:6px 12px;font-size:12px;white-space:nowrap;pointer-events:none}
+.region-wrap:hover .region-pill{border-color:#dcbf9b}
+.rp-k{color:var(--muted);font-size:11px}
+.rp-v{color:var(--ink);font-weight:600;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.rp-arrow{color:var(--muted);font-size:9px}
+.region-wrap select{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
+/* 结论卡 */
+.hero{padding:20px 22px 18px;border-color:#e4cfae;
+  background:linear-gradient(180deg,#fff8ec 0%,#fffdf8 62%)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hero-k{font-size:12.5px;color:var(--ink2);font-weight:550}
+.hero-badge{font-size:11px;border-radius:20px;padding:2px 9px;background:var(--amber-soft);
+  color:#8a5a24;font-weight:600;white-space:nowrap}
+.hero-badge:empty{display:none}
+.hero-num{font-size:40px;line-height:1.15;font-weight:700;color:var(--red);
+  font-variant-numeric:tabular-nums;margin:4px 0 2px;letter-spacing:-.02em}
+.hero-num .cur{font-size:20px;font-weight:600;margin-right:3px;opacity:.85}
+.hero-sub{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums;line-height:1.6}
+.hero-bar{height:8px;border-radius:5px;background:#f1e5d3;overflow:hidden;margin:13px 0 10px}
+.hero-bar i{display:block;height:100%;border-radius:5px;
+  background:linear-gradient(90deg,#c1854a,var(--blue));transition:width .5s ease}
+.hero-cond{font-size:11.5px;color:var(--muted);line-height:1.65;flex:1;min-width:0}
+.hero-cond b{color:var(--ink2);font-weight:600}
+.hero-foot{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.hero-foot .link-btn{font-size:11.5px;flex:none;padding-top:0}
+.hero-chips{display:flex;gap:7px;flex-wrap:wrap}
+.cond-chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:5px 12px;
+  font-size:11.5px;color:var(--ink2);cursor:pointer;min-height:32px}
+.cond-chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue2);color:#fff;font-weight:600}
+/* 提示卡贴结论下方 */
+.tipcard{padding:14px 18px}
+.tipcard .tips{margin-top:0}
+/* 缩略条取代大图预览 */
+.thumb-row{display:flex;align-items:center;gap:12px;margin-top:14px;padding:10px 12px;
+  background:#fffaf2;border:1px solid var(--line);border-radius:11px}
+.thumb{width:52px;height:52px;object-fit:cover;border-radius:8px;flex:none;
+  border:1px solid var(--line2);background:#fff}
+.thumb-meta{flex:1;min-width:0}
+.tm-t{font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.link-btn{background:none;border:none;color:var(--blue);font-size:12px;font-weight:600;
+  cursor:pointer;padding:6px 4px;white-space:nowrap;min-height:32px}
+/* 折叠卡 */
+details.fold{padding:0;overflow:hidden}
+details.fold>summary{display:flex;align-items:center;gap:9px;padding:15px 20px;cursor:pointer;
+  list-style:none;font-size:13px;font-weight:650;color:var(--ink);min-height:48px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .fold-n{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:400}
+details.fold>summary .fold-arrow{color:var(--muted);font-size:10px;transition:transform .2s}
+details.fold[open]>summary .fold-arrow{transform:rotate(180deg)}
+details.fold .fold-body{padding:14px 20px 20px;border-top:1px solid var(--line2)}
+.state-wrap{margin-top:14px}
+.start-wrap{margin-top:14px}
+/* 识别完成后收起上传区，把结论顶上来 */
+#uploadCard.is-done .drop{display:none}
+#uploadCard.is-done .up-sub{display:none}
+@media(max-width:520px){
+  .hero-num{font-size:33px}
+  .hero{padding:16px 16px 14px}
+  details.fold>summary{padding:14px 16px}
+  details.fold .fold-body{padding:12px 16px 16px}
+  .up-title{font-size:16px}
+  .top p{display:none}
+  .top .chips{display:none}
+  .top .back{display:none}
+  .top{padding:16px 0}
+}
 </style>
 </head>
 <body>
@@ -206,99 +283,116 @@ details.cfg[open] summary::before{transform:rotate(90deg)}
 
 <div class="page">
 
-  <div class="card">
-    <h2><span class="step">1</span>上传急救费用单据</h2>
-    <p class="desc">支持急诊发票、费用清单、收据、结算单；手机点击「拍照」调起后置摄像头，也可拖拽图片或 Ctrl+V 粘贴截图。</p>
+  <div class="card" id="uploadCard">
+    <div class="up-head">
+      <h2 class="up-title">拍一下单据，直接看能报多少</h2>
+      <div class="region-wrap" title="点这里切换参保地">
+        <span class="region-pill"><span class="rp-k">参保地</span><span class="rp-v" id="rpVal">合肥</span><span class="rp-arrow">▾</span></span>
+        <select id="pRegion" aria-label="参保地"></select>
+      </div>
+    </div>
+    <p class="up-sub">拍完自动识别，不用选参数、不用填金额；结果不准再改条件。</p>
     <div class="drop" id="drop">
       <div class="drop-ico">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>
       </div>
-      <div class="drop-title">请拍清单据上的费用项目名称与金额</div>
-      <div class="drop-sub">图片自动压缩后提交，最长边不超过 1600px；识别结果需要人工核对</div>
+      <div class="drop-title">对准单据上的费用项目与金额</div>
+      <div class="drop-sub">支持发票、费用清单、收据、结算单 · 拍完自动开始识别</div>
       <div class="btn-row">
         <button class="btn-blue" id="btnCamera">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>拍照识别费用
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="3.5"/></svg>拍照识别
         </button>
         <button class="btn-blue ghost" id="btnUpload">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>上传单据图片
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>从相册选
         </button>
       </div>
     </div>
     <input type="file" id="cameraInput" accept="image/*" capture="environment">
     <input type="file" id="fileInput" accept="image/*">
 
-    <div class="preview hidden" id="preview">
-      <div class="preview-head"><div class="t">单据图片</div><div class="meta" id="imgMeta"></div></div>
-      <div class="imgbox"><img id="previewImg" alt="待识别的急救费用单据"></div>
+    <div class="thumb-row hidden" id="thumbRow">
+      <img class="thumb" id="thumbImg" alt="已选单据缩略图">
+      <div class="thumb-meta">
+        <div class="tm-t" id="thumbTitle">单据已就绪</div>
+        <div class="tm-s" id="thumbSub"></div>
+      </div>
+      <button class="link-btn" id="btnChange">重拍</button>
+    </div>
+
+    <div class="state-wrap hidden" id="stateWrap"><div id="stateBody"></div></div>
+  </div>
+
+  <div class="card hero hidden" id="hero" aria-live="polite">
+    <div class="hero-top">
+      <span class="hero-k" id="heroK">预计自己承担</span>
+      <span class="hero-badge" id="heroBadge"></span>
+    </div>
+    <div class="hero-num" id="heroNum"><span class="cur">¥</span>0.00</div>
+    <div class="hero-sub" id="heroSub"></div>
+    <div class="hero-bar"><i id="heroBar" style="width:0%"></i></div>
+    <div class="hero-foot">
+      <div class="hero-cond" id="heroCond"></div>
+      <button type="button" class="link-btn" id="btnAdjust">改条件</button>
+    </div>
+  </div>
+
+  <div class="card tipcard hidden" id="tipCard"><div class="tips" id="tipsWrap"></div></div>
+
+  <details class="card fold hidden" id="detailFold">
+    <summary><span>费用明细</span><span class="fold-n" id="foldN">待识别</span><span class="fold-arrow">▾</span></summary>
+    <div class="fold-body" id="detailBody">
+      <div class="placeholder">识别完成后，逐项费用与目录归属会显示在这里。</div>
+    </div>
+  </details>
+
+  <details class="card fold hidden" id="condFold">
+    <summary><span>这个数是怎么来的</span><span class="fold-n" id="condN"></span><span class="fold-arrow">▾</span></summary>
+    <div class="fold-body">
+      <div class="hero-chips" id="heroChips">
+        <button class="cond-chip" data-sc="local" aria-pressed="true">本地急诊</button>
+        <button class="cond-chip" data-sc="emergency" aria-pressed="false">异地急诊（视同备案）</button>
+        <button class="cond-chip" data-sc="unregistered" aria-pressed="false">异地未备案</button>
+      </div>
+      <select id="pScenario" class="hidden" aria-hidden="true" tabindex="-1">
+        <option value="local">本地急诊</option>
+        <option value="emergency">异地急诊抢救（视同备案）</option>
+        <option value="unregistered">异地非急诊未备案</option>
+      </select>
+      <div class="policy-note" id="pPolicyNote" style="margin-top:12px">正在加载参保地政策库…</div>
+
+      <details class="params-fold" id="paramsFold">
+        <summary>高级参数（已由政策库带出，一般不用动）</summary>
+        <div class="params">
+          <div class="field"><label>起付线 <span>元</span></label><input type="number" id="pDeductible" value="800" min="0" step="any"></div>
+          <div class="field"><label>乙类先自付 <span>%</span></label><input type="number" id="pPrepay" value="10" min="0" max="100" step="any"></div>
+          <div class="field" id="fRate"><label>报销比例 <span>%</span></label><input type="number" id="pRate" value="85" min="0" max="100" step="any"></div>
+          <div class="field"><label>年度封顶线 <span>元，留空不限</span></label><input type="number" id="pCeiling" value="300000" min="0" step="any"></div>
+          <div class="field"><label>异地比例调整 <span>百分点，负数为下调</span></label><input type="number" id="pAdjust" value="0" step="any"></div>
+        </div>
+        <div class="policy-extra" id="pFoldNote"></div>
+      </details>
+
+      <div class="policy-src" id="policySrc"></div>
+
       <div class="btn-row" style="margin-top:14px">
-        <button class="btn-blue" id="btnRecognize"><span id="recognizeLabel">识别费用并生成报销方案</span></button>
-        <button class="btn-blue ghost" id="btnChange">重新选择图片</button>
-      </div>
-
-      <!-- 识别结果：显示在图片下方 -->
-      <div class="result" id="result">
-        <div class="result-h"><span>识别结果 · 费用明细</span><span id="resultState" style="font-weight:400">等待识别</span></div>
-        <div class="result-b" id="resultBody">
-          <div class="placeholder">选好单据后点击上方按钮，识别出的费用明细会显示在这里（图片下方）。</div>
-        </div>
+        <button class="btn-blue ghost" id="btnTransfer" disabled>把明细带入精算模块 →</button>
+        <a class="btn-blue ghost" href="calc.html" style="text-decoration:none">直接打开测算模块</a>
       </div>
     </div>
-  </div>
+  </details>
 
-  <div class="card" id="planCard">
-    <h2><span class="step">2</span>报销方案</h2>
-    <p class="desc">规则不用你填：选一下参保地，直接套用政策库里该地的起付线、分段比例与封顶线；识别完成即出结果。</p>
-
-    <div class="policy-bar">
-      <div class="pb-item">
-        <label for="pRegion">参保地</label>
-        <select id="pRegion"><option value="">通用演示口径（不含地区差异）</option></select>
+  <details class="card fold" id="devFold">
+    <summary><span>接口与数据说明</span><span class="fold-n">可跳过</span><span class="fold-arrow">▾</span></summary>
+    <div class="fold-body">
+      <div id="cfgInfo"></div>
+      <div style="margin-top:10px">
+        <label class="switch"><input type="checkbox" id="cfgProxy"><span>本地开发模式：直连 <code>http://127.0.0.1:8787/vision</code>（需先执行 node proxy.js）</span></label>
       </div>
-      <div class="pb-item">
-        <label for="pScenario">情形</label>
-        <select id="pScenario">
-          <option value="local">本地急诊</option>
-          <option value="emergency">异地急诊抢救（视同备案）</option>
-          <option value="unregistered">异地非急诊未备案</option>
-        </select>
+      <div style="margin-top:10px;color:var(--muted);font-size:12px">
+        线上由服务端转发到视觉模型接口，页面不接触密钥；图片仅用于本次识别，不做留存。
       </div>
     </div>
-    <div class="policy-note" id="pPolicyNote">正在加载参保地政策库…</div>
-
-    <details class="params-fold" id="paramsFold">
-      <summary>高级参数（已由政策库带出，可微调）</summary>
-      <div class="params">
-        <div class="field"><label>起付线 <span>元</span></label><input type="number" id="pDeductible" value="800" min="0" step="any"></div>
-        <div class="field"><label>乙类先自付 <span>%</span></label><input type="number" id="pPrepay" value="10" min="0" max="100" step="any"></div>
-        <div class="field" id="fRate"><label>报销比例 <span>%</span></label><input type="number" id="pRate" value="85" min="0" max="100" step="any"></div>
-        <div class="field"><label>年度封顶线 <span>元，留空不限</span></label><input type="number" id="pCeiling" value="300000" min="0" step="any"></div>
-        <div class="field"><label>异地比例调整 <span>百分点，负数为下调</span></label><input type="number" id="pAdjust" value="0" step="any"></div>
-      </div>
-      <div class="policy-extra" id="pFoldNote"></div>
-    </details>
-    <div id="planBody"><div class="placeholder">等待识别结果，生成报销方案后在此展示。</div></div>
-    <div class="btn-row" style="margin-top:16px">
-      <button class="btn-blue ghost" id="btnTransfer" disabled>把明细带入测算模块 →</button>
-      <a class="btn-blue ghost" href="calc.html" style="text-decoration:none">直接打开测算模块</a>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2><span class="step">3</span>接口与数据说明</h2>
-    <p class="desc">调用链路由服务端统一管理，页面不接触密钥。</p>
-    <details class="cfg">
-      <summary>查看接口配置</summary>
-      <div class="cfg-b">
-        <div id="cfgInfo"></div>
-        <div style="margin-top:10px">
-          <label class="switch"><input type="checkbox" id="cfgProxy"><span>本地开发模式：直连 <code>http://127.0.0.1:8787/vision</code>（需先执行 node proxy.js）</span></label>
-        </div>
-        <div style="margin-top:10px;color:var(--muted)">
-          线上由同源 <code>/api/vision</code> 转发到视觉模型接口，无跨域问题；上游地址与 Bearer Token 保存在服务端 <code>cloud-env.cjs</code>，与指定 js 文件一致。
-        </div>
-      </div>
-    </details>
-  </div>
+  </details>
 
   <div id="cloudPanel"></div>
 
@@ -321,7 +415,9 @@ details.cfg[open] summary::before{transform:rotate(90deg)}
 var $ = function(id){ return document.getElementById(id); };
 var H = window.Hunyuan, E = window.__MED_ENGINE__;
 if (!H || !E) {
-  $('resultBody').innerHTML = '<div class="err"><b>模块加载失败</b>请确认 hunyuan.js 与 engine.js 位于同一目录。</div>';
+  var sw = $('stateWrap'), sb = $('stateBody');
+  if (sw) sw.classList.remove('hidden');
+  if (sb) sb.innerHTML = '<div class="err"><b>模块加载失败</b>请确认 hunyuan.js 与 engine.js 位于同一目录。</div>';
   return;
 }
 document.documentElement.setAttribute('data-scan-ready', H.CONFIG.MODEL + '|engine');
@@ -333,35 +429,59 @@ $('cfgInfo').innerHTML =
 function apiUrl(){ return $('cfgProxy').checked ? 'http://127.0.0.1:8787/vision' : H.CONFIG.API_URL; }
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){
   return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function money(v){ return '¥' + (Math.round(Number(v||0)*100)/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function num(v){ return (Math.round(Number(v||0)*100)/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function money(v){ return '¥' + num(v); }
 function bytes(n){ return n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'; }
 
-var state = { base64:'', fileName:'', fileSize:0, dim:'', encodedKB:0, items:[], rawText:'', plan:null, loading:false, region:null, segs:null };
+var state = { base64:'', fileName:'', fileSize:0, dim:'', items:[], rawText:'', plan:null, loading:false, region:null, segs:null, firstRun:true, seq:0 };
 
-/* ---- 图片选择 ---- */
+/* ---- 选图：压缩后立刻自动识别，不再让用户点第二次 ---- */
 function handleFile(file){
   if (!file) return;
   if (!/^image\//.test(file.type||'')) { alert('请选择图片文件'); return; }
+  // 重拍时作废上一次还在路上的识别，避免旧结果覆盖新图
+  var mySeq = ++state.seq;
+  state.loading = false;
   H.imageFileToBase64Jpeg(file).then(function(b64){
+    if (mySeq !== state.seq) return;
     state.base64 = b64;
-    state.fileName = file.name || '相机拍摄';
+    state.fileName = (file.name && file.name !== '') ? file.name : '相机拍摄';
     state.fileSize = file.size || 0;
-    state.encodedKB = Math.round(b64.length*3/4/1024);
-    var img = $('previewImg'), url = URL.createObjectURL(file);
-    img.onload = function(){ state.dim = img.naturalWidth+' × '+img.naturalHeight; updateMeta(); URL.revokeObjectURL(url); };
-    img.src = url;
-    $('preview').classList.remove('hidden');
-    $('btnRecognize').disabled = false;
-    $('resultState').textContent = '待识别';
-    $('resultBody').innerHTML = '<div class="placeholder">单据已就绪，点击「识别费用并生成报销方案」提交给视觉模型。</div>';
-    updateMeta();
+    $('thumbImg').src = 'data:image/jpeg;base64,' + b64;
+    $('thumbTitle').textContent = state.fileName;
+    $('thumbSub').textContent = '正在准备识别…';
+    $('thumbRow').classList.remove('hidden');
+    $('uploadCard').classList.add('is-done');
+    $('hero').classList.add('hidden');
+    $('tipCard').classList.add('hidden');
+    $('stateWrap').classList.remove('hidden');
+    $('detailFold').open = false;
+    setTimeout(function(){ startRecognize(mySeq); }, 240);
   }).catch(function(e){
-    $('resultBody').innerHTML = '<div class="err"><b>图片处理失败</b>'+esc(e.message||e)+'</div>';
+    if (mySeq !== state.seq) return;
+    $('uploadCard').classList.remove('is-done');
+    $('stateWrap').classList.remove('hidden');
+    $('stateBody').innerHTML = '<div class="err"><b>这张图片读不出来</b>'+
+      '可能是 iPhone 的 HEIC 格式或文件已损坏，在相册里另存为 JPG 后再试。<br>'+
+      '<a href="calc.html" style="color:#8f463a;text-decoration:underline">先用手工录入 →</a></div>';
   });
 }
-function updateMeta(){
-  $('imgMeta').textContent = state.fileName+' · 原始 '+bytes(state.fileSize)+
-    (state.dim?' · '+state.dim:'')+' · 压缩后约 '+state.encodedKB+' KB';
+function startRecognize(mySeq){
+  if (!state.base64) return;
+  if (mySeq === undefined) mySeq = ++state.seq;
+  state.loading = true;
+  $('stateWrap').classList.remove('hidden');
+  $('thumbSub').textContent = '正在识别…';
+  recognize(0, mySeq).then(function(){
+    if (mySeq === state.seq) state.loading = false;
+  });
+}
+function scrollToHero(){
+  var el = $('hero');
+  if (!el || el.classList.contains('hidden')) return;
+  var top = el.getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop || 0) - 12;
+  if (top < 0) top = 0;
+  try { window.scrollTo({top:top, behavior:'smooth'}); } catch(e){ window.scrollTo(0, top); }
 }
 $('btnCamera').addEventListener('click',function(){ $('cameraInput').click(); });
 $('btnUpload').addEventListener('click',function(){ $('fileInput').click(); });
@@ -426,13 +546,17 @@ function loadPolicyRegions(){
       sel.appendChild(o);
     });
     policyLoaded = true;
-    // 只有一个地区可选时不必让用户再点一次
-    var only = policyRegions.length === 1 ? policyRegions[0].id : '';
+    // 默认就有值：上次选过的地区优先，否则用库里的第一个（合肥）—— 用户什么都不用点
+    var pick = policyRegions[0].id;
     try {
       var saved = localStorage.getItem('wb_scan_region');
-      if (saved && policyRegions.some(function(x){ return x.id === saved; })) only = saved;
+      if (saved && policyRegions.some(function(x){ return x.id === saved; })) {
+        pick = saved;
+        state.firstRun = false;
+      }
     } catch(e){}
-    if (only){ sel.value = only; applyRegion(only); } else { describePolicy(); }
+    sel.value = pick;
+    applyRegion(pick);
     return true;
   }).catch(function(e){
     policyNote('参保地政策库暂时加载失败（' + esc(e.message) +
@@ -470,6 +594,7 @@ function applyRegion(id){
   var r = policyRegions.filter(function(x){ return x.id === id; })[0];
   state.region = r || null;
   state.segs = (r && Array.isArray(r.policy && r.policy.segments) && r.policy.segments.length) ? r.policy.segments : null;
+  $('rpVal').textContent = r ? r.name : '通用口径';
   if (r){
     var p = r.policy || {};
     if (p.deductible !== null && p.deductible !== undefined) $('pDeductible').value = p.deductible;
@@ -481,6 +606,7 @@ function applyRegion(id){
     $('fRate').style.display = state.segs ? 'none' : '';
     try { localStorage.setItem('wb_scan_region', r.id); } catch(e){}
   } else {
+    state.segs = null;
     $('fRate').style.display = '';
   }
   describePolicy();
@@ -568,8 +694,8 @@ function policySourceLine(){
 }
 
 /* ---- 报销方案参数 ---- */
-function buildPolicy(){
-  var sc = $('pScenario').value;
+function buildPolicy(over){
+  var sc = (over && over.scenario) || $('pScenario').value;
   var autoAdjust = sc==='unregistered' ? -20 : 0;
   var segs = (state.segs && state.segs.length)
     ? state.segs.map(function(s){ return { cap: s.cap, rate: s.rate }; })
@@ -586,32 +712,71 @@ function buildPolicy(){
     critical:{enabled:false}, rescue:{enabled:false}
   };
 }
+var SCEN_LABEL = { local:'本地急诊', emergency:'异地急诊（视同备案）', unregistered:'异地未备案' };
+function condLabel(){
+  var b = [];
+  if (state.region){
+    b.push(state.region.name);
+    if (state.region.insuranceType) b.push(state.region.insuranceType);
+    if (state.region.hospitalLevel) b.push(state.region.hospitalLevel);
+  } else {
+    b.push('通用口径');
+  }
+  b.push(SCEN_LABEL[$('pScenario').value] || '本地急诊');
+  return b.join(' · ');
+}
 function renderPlan(){
   if (!state.items.length) return;
   var r = E.calculate({items:state.items, policy:buildPolicy()});
   state.plan = r;
   var pct = r.total>0 ? r.totalReimburse/r.total*100 : 0;
-  var tips = [];
-  if (r.total>0 && r.outOfScope/r.total>=0.3) tips.push(['warn','目录外自费占比 '+(r.outOfScope/r.total*100).toFixed(1)+'%，建议核对救护车费、进口耗材与自费药等项目。']);
-  if (r.flags.belowDeductible) tips.push(['warn','政策范围内费用未超过起付线，本次基本医保可能不产生报销。']);
-  if (r.flags.hitCeiling) tips.push(['warn','已触及基本医保年度最高支付限额，超出部分需由大病保险或个人承担。']);
-  if ($('pScenario').value==='emergency') tips.push(['info','异地急诊抢救视同已备案，请确认医院按急诊抢救标识录入；部分地区支付比例最多下调 10 个百分点。']);
-  if ($('pScenario').value==='unregistered') tips.push(['info','建议在出院结算前补办异地就医备案，可明显提高报销水平。']);
-  if (state.region) tips.push(['info','已套用「'+esc(state.region.name)+'」政策库：'+esc([state.region.insuranceType,state.region.hospitalLevel,state.region.visitType].filter(Boolean).join(' · '))+'。门诊、退休、二次住院等差异未纳入，结果仅供估算。']);
-  if (!tips.length) tips.push(['ok','已按当前策略生成方案，请对照费用清单与结算单核对分类。']);
 
-  $('planBody').innerHTML =
-    '<div class="metrics">'+
-      '<div class="metric"><div class="k">费用总额</div><div class="v">'+money(r.total)+'</div></div>'+
-      '<div class="metric"><div class="k">医保报销</div><div class="v g">'+money(r.totalReimburse)+'</div></div>'+
-      '<div class="metric"><div class="k">个人自付</div><div class="v r">'+money(r.finalSelf)+'</div></div>'+
-      '<div class="metric"><div class="k">报销率</div><div class="v b">'+pct.toFixed(1)+'%</div></div>'+
-    '</div>'+
-    '<div class="bar"><i style="width:'+Math.min(100,Math.max(0,pct)).toFixed(1)+'%"></i></div>'+
-    '<div style="font-size:11.5px;color:var(--muted);margin-top:6px">政策范围内费用 '+money(r.compliant)+
-      ' · 目录外自费 '+money(r.outOfScope)+' · 起付线自付 '+money(r.deductibleSelf)+'</div>'+
-    '<div class="tips">'+tips.map(function(x){return '<div class="tip '+x[0]+'">'+esc(x[1])+'</div>';}).join('')+'</div>'+
-    '<div class="policy-src">'+policySourceLine()+'</div>';
+  $('heroK').textContent = r.finalSelf > 0.005 ? '预计自己承担' : '预计不需要自付';
+  $('heroNum').innerHTML = '<span class="cur">¥</span>' + num(r.finalSelf);
+  $('heroSub').textContent = '医保报销 ' + money(r.totalReimburse) +
+    ' · 综合报销 ' + pct.toFixed(1) + '% · 单据合计 ' + money(r.total);
+  $('heroBar').style.width = Math.min(100, Math.max(0, pct)).toFixed(1) + '%';
+
+  var badge = '';
+  if (r.flags && r.flags.belowDeductible) badge = '未达起付线';
+  else if (pct < 35) badge = '自付偏高';
+  else if (pct >= 70) badge = '报销比例较高';
+  $('heroBadge').textContent = badge;
+
+  $('heroCond').innerHTML = '按 <b>' + esc(condLabel()) + '</b> 测算';
+
+  var tips = [];
+  if (state.firstRun && state.region)
+    tips.push(['info','首次使用，默认按「' + state.region.name + '」测算。如果你在别的城市参保，点右上角切换一下，之后会记住。']);
+  if (r.total>0 && r.outOfScope/r.total>=0.28)
+    tips.push(['warn','目录外自费占 ' + (r.outOfScope/r.total*100).toFixed(0) + '%（' + money(r.outOfScope) +
+      '），主要是自费药、进口耗材、救护车费等，这部分医保不报。']);
+  if (r.flags && r.flags.belowDeductible)
+    tips.push(['warn','政策范围内费用没超过起付线（' +
+      yuan(state.region && state.region.policy ? state.region.policy.deductible : $('pDeductible').value) +
+      '），本次基本医保报不了，需要全部自付。']);
+  if (r.flags && r.flags.hitCeiling)
+    tips.push(['warn','已触及年度最高支付限额，超出部分要由大病保险或个人承担。']);
+
+  var sc = $('pScenario').value;
+  if (sc === 'local' && r.totalReimburse > 0){
+    var r2 = E.calculate({items:state.items, policy:buildPolicy({scenario:'unregistered'})});
+    var gap = r.totalReimburse - r2.totalReimburse;
+    if (gap > 1)
+      tips.push(['info','万一这次是在外地就医又没备案，大约会少报 ' + money(gap) + '；出院结算前补办备案还能挽回。']);
+  }
+  if (sc === 'emergency')
+    tips.push(['info','异地急诊抢救视同已备案，但部分地区支付比例仍会下调，务必让医院按「急诊抢救」标识录入。']);
+  if (sc === 'unregistered')
+    tips.push(['info','未备案的报销比例通常下调 10–20 个百分点，且可能要全额垫付后回参保地手工报销。']);
+  if (!tips.length)
+    tips.push(['ok','已按当前条件算完。核对一下明细有没有漏项，就能拿去和结算单对比了。']);
+
+  $('tipsWrap').innerHTML = tips.map(function(x){
+    return '<div class="tip ' + x[0] + '">' + esc(x[1]) + '</div>';
+  }).join('');
+  $('policySrc').innerHTML = policySourceLine();
+  $('condN').textContent = condLabel();
 
   window.AppSnapshot = { get: function(){ return {
     kind:'expense', title:'急救费用识别方案',
@@ -623,8 +788,30 @@ function renderPlan(){
   $(id).addEventListener('input',function(){ describePolicy(); renderPlan(); });
   $(id).addEventListener('change',function(){ describePolicy(); renderPlan(); });
 });
-$('pScenario').addEventListener('change',renderPlan);
-$('pRegion').addEventListener('change',function(){ applyRegion($('pRegion').value); });
+function syncChips(){
+  var v = $('pScenario').value;
+  Array.prototype.forEach.call($('heroChips').children, function(c){
+    c.setAttribute('aria-pressed', c.getAttribute('data-sc') === v ? 'true' : 'false');
+  });
+}
+$('heroChips').addEventListener('click', function(e){
+  var b = e.target && e.target.closest ? e.target.closest('.cond-chip') : null;
+  if (!b) return;
+  $('pScenario').value = b.getAttribute('data-sc');
+  syncChips();
+  renderPlan();
+  scrollToHero();
+});
+$('pRegion').addEventListener('change',function(){
+  state.firstRun = false;
+  applyRegion($('pRegion').value);
+});
+$('btnAdjust').addEventListener('click', function(){
+  $('condFold').open = true;
+  var y = $('condFold').getBoundingClientRect().top + (window.pageYOffset||document.documentElement.scrollTop||0) - 12;
+  if (y < 0) y = 0;
+  try { window.scrollTo({top:y, behavior:'smooth'}); } catch(e){ window.scrollTo(0, y); }
+});
 
 $('btnTransfer').addEventListener('click',function(){
   try { localStorage.setItem('wb_transfer_items', JSON.stringify(state.items)); } catch(e){}
@@ -632,17 +819,9 @@ $('btnTransfer').addEventListener('click',function(){
 });
 
 /* ---- 识别 ---- */
-function setLoading(on){
-  state.loading=on;
-  var b=$('btnRecognize'); b.disabled=on||!state.base64;
-  $('recognizeLabel').textContent = on?'识别中…':'重新识别并生成方案';
-  var sp=b.querySelector('.spinner');
-  if(on){ if(!sp){var s=document.createElement('span');s.className='spinner';b.insertBefore(s,b.firstChild);} }
-  else if(sp) sp.remove();
-}
 function renderLoading(msg){
-  $('resultBody').innerHTML='<div class="loading-box"><div class="dots"><i></i><i></i><i></i></div>'+
-    '<div>'+esc(msg||'正在调用视觉模型识别急救费用项目与金额…')+'</div></div>';
+  $('stateBody').innerHTML='<div class="loading-box"><div class="dots"><i></i><i></i><i></i></div>'+
+    '<div>'+esc(msg||'正在识别单据上的费用项目与金额…')+'</div></div>';
 }
 var ERR_HINT = {
   HTTP_429:'接口调用过于频繁或当日额度已用尽，请稍等 1 分钟后重试。',
@@ -660,10 +839,15 @@ function errHint(code){
 }
 function renderError(e){
   var code=e&&e.code||'UNKNOWN';
-  $('resultBody').innerHTML='<div class="err"><b>识别失败（'+esc(code)+'）</b>'+esc(e&&e.message||String(e))+
-    '<div style="margin-top:8px;color:#8f463a">'+esc(errHint(code))+'</div>'+
-    '<div style="margin-top:10px"><a class="btn-blue ghost" style="font-size:13px;padding:8px 14px;box-shadow:none" href="calc.html">改为手工录入费用明细 →</a></div></div>';
-  $('resultState').textContent='失败';
+  $('stateBody').innerHTML='<div class="err"><b>没认出来（'+esc(code)+'）</b>'+esc(e&&e.message||String(e))+
+    '<div style="margin-top:8px">'+esc(errHint(code))+'</div>'+
+    '<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">'+
+      '<button type="button" class="btn-blue ghost" id="btnRetry" style="font-size:13px;padding:8px 14px;box-shadow:none">再试一次</button>'+
+      '<a class="btn-blue ghost" style="font-size:13px;padding:8px 14px;box-shadow:none;text-decoration:none" href="calc.html">改为手工录入 →</a>'+
+    '</div></div>';
+  $('thumbSub').textContent='识别失败';
+  var b=$('btnRetry');
+  if(b) b.addEventListener('click',function(){ $('stateWrap').classList.remove('hidden'); startRecognize(); });
 }
 // 可自愈的错误：网络抖动、跨域瞬时失败、超时、429、5xx
 function retryable(code){
@@ -672,18 +856,23 @@ function retryable(code){
   return /^HTTP_5/.test(code||'');
 }
 var MAX_RETRY = 2;
-function recognize(attempt){
+function recognize(attempt, mySeq){
   var n = attempt||0;
-  renderLoading(n===0 ? '正在调用视觉模型识别急救费用项目与金额…'
+  if (mySeq !== undefined && mySeq !== state.seq) return Promise.resolve();
+  renderLoading(n===0 ? '正在识别单据上的费用项目与金额…'
                       : '识别服务不稳定，正在第 '+n+' 次自动重试…');
-  $('resultState').textContent = n===0 ? '识别中' : '重试 '+n+'/'+MAX_RETRY;
+  if (n>0) $('thumbSub').textContent = '第 '+n+' 次自动重试…';
   return H.callHunyuanAPI(state.base64,{apiUrl:apiUrl(),timeoutMs:H.CONFIG.TIMEOUT_MS})
-    .then(function(text){ renderItems(H.parseExpense(text)); })
+    .then(function(text){
+      if (mySeq !== undefined && mySeq !== state.seq) return;
+      renderItems(H.parseExpense(text));
+    })
     .catch(function(e){
+      if (mySeq !== undefined && mySeq !== state.seq) return;
       var code = e&&e.code||'UNKNOWN';
       if (retryable(code) && n < MAX_RETRY) {
         return new Promise(function(r){ setTimeout(r, 1200*(n+1)); })
-          .then(function(){ return recognize(n+1); });
+          .then(function(){ return recognize(n+1, mySeq); });
       }
       renderError(e);
     });
@@ -691,35 +880,35 @@ function recognize(attempt){
 function renderItems(parsed){
   state.items = parsed.items;
   state.rawText = parsed.raw;
+  if (!parsed.items.length){
+    $('stateBody').innerHTML='<div class="err"><b>这张单据没拆出费用明细</b>'+
+      '可能是光线太暗、反光，或者只拍了总额没拍明细。换一张更清楚的再试，也可以直接手工录入。'+
+      '<div style="margin-top:12px"><a class="btn-blue ghost" style="font-size:13px;padding:8px 14px;box-shadow:none;text-decoration:none" href="calc.html">改为手工录入 →</a></div>'+
+      '<details style="margin-top:12px"><summary style="cursor:pointer;font-size:12px">看看模型返回了什么</summary>'+
+      '<pre style="white-space:pre-wrap;font-size:11.5px;max-height:180px;overflow:auto">'+esc(parsed.raw.slice(0,900))+'</pre></details></div>';
+    $('thumbSub').textContent='未解析出明细';
+    return;
+  }
   var rows = parsed.items.map(function(x){
     var tag = x.type==='A'?'甲类 · 全计入':x.type==='B'?'乙类 · 先自付':'丙类 · 自费';
     return '<tr><td>'+esc(x.name)+'</td><td><span class="tag '+x.type+'">'+tag+'</span></td>'+
       '<td class="num">'+money(x.amount)+'</td></tr>';
   }).join('');
-  if (!parsed.items.length){
-    $('resultBody').innerHTML='<div class="err"><b>未能解析出费用明细</b>模型返回内容见下方，可手工到测算模块录入。'+
-      '<pre style="white-space:pre-wrap;font-size:11.5px">'+esc(parsed.raw.slice(0,800))+'</pre></div>';
-    $('resultState').textContent='需人工核对';
-    $('btnTransfer').disabled=true;
-    $('planBody').innerHTML='<div class="placeholder">没有可用明细，暂无法生成报销方案。</div>';
-    return;
-  }
-  $('resultBody').innerHTML =
+  $('detailBody').innerHTML =
     '<table class="tbl"><thead><tr><th>费用项目</th><th>目录归属（识别建议）</th><th class="num">金额</th></tr></thead><tbody>'+rows+'</tbody></table>'+
     '<div class="total-line"><span>单据合计（共 '+parsed.items.length+' 项）</span><b>'+money(parsed.total)+'</b></div>'+
-    (parsed.note?'<div class="raw">模型说明：'+esc(parsed.note)+'</div>':'')+
-    '<div class="raw">模型返回的完整文字结果<pre>'+esc(parsed.raw)+'</pre></div>';
-  $('resultState').textContent='已完成';
+    (parsed.note?'<div class="raw">模型说明：'+esc(parsed.note)+'</div>':'');
+  $('foldN').textContent = parsed.items.length+' 项 · '+money(parsed.total);
+  $('thumbSub').textContent = '已识别 '+parsed.items.length+' 项 · 合计 '+money(parsed.total);
+  $('stateWrap').classList.add('hidden');
+  $('hero').classList.remove('hidden');
+  $('tipCard').classList.remove('hidden');
+  $('detailFold').classList.remove('hidden');
+  $('condFold').classList.remove('hidden');
   $('btnTransfer').disabled=false;
   renderPlan();
+  setTimeout(scrollToHero,80);
 }
-
-$('btnRecognize').addEventListener('click',function(){
-  if(state.loading||!state.base64) return;
-  setLoading(true);
-  recognize(0).then(function(){ setLoading(false); });
-});
-$('btnRecognize').disabled=true;
 
 /* 参保地政策库：优先加载，识别完即可直接套用，无需手填参数 */
 loadPolicyRegions();
