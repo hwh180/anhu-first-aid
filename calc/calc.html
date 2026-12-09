@@ -184,13 +184,6 @@ details.proc[open] summary::before{transform:rotate(90deg)}
 .footer{text-align:center;color:var(--muted);font-size:11.5px;padding:26px 0 0;line-height:1.8}
 
 /* ---------- 工具内部：顶部工具条 / 分区导航 / 单分区内容 ---------- */
-.tool-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
-  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  box-shadow:var(--shadow);padding:12px 18px;margin:0 0 16px}
-.tool-bar .crumb{display:flex;align-items:center;gap:8px;flex:1;min-width:170px;
-  font-size:12.5px;color:var(--muted)}
-.tool-bar .crumb b{color:var(--ink);font-weight:650}
-.tool-bar .side{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .nav-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);
   color:var(--ink2);border-radius:9px;padding:8px 14px;font-size:12.5px;font-weight:600;
   transition:.15s;white-space:nowrap}
@@ -214,6 +207,7 @@ details.proc[open] summary::before{transform:rotate(90deg)}
 .step-btn.active .n{background:rgba(255,255,255,.22);color:#fff}
 .step-nav .nav-spacer{flex:1;min-width:8px}
 .step-nav .main-action{align-self:center;flex:none;padding:9px 18px}
+.step-nav #opReset{align-self:center;flex:none;padding:7px 12px;font-size:12.5px}
 
 .pane{display:none;padding:0 2px}
 .pane.active{display:block;animation:paneIn .18s ease-out}
@@ -231,6 +225,8 @@ details.proc[open] summary::before{transform:rotate(90deg)}
 /* ---------- 延迟展示：测算结果区与「个人预计支出」弹窗 ---------- */
 /* 测算开始前 / 测算过程中：结果区整体隐藏且不占位，连右侧列宽都不预留 */
 .layout.no-result{grid-template-columns:minmax(0,1fr)}
+/* 还没有结果时，保存与导出无从谈起：整卡隐藏，不留灰按钮占地 */
+.layout.no-result .ops-card{display:none}
 .result-col[hidden],.modal-mask[hidden]{display:none!important}
 body.modal-open{overflow:hidden}
 .modal-mask{position:fixed;inset:0;z-index:90;background:rgba(59,47,38,.46);display:flex;align-items:center;justify-content:center;padding:18px}
@@ -285,7 +281,6 @@ body.modal-open{overflow:hidden}
   /* 窄屏表格里「预置」角标要更轻，别把项目名挤掉 */
   .dm-tag{font-size:9px;padding:0 3px;margin-right:3px}
   tr.is-demo td:first-child{white-space:normal}
-  .tool-bar{padding:10px 12px;gap:8px}
   .grid2,.grid3{grid-template-columns:1fr}
   .card{padding:16px}
   .big{font-size:31px}
@@ -294,17 +289,19 @@ body.modal-open{overflow:hidden}
   .donut{width:96px;height:96px}
   .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
   .metric .k{white-space:normal;line-height:1.35}
-  .tool-bar{padding:12px}
-  .tool-bar .crumb{order:-1;flex-basis:100%}
-  .step-btn{flex:1 1 132px}
-  .step-nav .nav-spacer{display:none}
-  .step-nav .main-action{flex:1 1 100%;text-align:center}
+  /* 窄屏步骤条改 3 列网格：6 个分区两行排完，重置与开始测算并排一行 */
+  .step-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px}
+  .step-nav .nav-label,.step-nav .nav-spacer{display:none}
+  .step-btn{min-height:36px;padding:7px 6px;justify-content:center;font-size:12px;gap:5px}
+  .step-btn .n{width:17px;height:17px;font-size:10px}
+  .step-nav #opReset{grid-column:1 / span 1;justify-content:center;padding:9px 6px}
+  .step-nav .main-action{grid-column:2 / span 2;text-align:center;padding:9px 6px}
   .layout{row-gap:22px}
 }
 @media print{
   body{background:#fff}
   .topbar{background:#93552f!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  .notice,.form-col,.action-row,.footer,.tool-bar,.step-nav,#opFeedback,.result-quick{display:none!important}
+  .notice,.form-col,.action-row,.footer,.step-nav,#opFeedback,.result-quick{display:none!important}
   .layout{display:block}
   .result-col{position:static}
   .result-col::before{display:none!important}
@@ -344,6 +341,10 @@ body.modal-open{overflow:hidden}
 .pi-region-item .btn-row{margin-top:9px}
 .pi-region-item a{font-size:11.5px}
 .pi-empty{font-size:12.5px;color:var(--muted);padding:16px;text-align:center;border:1px dashed var(--line);border-radius:12px;line-height:1.7}
+.pi-region-list.pi-single{grid-template-columns:minmax(0,520px)}
+.pi-more{grid-column:1/-1;width:100%;border:1px dashed var(--line);background:transparent;border-radius:11px;
+  padding:10px;font:inherit;font-size:12.5px;font-weight:600;color:var(--brand);cursor:pointer;transition:.15s}
+.pi-more:hover{border-color:var(--brand);background:var(--brand-soft)}
 .pi-scope{font-size:12px;color:var(--ink2);background:var(--blue-soft);border:1px solid #ecd9bb;border-radius:10px;padding:9px 12px;line-height:1.7;margin-bottom:4px}
 
 /* ===== 参保地选择器：选中即自动带入政策参数 ===== */
@@ -384,6 +385,9 @@ body.modal-open{overflow:hidden}
 .auto-strip .as-miss{color:#8a5a24}
 .auto-strip .as-warn{color:#8f463a}
 .auto-strip .as-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.auto-strip .as-more{margin-top:6px}
+.auto-strip .as-more summary{cursor:pointer;font-size:12px;color:#7a4a28;font-weight:600}
+.auto-strip .as-more summary:hover{color:var(--brand)}
 .as-btn{font-size:11.5px;padding:4px 10px;border-radius:8px;border:1px solid #dcc9a8;background:#fffdf8;color:#7d4726;cursor:pointer;font-weight:600;font-family:inherit}
 .as-btn:hover{background:var(--brand-soft)}
 .as-btn.primary{background:var(--brand);color:#fff9ef;border-color:var(--brand)}
@@ -442,14 +446,8 @@ tr.is-demo td:first-child{white-space:nowrap}
       </div>
       <div>
         <h1>急救医疗费用与医保报销测算工具</h1>
-        <div class="subtitle">按甲 / 乙 / 丙类费用拆分 · 起付线分段报销 · 异地就医 · 大病保险 · 医疗救助</div>
+        <div class="subtitle">按参保地政策逐项计算，结果附政策原文与文号</div>
       </div>
-    </div>
-    <div class="chips">
-      <span class="chip">本地测算，不自动上传</span>
-      <span class="chip">参数全部可编辑</span>
-      <span class="chip">适用职工医保 / 居民医保</span>
-      <span class="chip">含异地急诊抢救规则</span>
     </div>
   </div>
 </div>
@@ -467,16 +465,6 @@ tr.is-demo td:first-child{white-space:nowrap}
 
 <div class="wrap">
 
-  <!-- ===== 顶部工具条：导航 / 返回 / 重置，与下方内容区分开 ===== -->
-  <div class="tool-bar">
-    <button class="nav-btn op-btn" id="opBack">返回导航首页</button>
-    <div class="crumb">模块导航 <span>/</span> <b>急救医疗费用与医保报销测算</b></div>
-    <div class="side">
-      <button class="nav-btn danger op-btn" id="opReset">重置测算</button>
-      <a class="nav-btn ghost" href="scan.html">急救费用拍照识别与报销方案 →</a>
-    </div>
-  </div>
-
   <div id="opFeedback" class="inline-note" style="display:none;margin:0 0 16px"></div>
 
   <!-- ===== 分区导航：点击按钮只显示对应内容，不再堆叠全部卡片 ===== -->
@@ -489,6 +477,7 @@ tr.is-demo td:first-child{white-space:nowrap}
     <button class="step-btn" data-pane="5"><span class="n">5</span>测算口径</button>
     <button class="step-btn" data-pane="6"><span class="n">6</span>本机记录</button>
     <span class="nav-spacer"></span>
+    <button class="nav-btn ghost op-btn" id="opReset">重置</button>
     <button class="btn primary op-btn main-action" id="opCalc">开始测算</button>
   </div>
 
@@ -547,11 +536,7 @@ tr.is-demo td:first-child{white-space:nowrap}
             <button type="button" class="combo-btn" id="cityToggle" tabindex="-1" aria-label="展开参保地列表">▾</button>
             <div class="combo-menu" id="cityMenu" role="listbox" aria-label="参保地候选"></div>
           </div>
-          <div class="hint" id="cityHint">选中即自动带入当地政策参数；未收录的城市可用下方「AI 解析」或「JSON 模板」导入。</div>
-          <div class="hint" style="margin-top:4px">
-            <a href="policy-admin.html" style="text-decoration:underline">政策变更与修订记录 →</a>
-            <span style="color:var(--muted)">（政策有更新时，可在这里接入原文、比对差异后再生效）</span>
-          </div>
+          <div class="hint" id="cityHint">选中即带入当地政策参数</div>
         </div>
         <div class="field">
           <label class="lab" for="treatCity">就医地 <span class="unit">（选填）</span></label>
@@ -609,7 +594,7 @@ tr.is-demo td:first-child{white-space:nowrap}
       <div class="pi-panel active" data-pi-panel="region">
         <div class="pi-scope" id="piRegionScope">正在加载地区政策库…</div>
         <div class="pi-region-search">
-          <input type="text" id="piRegionInput" placeholder="输入参保地，如 北京 / 上海 / Guangzhou…">
+          <input type="text" id="piRegionInput" placeholder="输入参保地，如 深圳 / 广州 / Shenzhen…">
           <button type="button" class="btn primary" id="piRegionSearch">搜索</button>
           <button type="button" class="btn" id="piRegionAll">全部地区</button>
         </div>
@@ -740,7 +725,7 @@ tr.is-demo td:first-child{white-space:nowrap}
     </div>
 
     <div class="pane" data-pane="5">
-    <div class="pane-meta">分区 05 / 06 · 了解公式与异地就医规则</div>
+    <div class="pane-meta">分区 05 / 06 · 钱是怎么算出来的</div>
     <div class="card">
       <div class="card-h"><span class="step">5</span><h2>测算口径与政策要点</h2></div>
       <p class="card-desc">了解公式，才能改对参数。</p>
@@ -749,41 +734,28 @@ tr.is-demo td:first-child{white-space:nowrap}
         <li><b>基本医保报销</b> = 报销基数按分段比例逐段计算之和，再受「年度最高支付限额 − 本年已报销」约束；退休人员等身份加成、异地降比例均作用于分段比例。</li>
         <li><b>大病保险基数</b> = 政策范围内费用 − 基本医保报销额（即个人负担的合规费用，含起付线、比例自付、超封顶部分），超过大病起付线的部分按比例再次报销。</li>
         <li><b>医疗救助</b> = 经基本医保、大病保险报销后剩余的政策范围内个人负担 × 救助比例，受年度限额约束。</li>
+      </ul>
+      <details class="adv" style="margin-top:14px;border:1px solid var(--line2);border-radius:11px;background:#fffdf8">
+        <summary>异地就医、不予支付与门诊住院的差别（4 条）</summary>
+        <div class="adv-body">
+          <ul class="policy-list">
         <li><b>跨省异地就医</b>：执行「就医地目录、参保地政策、就医地管理」。依据医保发〔2022〕22号，异地急诊抢救人员<b>视同已备案</b>，无需额外提交备案材料；异地转诊与急诊抢救支付比例降幅原则上不超过 10 个百分点，非急诊且未转诊的其他临时外出就医降幅原则上不超过 20 个百分点，具体以参保地政策为准。</li>
         <li><b>来不及备案</b>：可在出院结算前补办异地就医备案直接结算；已自费结算出院的，可补办备案后按参保地规定申请手工报销。</li>
         <li><b>急救常见不支付情形</b>：应由工伤保险基金支付、应由第三人负担（交通事故、伤害等）、应由公共卫生负担、境外就医、体育健身与养生保健、健康体检等，医保基金不予支付；120 救护车费、特需病房、超标准服务设施、部分血液制品与进口耗材多数地区需自费。</li>
         <li><b>门诊与住院</b>：急诊门诊、急诊留观、住院的起付线、比例、封顶线常不相同；部分地区急诊留观费用可并入本次住院费用结算。若一次急救同时产生多类待遇，建议分开测算。</li>
-      </ul>
+          </ul>
+        </div>
+      </details>
     </div>
     </div>
 
     <div class="pane" data-pane="6">
-    <div class="pane-meta">分区 06 / 06 · 按钮规则与本机记录</div>
-    <details class="adv" style="margin:0 0 18px">
-      <summary>按钮说明：名称 / 位置 / 默认状态 / 禁用条件 / 点击反馈</summary>
-      <div class="adv-body">
-        <div class="tbl-scroll">
-          <table>
-            <thead><tr><th>按钮</th><th>位置</th><th>默认状态</th><th>禁用条件</th><th>点击反馈与校验</th></tr></thead>
-            <tbody>
-              <tr><td>开始测算</td><td>分区导航条最右侧（蓝色主按钮）</td><td>费用明细非空时可用</td><td>费用明细为空 / 测算进行中</td><td>测算前与测算中结果区始终隐藏；按当前参数计算并校验有效性；通过后弹出「个人预计支出」弹窗，失败或总额为 0 时不弹窗并给出提示</td></tr>
-              <tr><td>保存到本机记录</td><td>左侧「结果处理」卡片 / 分区 6 面板</td><td>本次有效结果生成后可用</td><td>未确认结果 / 结果已作废</td><td>把本次结果连同费用明细与政策依据写入本机浏览器存储，提示已保存；不写入则任何数据都不离开页面</td></tr>
-              <tr><td>查看结果与明细</td><td>右侧结果卡指标区下方</td><td>本次有效结果生成后可用</td><td>无测算结果 / 结果已作废</td><td>定位到结果区并展开「逐步计算过程」</td></tr>
-              <tr><td>导出明细</td><td>左侧「结果处理」卡片</td><td>本次有效结果生成后可用</td><td>无测算结果 / 结果已作废</td><td>下载与本次结果一致的 CSV，提示已导出</td></tr>
-              <tr><td>重置测算</td><td>顶部工具条右侧</td><td>始终可用</td><td>无</td><td>二次确认后恢复初始参数与空明细，刷新后提示「已重置」</td></tr>
-              <tr><td>返回导航首页</td><td>顶部工具条左侧</td><td>始终可用</td><td>无</td><td>返回模块导航页，放弃当前编辑</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="hint">工具内部按「顶部工具条 → 分区导航 → 单个内容分区 → 结果区」分层，按钮分散在工具条、导航条、结果卡与「结果处理」卡片四处。「个人预计支出」采用延迟展示：测算开始前与测算过程中结果区隐藏且不占位，仅当点击「开始测算」并生成有效结果后才以弹窗呈现最终金额与明细；测算失败、结果未生成，或费用明细 / 政策参数发生变化导致结果作废时，弹窗自动关闭并清空内容，不残留过期数据。计算规则与数据结构保持不变。</div>
-      </div>
-    </details>
+    <div class="pane-meta">分区 06 / 06 · 存过的测算都在这里，只在这台设备上</div>
     <div id="historyPanel"></div>
     </div>
 
     <div class="card ops-card">
       <div class="card-h"><h2>结果处理</h2></div>
-      <p class="card-desc" style="margin-left:0">基于右侧当前测算结果保存与导出，与费用录入分区分开排布。</p>
       <div class="btn-row">
         <button class="btn op-btn" id="opSave">保存到本机记录</button>
         <button class="btn op-btn" id="opExport">导出明细</button>
@@ -867,9 +839,8 @@ tr.is-demo td:first-child{white-space:nowrap}
 </div>
 
 <div class="footer">
-  急救医疗费用与医保报销测算工具 · 测算与记录都在浏览器本地完成，不发起任何上传；记录只存在这台设备上，换设备或清理浏览器数据后不可见<br>
-  相关工具：<a href="scan.html">急救费用拍照识别与报销方案</a> · 图片识别功能会将所选图片发送至混元接口 · <a href="index.html">返回导航首页</a><br>
-  政策依据参考：国家医保局 财政部《关于进一步做好基本医疗保险跨省异地就医直接结算工作的通知》（医保发〔2022〕22号）及公开政策解读；各地具体待遇以参保地医保部门发布为准
+  测算与记录都在本机完成，不上传；换设备或清理浏览器数据后记录不可见<br>
+  依据 医保发〔2022〕22号 及各地公开文件 · <a href="scan.html">拍照识别（图片会发往识别接口）</a> · <a href="index.html">返回导航首页</a>
 </div>
 </div>
 
@@ -1384,7 +1355,6 @@ function updateActionButtons(){
   $('#opView').disabled = !ready;
   $('#opExport').disabled = !ready;
   $('#opReset').disabled = false;
-  $('#opBack').disabled = false;
   $('#opSave').title = !storeOk ? '当前浏览器不允许本地存储，无法保存记录' : (ready ? '把本次结果与明细存到本机浏览器' : '请先完成一次有效测算');
   $('#opCalc').title = running ? '正在测算…' : hasItems ? '按当前明细与政策参数重新测算' : '还没有费用明细，点一下会带你到明细录入';
   $('#opView').title = ready ? '定位结果区并展开逐步计算过程' : '请先完成一次有效测算';
@@ -1437,7 +1407,7 @@ $('#opCalc').addEventListener('click', function(){
     updateActionButtons();
     fillModal(r);
     openModal();
-    feedback('测算已完成，个人预计支出与完整明细已在弹窗中展示；关闭弹窗后可点「查看结果与明细」查看右侧结果区。', false);
+    var fb = $('#opFeedback'); if (fb) fb.style.display = 'none';   // 弹窗即结果，撤掉「正在测算」那条
   }, 120);
 });
 $('#opSave').addEventListener('click', function(){
@@ -1470,7 +1440,6 @@ $('#opReset').addEventListener('click', function(){
   try { sessionStorage.setItem('wb_calc_flash', '已重置：明细与参数已恢复初始值。'); } catch(e){}
   location.reload();
 });
-$('#opBack').addEventListener('click', function(){ location.href = 'index.html'; });
 
 /* ---------- 弹窗关闭：按钮 / 遮罩 / ESC，关闭即清空内容 ---------- */
 function dismissPayModal(){ closeModal(); }
@@ -1949,6 +1918,10 @@ function piAmt(n){
   if (n >= 10000){ var w = n / 10000; return (w % 1 === 0 ? w : w.toFixed(1)) + '万'; }
   return n.toLocaleString('zh-CN');
 }
+function amtText(v){                       // 「600 元」/「106.2 万元」，避免「106.2万 元」
+  var t = piAmt(Number(v));
+  return t.indexOf('万') >= 0 ? t.replace('万', ' 万') + '元' : t + ' 元';
+}
 function piRegionCard(r){
   var p = r.policy || {}, bits = [];
   if (p.deductible !== null && p.deductible !== undefined) bits.push('起付 ' + Number(p.deductible).toLocaleString('zh-CN') + ' 元');
@@ -1980,23 +1953,44 @@ function piRegionCard(r){
       (r.source && r.source.url ? '<a href="' + esc(r.source.url) + '" target="_blank" rel="noopener">政策原文 ↗</a>' : '') +
     '</div></div>';
 }
+var piShowAll = false;    // 是否展开全部地区
+var piCollapse = true;    // 无检索词时只留一张：城市清单一次铺开会把表单挤下去
 function piRenderRegions(list){
   var host = $('#piRegionList');
+  if (!host) return;
+  piRenderRegions._list = list;
   if (!list.length) {
-    host.innerHTML = '<div class="pi-empty">没有找到匹配的地区。<br>可试试城市名、拼音或简称；仍找不到请用「AI 解析」或「JSON 模板」导入当地政策。</div>';
+    host.innerHTML = '<div class="pi-empty">没有找到匹配的地区。<br>可试试城市名、拼音或简称。地区库目前只收录<b>广东省</b> 21 个地级市；省外城市请用「AI 解析」或「JSON 模板」导入当地政策原文。</div>';
     return;
   }
-  host.innerHTML = list.map(piRegionCard).join('');
+  /* 当前参保地排第一：用户点进来最该看到「我现在按哪算」，而不是一张城市清单 */
+  var sel = REGION_SEL ? list.filter(function(r){ return r.id === REGION_SEL.id; })[0] : null;
+  var ordered = sel ? [sel].concat(list.filter(function(r){ return r.id !== sel.id; })) : list;
+  var MAX = 6, shown, rest;
+  if (piShowAll){ shown = ordered; rest = 0; }
+  else if (piCollapse){ shown = ordered.slice(0, 1); rest = ordered.length - 1; }
+  else { shown = ordered.slice(0, MAX); rest = ordered.length - shown.length; }
+
+  /* 只留一张时不要让它孤零零占一格：改成单列，卡片放宽到 520px */
+  host.classList.toggle('pi-single', shown.length === 1);
+  host.innerHTML = shown.map(piRegionCard).join('') +
+    (rest > 0 ? '<button type="button" class="pi-more" data-pi-more="1">还有 ' + rest + ' 个地区 · 展开全部</button>' : '') +
+    (piShowAll ? '<button type="button" class="pi-more" data-pi-more="0">收起，只看当前参保地</button>' : '');
+  var allBtn = $('#piRegionAll');
+  if (allBtn) allBtn.textContent = piShowAll ? '收起地区列表' : '全部地区';
 }
+/* 目前只收录广东省 21 个地级市：搜「广东」直接命中全部 */
+var PI_PROVINCE_ALL = '广东省';
 function piSearchRegions(){
   function filter(k){
     if (!k) return piRegionsCache || [];
     return (piRegionsCache || []).filter(function(r){
-      var hay = [r.name, r.id].concat(r.aliases || []).join(' ').toLowerCase();
+      var hay = [r.name, r.id, PI_PROVINCE_ALL].concat(r.aliases || []).join(' ').toLowerCase();
       return hay.indexOf(k) >= 0;
     });
   }
   var kw = String($('#piRegionInput').value || '').trim().toLowerCase();
+  piShowAll = false; piCollapse = !kw;
   if (!piRegionsCache) {
     piLoadRegions().then(function(){ piRenderRegions(filter(kw)); })
       .catch(function(e){ piStatus('地区库加载失败：' + e.message, 'err'); });
@@ -2130,9 +2124,9 @@ function fillFromRegion(r, opts){
   if (has('ceiling') && isFinite(Number(p.ceiling))){
     state.ceiling = Number(p.ceiling);
     filledKeys.push('ceiling');
-    text.push('年度限额 ' + piAmt(Number(p.ceiling)) + ' 元');
+    text.push('年度限额 ' + amtText(p.ceiling));
   } else {
-    miss.push('年度最高支付限额（保留当前 ' + (state.ceiling === '' || state.ceiling == null ? '不限' : piAmt(Number(state.ceiling)) + ' 元') + '）');
+    miss.push('年度最高支付限额（保留当前 ' + (state.ceiling === '' || state.ceiling == null ? '不限' : amtText(state.ceiling)) + '）');
   }
 
   if (has('segments') && Array.isArray(p.segments) && p.segments.length){
@@ -2169,7 +2163,7 @@ function fillFromRegion(r, opts){
   } else {
     var keepC = DRIFT.critical || opts.keepCritical;
     if (!keepC) state.critical.enabled = false;
-    miss.push('大病保险 / 大额补助（库内未收录，' + (keepC ? '保留你的设置' : '已关闭，否则会凭空多算一次报销') + '）');
+    miss.push('大病保险 / 大额补助（库内未收录，' + (keepC ? '保留你填的参数' : '本次未计入') + '）');
   }
 
   if (has('rescue') && p.rescue && typeof p.rescue === 'object'){
@@ -2201,6 +2195,12 @@ function fillFromRegion(r, opts){
 
   refreshBadges();
   renderAutoStrip();
+  /* 选完地区后重排列表：用户回头打开「按地区导入」应看到刚选中的那个 */
+  if (document.querySelector('#piRegionList') && !piShowAll && (piRegionsCache || []).length){
+    var piInp = $('#piRegionInput'); if (piInp) piInp.value = '';   // 选完就回到「当前地区」，不留上次的检索词
+    piCollapse = true;
+    piRenderRegions(piRegionsCache);
+  }
 }
 
 function refreshBadges(){
@@ -2263,8 +2263,11 @@ function renderAutoStrip(){
       (Object.keys(REGION_FILL).length + (REGION_BONUS !== null && !REGION_FILL.retireBonus ? 1 : 0)) +
       ' 项参数<span class="as-src">依据 ' + esc(src) +
       ((piRegionsMeta && piRegionsMeta.verifiedAt) ? ' · 核验 ' + esc(piRegionsMeta.verifiedAt) : '') + '</span></div>');
-    if (REGION_TEXT.length) bits.push('<div class="as-line">' + esc(REGION_TEXT.join(' · ')) + '</div>');
-    if (REGION_MISS.length) bits.push('<div class="as-line as-miss">库内没有、<b>未做改动</b>：' + esc(REGION_MISS.join('；')) + '</div>');
+    /* 具体带入值与未覆盖项属于「要核对时再看」的内容，收进折叠；会影响金额的提示不折 */
+    var folded = [];
+    if (REGION_TEXT.length) folded.push('<div class="as-line">' + esc(REGION_TEXT.join(' · ')) + '</div>');
+    if (REGION_MISS.length) folded.push('<div class="as-line as-miss">库内没有、<b>未做改动</b>：' + esc(REGION_MISS.join('；')) + '</div>');
+    if (folded.length) bits.push('<details class="as-more"><summary>展开看具体数值与未覆盖项</summary>' + folded.join('') + '</details>');
     if (changed.length) bits.push('<div class="as-line as-miss"><b>' + changed.length + ' 项已由你手动改过</b>，测算按你的值计算，与政策库不再一致。</div>');
     scopeWarn(r).forEach(function(w){ bits.push('<div class="as-line as-warn">' + esc(w) + '</div>'); });
     var acts = [];
@@ -2491,8 +2494,7 @@ function initCityPicker(){
   var inp = $('#insuredCity'), menu = $('#cityMenu'), tog = $('#cityToggle');
   if (!inp || !menu) return;
   var hint = $('#cityHint');
-  if (hint && piRegionsCache) hint.textContent = '已收录 ' + piRegionsCache.length +
-    ' 个城市，选中即自动带入当地政策参数；未收录的地区可用下方「AI 解析」或「JSON 模板」导入。';
+  if (hint && piRegionsCache) hint.textContent = '已收录 ' + piRegionsCache.length + ' 个城市，选中即带入当地政策';
 
   inp.addEventListener('focus', function(){
     // 已带入某个地区时，再点开应列出全部候选，方便直接改选
@@ -2539,8 +2541,21 @@ function piImportRegion(id){
 }
 $('#piRegionSearch').addEventListener('click', piSearchRegions);
 $('#piRegionInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') piSearchRegions(); });
-$('#piRegionAll').addEventListener('click', function(){ $('#piRegionInput').value = ''; piSearchRegions(); });
+$('#piRegionAll').addEventListener('click', function(){
+  if (piShowAll){ piShowAll = false; piCollapse = true; piRenderRegions(piRegionsCache || []); return; }
+  $('#piRegionInput').value = '';
+  piShowAll = true; piCollapse = false;
+  if ((piRegionsCache || []).length) piRenderRegions(piRegionsCache);
+  else piLoadRegions().then(function(){ piRenderRegions(piRegionsCache || []); });
+});
 $('#piRegionList').addEventListener('click', function(e){
+  var more = e.target.closest('[data-pi-more]');
+  if (more){
+    piShowAll = more.getAttribute('data-pi-more') === '1';
+    piCollapse = !piShowAll;
+    piRenderRegions(piRenderRegions._list || piRegionsCache || []);
+    return;
+  }
   var btn = e.target.closest('.pi-region-import');
   if (!btn) return;
   var item = btn.closest('.pi-region-item');
