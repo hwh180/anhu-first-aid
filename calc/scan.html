@@ -197,6 +197,9 @@ details.cfg[open] summary::before{transform:rotate(90deg)}
 .rp-k{color:var(--muted);font-size:11px}
 .rp-v{color:var(--ink);font-weight:600;max-width:9em;overflow:hidden;text-overflow:ellipsis}
 .rp-arrow{color:var(--muted);font-size:9px}
+/* 还没人确认过参保地时，别让它看起来像已经选好了 */
+.region-wrap.needs-confirm .region-pill{border-color:#e2b980;background:#fdf3e2;box-shadow:0 0 0 3px rgba(224,180,120,.2)}
+.region-wrap.needs-confirm .region-pill::after{content:"未确认";margin-left:2px;padding:1px 5px;border-radius:4px;background:#f0d9b0;color:#7a4a28;font-size:10px;font-weight:600}
 .region-wrap select{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
 /* 结论卡 */
 .hero{padding:20px 22px 18px;border-color:#e4cfae;
@@ -287,7 +290,7 @@ details.fold .fold-body{padding:14px 20px 20px;border-top:1px solid var(--line2)
     <div class="up-head">
       <h2 class="up-title">拍一下单据，直接看能报多少</h2>
       <div class="region-wrap" title="点这里切换参保地">
-        <span class="region-pill"><span class="rp-k">参保地</span><span class="rp-v" id="rpVal">合肥</span><span class="rp-arrow">▾</span></span>
+        <span class="region-pill"><span class="rp-k">参保地</span><span class="rp-v" id="rpVal">深圳</span><span class="rp-arrow">▾</span></span>
         <select id="pRegion" aria-label="参保地"></select>
       </div>
     </div>
@@ -551,7 +554,8 @@ function loadPolicyRegions(){
       sel.appendChild(o);
     });
     policyLoaded = true;
-    // 默认就有值：上次选过的地区优先，否则用库里的第一个（合肥）—— 用户什么都不用点
+    // 默认值：上次选过的地区优先；第一次用则取「来源最硬」的一条（A 级规范文件 + 有文号 + 有原文），
+    // 不悄悄拿库里第一条（那条往往只有解读稿）
     var pick = policyRegions[0].id;
     try {
       var saved = localStorage.getItem('wb_scan_region');
@@ -560,8 +564,16 @@ function loadPolicyRegions(){
         state.firstRun = false;
       }
     } catch(e){}
+    if (state.firstRun){
+      var hard = policyRegions.filter(function(x){
+        var s = x.source || {};
+        return s.level === 'A' && s.docNo && s.url;
+      });
+      var aLevel = policyRegions.filter(function(x){ return (x.source || {}).level === 'A'; });
+      pick = (hard[0] || aLevel[0] || policyRegions[0]).id;
+    }
     sel.value = pick;
-    applyRegion(pick);
+    applyRegion(pick, { dontSave: state.firstRun });
     return true;
   }).catch(function(e){
     policyNote('参保地政策库暂时加载失败（' + esc(e.message) +
@@ -595,11 +607,14 @@ function segText(segs){
   });
   return out.join('　');
 }
-function applyRegion(id){
+function applyRegion(id, opts){
+  opts = opts || {};
   var r = policyRegions.filter(function(x){ return x.id === id; })[0];
   state.region = r || null;
   state.segs = (r && Array.isArray(r.policy && r.policy.segments) && r.policy.segments.length) ? r.policy.segments : null;
   $('rpVal').textContent = r ? r.name : '通用口径';
+  var rw = document.querySelector('.region-wrap');
+  if (rw) rw.classList.toggle('needs-confirm', !!(r && state.firstRun));
   if (r){
     var p = r.policy || {};
     if (p.deductible !== null && p.deductible !== undefined) $('pDeductible').value = p.deductible;
@@ -609,7 +624,8 @@ function applyRegion(id){
     if (p.prepayRate !== null && p.prepayRate !== undefined) $('pPrepay').value = p.prepayRate;
     // 有分段比例时，单一「报销比例」输入让位给分段表
     $('fRate').style.display = state.segs ? 'none' : '';
-    try { localStorage.setItem('wb_scan_region', r.id); } catch(e){}
+    /* 首次自动带入的默认地区不写记忆，否则下次会被当成「用户选过」 */
+    if (!opts.dontSave) { try { localStorage.setItem('wb_scan_region', r.id); } catch(e){} }
   } else {
     state.segs = null;
     $('fRate').style.display = '';
@@ -641,7 +657,11 @@ function describePolicy(){
   // 「未列明」不等于「不限」：库里没录到具体金额时，不能让用户误以为没有封顶
   bits.push('封顶 ' + (curC === null ? '未列明（按不限计算）' : yuan(curC)));
   var scope = [r.insuranceType, r.hospitalLevel, r.visitType, r.year].filter(Boolean).join(' · ');
-  policyNote('<b>已套用：' + esc(r.name) + '（' + esc(scope) + '）</b><br>' + esc(bits.join('　')) +
+  // 首次进入还没人确认过参保地：在上传之前就说清楚，而不是等出结果才提一句
+  var firstWarn = state.firstRun
+    ? '<b style="color:#8a5a24">当前按 ' + esc(r.name) + ' 测算；不是你参保的城市，就点右上角「参保地」切换，之后会记住。</b><br>'
+    : '';
+  policyNote(firstWarn + '<b>已套用：' + esc(r.name) + '（' + esc(scope) + '）</b><br>' + esc(bits.join('　')) +
     (p.prepayRate === null || p.prepayRate === undefined ? '<br>政策库未写明乙类先自付，按 ' + (Number($('pPrepay').value) || 0) + '% 估算。' : '') +
     '<br><span class="policy-src-inline">依据 ' + esc(srcShort(r.source)) +
     (policyMeta.verifiedAt ? '　核验 ' + esc(policyMeta.verifiedAt) : '') + '</span>');

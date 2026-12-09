@@ -292,6 +292,15 @@ body.modal-open{overflow:hidden}
 @media(max-width:640px){
   .wrap{padding:0 14px 40px}
   .notice{padding:0 14px}
+  /* 窄屏首屏很贵：装饰性 chips 先让位，把输入框顶上来 */
+  .chips{display:none}
+  .srcbar-in{padding:10px 12px;font-size:12px;line-height:1.55}
+  .srcbar-in .sb-sub{font-size:11px}
+  .srcbar-in .sb-acts button,.srcbar-in .sb-acts a{font-size:11.5px;padding:4px 9px}
+  /* 窄屏表格里「示例」角标要更轻，别把项目名挤掉 */
+  .dm-tag{font-size:9px;padding:0 3px;margin-right:3px}
+  tr.is-demo td:first-child{white-space:normal}
+  .tool-bar{padding:10px 12px;gap:8px}
   .grid2,.grid3{grid-template-columns:1fr}
   .card{padding:16px}
   .big{font-size:31px}
@@ -396,6 +405,39 @@ body.modal-open{overflow:hidden}
 .as-btn.primary:hover{background:var(--brand2)}
 .as-confirm{margin-top:9px;padding:10px 11px;border-radius:10px;background:#fbf0dc;border:1px solid #ecd6ae;font-size:12px;color:#8a5a24;line-height:1.65}
 .as-confirm .as-acts{margin-top:7px}
+
+/* 示例费用行：必须一眼看出不是用户自己填的数 */
+.demo-note{margin:2px 0 9px;padding:9px 11px;border-radius:10px;background:#fdf3e2;border:1px solid #ecd6ae;font-size:12px;color:#8a5a24;line-height:1.6}
+.demo-note b{color:#7a4a28}
+tr.is-demo td{background:#fefaf2}
+.dm-tag{display:inline-block;margin-right:5px;padding:1px 5px;border-radius:4px;background:#f0d9b0;color:#7a4a28;font-size:10px;font-weight:600;vertical-align:middle;white-space:nowrap}
+tr.is-demo td:first-child{white-space:nowrap}
+
+/* 结果对账行：说明「个人自付构成」与「基金支付明细」两张表的加减关系 */
+.recon{margin:10px 0 2px;padding:10px 12px;border-radius:10px;background:#f7f3ea;border:1px dashed #ddc9a9;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.recon b{color:var(--ink);white-space:nowrap}
+.recon .eq{font-family:var(--mono,ui-monospace,Menlo,monospace);font-size:12px;color:#7a4a28}
+.tbl-cap{font-size:11.5px;color:var(--muted);margin:2px 0 6px}
+
+/* 顶部：当前测算依据（取代原来那条「均为假设值」的免责） */
+.srcbar{max-width:1420px;margin:14px auto 0;padding:0 24px}
+.srcbar-in{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:11px 14px;font-size:12.5px;line-height:1.6;border:1px solid #e3d8c6;background:#fbf8f1;color:var(--ink2)}
+.srcbar-in.warn{background:#fdf3e2;border-color:#ecd6ae;color:#8a5a24}
+.srcbar-in .ico{flex:0 0 auto;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#e9dcc6;color:#7a4a28;font-size:11px;font-weight:700}
+.srcbar-in.warn .ico{background:#efd6ab}
+.srcbar-in .sb-main{flex:1 1 auto;min-width:0}
+.srcbar-in .sb-line{display:block}
+.srcbar-in .sb-sub{display:block;margin-top:3px;font-size:11.5px;color:#8a7355}
+.srcbar-in .sb-sub a{color:#7a4a28;text-decoration:underline}
+.srcbar-in .sb-acts{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding-top:1px}
+.srcbar-in .sb-acts button,.srcbar-in .sb-acts a{font:inherit;font-size:12px;white-space:nowrap;border-radius:8px;padding:5px 11px;border:1px solid #ddc9a9;background:#fff;color:#7a4a28;cursor:pointer;text-decoration:none}
+.srcbar-in .sb-acts button.primary{background:var(--brand);border-color:var(--brand);color:#fff9ef}
+@media(max-width:760px){
+  .srcbar{padding:0 14px}
+  .srcbar-in{flex-wrap:wrap}
+  .srcbar-in .sb-acts{width:100%;padding-top:2px}
+}
+
 @media(max-width:640px){
   .auto-strip{font-size:12px;padding:10px 12px}
   .combo-menu{max-height:256px}
@@ -423,15 +465,18 @@ body.modal-open{overflow:hidden}
       <span class="chip">参数全部可编辑</span>
       <span class="chip">适用职工医保 / 居民医保</span>
       <span class="chip">含异地急诊抢救规则</span>
-      <span class="chip">内部按分区组织，按钮分散排布</span>
     </div>
   </div>
 </div>
 
-<div class="notice wrap">
-  <div class="notice-in">
-    <span style="font-weight:700;font-size:15px;line-height:1.2">!</span>
-    <div><b>请先阅读：</b>医保待遇以各统筹地区医保局公布的口径为准，地区、医院等级、参保年度差异很大。页面内所有费用明细与政策参数<b>均为演示用假设值</b>，不代表任何地区真实标准。请按费用清单和参保地政策修改后再测算，结果仅供估算参考，不能作为结算或报销依据。</div>
+<div class="srcbar">
+  <div class="srcbar-in" id="srcBar">
+    <span class="ico" id="srcIco">i</span>
+    <div class="sb-main">
+      <span class="sb-line" id="srcMain">正在读取政策库…</span>
+      <span class="sb-sub" id="srcSub"></span>
+    </div>
+    <div class="sb-acts" id="srcActs"></div>
   </div>
 </div>
 
@@ -544,7 +589,7 @@ body.modal-open{overflow:hidden}
         <div class="field">
           <label class="lab" for="insuredCity">参保地 <span class="unit">选中即自动带入政策</span></label>
           <div class="combo">
-            <input type="text" id="insuredCity" data-path="insuredCity" placeholder="输入或选择，如 合肥 / 北京" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cityMenu" aria-autocomplete="list">
+            <input type="text" id="insuredCity" data-path="insuredCity" placeholder="输入或选择，如 深圳 / 广州" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cityMenu" aria-autocomplete="list">
             <button type="button" class="combo-btn" id="cityToggle" tabindex="-1" aria-label="展开参保地列表">▾</button>
             <div class="combo-menu" id="cityMenu" role="listbox" aria-label="参保地候选"></div>
           </div>
@@ -569,6 +614,7 @@ body.modal-open{overflow:hidden}
     <div class="card">
       <div class="card-h"><span class="step">2</span><h2>急救费用明细</h2></div>
       <p class="card-desc">按费用清单逐项填写并归类。甲类全额计入报销基数；乙类先自付一部分后计入；丙类全自费。</p>
+      <div class="demo-note" id="demoNote" hidden></div>
       <div class="tbl-scroll">
         <table class="tbl-items">
           <thead><tr>
@@ -829,13 +875,19 @@ body.modal-open{overflow:hidden}
 
       <div class="blk">
         <h3>个人自付构成 <span style="font-weight:400;color:var(--muted);font-size:11px">单位：元</span></h3>
+        <div class="tbl-cap">以下各项相加即为「合计个人需支付」；前面带 − 的是已经由基金替你付掉的部分。</div>
         <div id="breakdown"></div>
       </div>
 
+      <div class="recon" id="reconRow"></div>
+
       <div class="blk">
         <h3>基金支付明细 <span style="font-weight:400;color:var(--muted);font-size:11px">单位：元</span></h3>
+        <div class="tbl-cap">以下各项相加即为「合计报销」，和上表是同一笔钱的两种视角。</div>
         <div id="fundRows"></div>
       </div>
+
+      <div class="recon" id="srcRow"></div>
 
       <div class="tips" id="tips"></div>
 
@@ -877,6 +929,8 @@ body.modal-open{overflow:hidden}
 
     <div class="modal-big"><span class="cny">¥</span><span id="pmSelf">0.00</span></div>
     <div class="modal-meta" id="pmMeta"></div>
+    <div class="recon" id="pmSrc"></div>
+    <div class="recon" id="pmRecon"></div>
 
     <div class="modal-metrics">
       <div class="m"><div class="k">费用总额</div><div class="v" id="pmTotal">¥0</div></div>
@@ -886,10 +940,12 @@ body.modal-open{overflow:hidden}
 
     <div class="modal-sec">
       <h3>个人自付构成</h3>
+      <div class="tbl-cap">各项相加即为最上方的「个人预计支出」；带 − 的是基金已承担的部分。</div>
       <div id="pmBreakdown"></div>
     </div>
     <div class="modal-sec">
       <h3>基金支付明细</h3>
+      <div class="tbl-cap">各项相加即为「合计报销」。</div>
       <div id="pmFund"></div>
     </div>
     <div class="modal-sec">
@@ -968,15 +1024,18 @@ var SCENARIO = {
   unregistered: {adjust:-20,uplift:0, note:'非急诊且未转诊的其他跨省临时外出就医，支付比例降幅原则上不超过 20 个百分点，此处预填 −20。建议在出院结算前补办异地就医备案，可明显提高报销水平；已自费结算的可补办备案后申请手工报销。'}
 };
 
+/* 兜底初值取深圳市（库内默认地区、来源为市政府令第 358 号）：
+   政策库加载失败时也不该退回一套来历不明的数字 */
 var state = {
   insType:'emp', scenario:'local', visitType:'inpatient', hospitalLevel:'3',
   insuredCity:'', treatCity:'',
-  items: DEMO_ITEMS.map(function(x){ return Object.assign({ demo:true }, x); }),
-  deductible:800, prepayRate:10, ceiling:300000,
+  /* 默认空表：示例清单必须由用户主动「载入」，否则空输入也能算出一个像样的结果 */
+  items: [],
+  deductible:600, prepayRate:10, ceiling:1062342,
   rateAdjust:0, retireBonus:0, deductibleUplift:0,
   usedDeductible:0, usedBasicReimburse:0,
-  segments:[{cap:30000,rate:85},{cap:60000,rate:90},{cap:'',rate:92}],
-  critical:{enabled:true,deductible:15000,rate:60,highStart:50000,highRate:70,ceiling:400000,used:0},
+  segments:[{cap:'',rate:90}],
+  critical:{enabled:false,deductible:15000,rate:60,highStart:50000,highRate:70,ceiling:400000,used:0},
   rescue:{enabled:false,rate:70,ceiling:'',used:0}
 };
 
@@ -992,9 +1051,9 @@ function setPath(obj,path,val){
 /* ---------- render items ---------- */
 function renderItems(){
   var html = state.items.map(function(it,i){
-    var isB = it.type==='B';
-    return '<tr data-i="'+i+'">'+
-      '<td><input type="text" data-f="name" value="'+esc(it.name)+'" placeholder="费用项目"></td>'+
+    var isB = it.type==='B', demo = !!it.demo;
+    return '<tr data-i="'+i+'"'+(demo?' class="is-demo"':'')+'>'+
+      '<td>'+(demo?'<span class="dm-tag">示例</span>':'')+'<input type="text" data-f="name" value="'+esc(it.name)+'" placeholder="费用项目"></td>'+
       '<td><select class="type-sel" data-f="type">'+
         '<option value="A"'+(it.type==='A'?' selected':'')+'>甲类 · 全额</option>'+
         '<option value="B"'+(isB?' selected':'')+'>乙类 · 先付</option>'+
@@ -1006,7 +1065,39 @@ function renderItems(){
       '<td><button class="icon-btn" data-del="'+i+'" title="删除该行">×</button></td>'+
     '</tr>';
   }).join('');
-  $('#itemsBody').innerHTML = html || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:22px">暂无费用明细，点击「添加一行」或「载入急救示例清单」</td></tr>';
+  $('#itemsBody').innerHTML = html || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:22px">还没有费用明细。有单据就逐行录入，或点「载入急救示例清单」看一套完整的急救费用；<br>只想知道大概能报多少，回分区 1 填一个总费用点「一键粗算」即可。</td></tr>';
+  var demoCount = state.items.filter(function(x){ return x.demo; }).length;
+  var note = $('#demoNote');
+  if (note){
+    if (demoCount){
+      note.hidden = false;
+      note.innerHTML = '下面 ' + demoCount + ' 行是<b>示例费用</b>（不是你的数据），金额与归类均为演示用。改成你自己的项目，或点「清空明细」从头录入。';
+    } else {
+      note.hidden = true; note.innerHTML = '';
+    }
+  }
+}
+
+/* 用户一改动某行，这行就不再是示例：只去掉该行的角标与底色，其余示例行照旧 */
+function dropDemoMark(tr){
+  if (!tr) return;
+  var i = +tr.getAttribute('data-i');
+  var it = state.items[i];
+  if (!it || !it.demo) return;
+  delete it.demo;
+  tr.classList.remove('is-demo');
+  var tg = $('.dm-tag', tr);
+  if (tg && tg.parentNode) tg.parentNode.removeChild(tg);
+  var left = state.items.filter(function(x){ return x.demo; }).length;
+  var note = $('#demoNote');
+  if (note){
+    if (left){
+      note.hidden = false;
+      note.innerHTML = '剩下的 ' + left + ' 行仍是<b>示例费用</b>（不是你填的），请逐行改成自己的项目，或点「清空明细」重新录入。';
+    } else {
+      note.hidden = true; note.innerHTML = '';
+    }
+  }
 }
 
 function renderSegments(){
@@ -1119,6 +1210,8 @@ function renderResult(r){
     step(6,'医疗救助与结果','救助基数 '+money(r.rescueBase)+' → 救助 '+money(r.rescue)+'；总报销 '+money(r.totalReimburse)+'，<b>个人需支付 '+money(r.finalSelf)+'</b>，综合报销率 '+E.round2(r.rate)+'%。');
   $('#itemsTotal').textContent = money(r.total);
   renderTips(r);
+  var rr = $('#reconRow'); if (rr) rr.innerHTML = reconHtml(r);
+  var sr = $('#srcRow'); if (sr) sr.innerHTML = srcLineHtml();
   $('#critState').textContent = state.critical.enabled?'已启用':'未启用';
   $('#critState').className = 'tag '+(state.critical.enabled?'A':'B');
   $('#rescueState').textContent = state.rescue.enabled?'已启用':'未启用';
@@ -1129,6 +1222,38 @@ function clampRatio(x){ return Math.min(1,Math.max(0,x)); }
 function kv(k,v,sub){ return '<div class="kv"><div class="k">'+k+'<small>'+sub+'</small></div><div class="v">'+v+'</div></div>'; }
 function step(n,t,b){ return '<div style="margin:9px 0"><b>'+n+'. '+t+'</b><br>'+b+'</div>'; }
 
+/* 一行等式，把「两张表」的关系讲明白：政策范围内 − 报销 = 个人负担，再加目录外 = 个人共付 */
+function reconHtml(r){
+  var base = r.compliant, fund = r.totalReimburse, oos = r.outOfScope, self = r.finalSelf;
+  var left = Math.max(0, base - fund);
+  var gap = Math.abs(left + oos - self);
+  return '<span class="eq">政策范围内 ' + money(base) + ' − 医保报销 ' + money(fund) + ' = 个人负担 ' + money(left) + '</span>' +
+    '　再计入目录外全自费 ' + money(oos) + '，得 <b>个人共付 ' + money(self) + '</b>' +
+    (gap > 1 ? '　<b style="color:#8f463a">与合计相差 ' + money(gap) + '，请核对</b>' : '');
+}
+
+/* 结果里的政策出处：用户要能顺着这个去查原文 */
+function srcLineHtml(){
+  if (!REGION_SEL){
+    return '<b style="color:#8a5a24">本次用的是通用示例参数</b>，不对应任何地区的现行文件，不能作为报销依据；请先在上方选择参保地。';
+  }
+  var r = REGION_SEL, s = r.source || {};
+  var bits = [];
+  bits.push('本次测算依据：<b>' + esc(r.name) + '</b>');
+  var tt2 = srcTitleText(s.title || s.short || '');
+  var shown2 = tt2.name + ' ' + tt2.tail;
+  if (tt2.name) bits.push('《' + esc(tt2.name) + '》');
+  if (!docNoRedundant(s.docNo, shown2) && s.docNo) bits.push(esc(s.docNo));
+  if (tt2.tail) bits.push('引用 ' + esc(tt2.tail));
+  if (s.effective) bits.push(/^\s*\d{4}/.test(String(s.effective)) ? '生效 ' + esc(s.effective) : '现行有效');
+  if (piRegionsMeta && piRegionsMeta.verifiedAt) bits.push('核验 ' + esc(piRegionsMeta.verifiedAt));
+  var html = bits.join(' · ');
+  if (s.url) html += '　<a href="' + esc(s.url) + '" target="_blank" rel="noopener" style="color:#7a4a28;text-decoration:underline">查看原文 ↗</a>';
+  if (REGION_DEFAULT) html += '<br><span style="color:#8a5a24">默认参保地为' + esc(r.name) + '；换成你参保的城市后，数字会随之改变。</span>';
+  else if (Object.keys(DRIFT).length) html += '<br><b style="color:#8a5a24">注意：有 ' + Object.keys(DRIFT).length + ' 项参数被你手动改过，结果已偏离该文件口径。</b>';
+  return html;
+}
+
 function toggleFields(){
   $$('#critFields input').forEach(function(el){ el.disabled = !state.critical.enabled; el.style.opacity = state.critical.enabled?'1':'.5'; });
   $$('#rescueFields input').forEach(function(el){ el.disabled = !state.rescue.enabled; el.style.opacity = state.rescue.enabled?'1':'.5'; });
@@ -1136,6 +1261,11 @@ function toggleFields(){
 
 function renderTips(r){
   var t = [];
+  /* 库里没有该地大病保险参数时必须说出来：否则「大病 ¥0.00」会被读成「当地没有大病保险」，
+     而实际是高额费用时自付被高估。 */
+  if (REGION_SEL && !state.critical.enabled && !(REGION_SEL.policy && REGION_SEL.policy.critical)){
+    t.push(['warn','!','政策库没有收录 ' + REGION_SEL.name + ' 的大病保险 / 大额补助参数，这次没算这部分报销；花费较高时个人自付会偏高。到「大病与救助」手动填写后可重算。']);
+  }
   if (r.flags.notInsured) t.push(['warn','!','当前选择「未参保 / 全部自费」，所有费用由个人承担。若为突发急救后补参保或可追溯待遇，请另行核对参保地政策。']);
   if (!r.flags.notInsured && r.flags.noCoverage) t.push(['warn','!','本次测算未产生医保报销：可能是政策范围内费用未超过起付线，或年度支付额度已用尽。']);
   if (state.scenario==='emergency') t.push(['info','i','异地急诊抢救视同已备案，可直接结算；请确认医院已按「急诊抢救」标识录入，否则可能被按未备案处理。']);
@@ -1174,6 +1304,8 @@ function clearModal(){
   $('#pmBreakdown').innerHTML = '';
   $('#pmFund').innerHTML = '';
   $('#pmItems').innerHTML = '';
+  var rc0 = $('#pmRecon'); if (rc0) rc0.innerHTML = '';
+  var ps0 = $('#pmSrc'); if (ps0) ps0.innerHTML = '';
 }
 function closeModal(){
   var m = $('#payModal');
@@ -1187,9 +1319,12 @@ function fillModal(r){
   $('#pmReimb').textContent = money(r.totalReimburse);
   $('#pmRate').textContent = E.round2(r.rate) + '%';
   $('#pmMeta').textContent = '参保类型：' + $('#insType').selectedOptions[0].text
+    + (REGION_SEL ? ' · 参保地：' + REGION_SEL.name : ' · 参保地：未选择')
     + ' · 就医情形：' + $('#scenario').selectedOptions[0].text
     + ' · 费用项目 ' + r.rows.length + ' 项'
     + ' · 本次测算时间 ' + new Date().toLocaleTimeString('zh-CN');
+  var rc = $('#pmRecon'); if (rc) rc.innerHTML = reconHtml(r);
+  var ps = $('#pmSrc'); if (ps) ps.innerHTML = srcLineHtml();
   var bk = [
     ['目录外全自费','丙类费用 + 乙类先自付部分，不参与报销',r.outOfScope,''],
     ['起付线自付','起付线内由个人先承担的政策范围内费用',r.deductibleSelf,''],
@@ -1289,7 +1424,14 @@ function updateActionButtons(){
   var c = $('#opCalc'); if (c) c.textContent = running ? '测算中…' : '开始测算';
 }
 $('#opCalc').addEventListener('click', function(){
-  if (!state.items.length){ invalidateResult(); feedback('请先录入费用明细再测算。', true); return; }
+  if (!state.items.length){
+    invalidateResult();
+    /* 空表时别只丢一句话：直接把人送到最快能出结果的地方 */
+    feedback('还没有费用明细。想快一点：回「参保与就医」填一个总费用点「一键粗算」；要精确：在「费用明细」逐项录入。', true);
+    showPane(1);
+    var q = $('#qaTotal'); if (q) setTimeout(function(){ try { q.focus(); } catch (er) {} }, 60);
+    return;
+  }
   if (calcPhase === 'running') return;
   var run = ++calcRunId;
   calcPhase = 'running';
@@ -1417,11 +1559,15 @@ $$('.qpreset').forEach(function(b){
 ['#qaA','#qaB','#qaC'].forEach(function(s){ $(s).addEventListener('input', qaSync); });
 
 function qaRun(){
-  var total = Math.max(0, Number($('#qaTotal').value) || 0);
+  var raw = String($('#qaTotal').value || '').trim();
+  var total = Math.max(0, Number(raw) || 0);
   if (total <= 0){
     $('#qaNote').style.display = 'block';
     $('#qaNote').className = 'inline-note warn';
-    $('#qaNote').textContent = '请先填写本次急救总费用（元），再点「一键粗算」。';
+    /* 分两种：真的没填 vs 填了但不合法，别让用户觉得「我明明填了」 */
+    if (!raw) $('#qaNote').textContent = '先填本次急救总费用（元），再点「一键粗算」。';
+    else if (Number(raw) < 0) $('#qaNote').textContent = '总费用不能是负数，请填本次实际花费的金额。';
+    else $('#qaNote').textContent = '总费用需要是大于 0 的数字（当前填的是「' + raw + '」）。';
     $('#qaTotal').focus();
     return;
   }
@@ -1494,6 +1640,7 @@ function onField(e){
       if (REGION_BONUS !== null) REGION_FILL.retireBonus = String(expectedRetireBonus());
     }
     checkDrift(path);
+    renderSrcBar();
     recalc(); return;
   }
   var f = el.getAttribute('data-f');
@@ -1503,6 +1650,7 @@ function onField(e){
     if (tr.parentNode.id === 'itemsBody'){
       var v = (f==='amount'||f==='prepay') ? el.value : el.value;
       state.items[i][f] = v;
+      dropDemoMark(tr);
       if (f==='type'){
         var pre = $('[data-f="prepay"]',tr);
         if (pre) pre.disabled = (v!=='B');
@@ -2154,7 +2302,8 @@ function fillFromRegion(r, opts){
   PENDING = null;
   state.insuredCity = r.name;
   state.policySource = r.name;
-  try { localStorage.setItem('wb_calc_region', r.id); } catch (e) {}
+  /* 默认带入不写记忆：否则下次打开会当成「用户选过」，暗默认又回来了 */
+  if (!opts.dontSave) { try { localStorage.setItem('wb_calc_region', r.id); } catch (e) {} }
 
   // 就医情形决定的比例调整与起付线上浮，永远以情形为准，不被地区覆盖
   applyScenarioDefaults();
@@ -2241,9 +2390,124 @@ function renderAutoStrip(){
     html = bits.join('');
   }
   strips.forEach(function(s){ s.innerHTML = html; s.hidden = !html; });
+  renderSrcBar();
 }
 
+/* ---- 顶部常驻：回答「你现在是按谁的政策算的」 ---- */
+var REGION_DEFAULT = false;   // 首次进入时自动带入的默认地区（不是用户选的）
+
+/* 默认地区：优先深圳市（项目所在地，且来源为市政府令），否则取 A 级规范文件里排最前的一条 */
+function pickDefaultRegion(list){
+  var arr = list || [];
+  var sz = arr.filter(function(x){ return x.id === 'shenzhen'; })[0];
+  if (sz) return sz;
+  var withDoc = arr.filter(function(x){
+    var s = x.source || {};
+    return s.level === 'A' && s.docNo && s.url;
+  });
+  if (withDoc.length) return withDoc[0];
+  var aLevel = arr.filter(function(x){ return (x.source || {}).level === 'A'; });
+  if (aLevel.length) return aLevel[0];
+  return arr[0];
+}
+
+function srcCaseLine(){
+  function t(id){ var e = $(id); return (e && e.selectedOptions && e.selectedOptions[0]) ? e.selectedOptions[0].text : ''; }
+  return [t('#insType'), t('#hospitalLevel')].filter(Boolean).join(' · ');
+}
+
+/* 库里的 title 是「发文机关 + 文件名 + 文号 + 引用条款」混写，展示前拆开：
+   取最外层书名号里的文件名（支持 〈〉 嵌套），再单独挑出「第 X 条」。 */
+function srcTitleText(t){
+  var s = String(t || '').trim();
+  var start = s.indexOf('《'), end = -1;
+  if (start >= 0){
+    var depth = 0;
+    for (var i = start; i < s.length; i++){
+      var ch = s.charAt(i);
+      if (ch === '《' || ch === '〈') depth++;
+      else if (ch === '》' || ch === '〉'){ depth--; if (depth === 0){ end = i; break; } }
+    }
+  }
+  if (end > start){
+    var after = s.slice(end + 1);
+    var m = after.match(/第[一二三四五六七八九十百零〇\d]+\s*条(?:\s*[、，,]\s*第[一二三四五六七八九十百零〇\d]+\s*条)*/);
+    return { name: s.slice(start + 1, end), tail: m ? m[0] : '' };
+  }
+  return { name: s, tail: '' };
+}
+/* 文号已经出现在「要展示的文字」里时不再重复列一次（注意：要看展示串，而不是原始 title） */
+function docNoRedundant(docNo, shown){
+  if (!docNo || !shown) return false;
+  if (shown.indexOf(docNo) >= 0) return true;
+  var m = String(docNo).match(/第\s*(\d+)\s*号/);
+  return !!(m && new RegExp('第\\s*' + m[1] + '\\s*号').test(shown));
+}
+
+function renderSrcBar(){
+  var bar = $('#srcBar'); if (!bar) return;
+  var man = $('#srcMain'), sub = $('#srcSub'), acts = $('#srcActs');
+  if (!man || !sub || !acts) return;
+  var p = {
+    ded: Number(state.deductible || 0).toLocaleString('zh-CN'),
+    seg: state.segments.map(function(s){ return s.rate + '%'; }).join(' / '),
+    ceil: (state.ceiling === '' || state.ceiling == null) ? '不限'
+      : (Number(state.ceiling) >= 10000 ? (Number(state.ceiling) / 10000) + ' 万'
+        : Number(state.ceiling).toLocaleString('zh-CN') + ' 元')
+  };
+
+  if (REGION_SEL){
+    var r = REGION_SEL, s = r.source || {};
+    var drift = Object.keys(DRIFT).length;
+    bar.classList.toggle('warn', REGION_DEFAULT || drift > 0);
+    if (REGION_DEFAULT){
+      var lv = (s.level === 'A') ? '规范文件' : (s.level === 'B' ? '解读 / 办事指南' : '参考口径');
+      man.innerHTML = '当前按 <b>' + esc(r.name) + '</b>（' + lv + '）测算' +
+        '　<span style="color:#8a5a24">不是你参保的城市？点右侧切换</span>';
+    } else if (drift){
+      man.innerHTML = '当前按 <b>' + esc(r.name) + '</b> 测算 · ' + esc(srcCaseLine()) +
+        '　<b>其中 ' + drift + ' 项参数已被你手动修改</b>';
+    } else {
+      man.innerHTML = '当前按 <b>' + esc(r.name) + '</b> 测算 · ' + esc(srcCaseLine());
+    }
+    var sb = [];
+    /* 用完整文件名而不是 short（short 常常只是文号），否则会只剩一个文号、看不到是哪份文件 */
+    var tt = srcTitleText(s.title || s.short || '');
+    var shown = tt.name + ' ' + tt.tail;
+    if (tt.name) sb.push(esc(tt.name));
+    if (!docNoRedundant(s.docNo, shown) && s.docNo) sb.push(esc(s.docNo));
+    if (tt.tail) sb.push('引用 ' + esc(tt.tail));
+    if (s.effective) sb.push(/^\s*\d{4}/.test(String(s.effective)) ? '生效 ' + esc(s.effective) : '现行有效');
+    if (piRegionsMeta && piRegionsMeta.verifiedAt) sb.push('核验 ' + esc(piRegionsMeta.verifiedAt));
+    sub.innerHTML = sb.length ? '依据：' + sb.join(' · ')
+      : '该地区库内未载明文件来源，请以参保地医保部门公布口径为准。';
+    var a = ['<button type="button" data-src="pick">更换参保地</button>'];
+    if (s.url) a.unshift('<a href="' + esc(s.url) + '" target="_blank" rel="noopener">政策原文 ↗</a>');
+    acts.innerHTML = a.join('');
+  } else {
+    bar.classList.add('warn');
+    man.innerHTML = '还没选参保地：下面用的是<b>通用示例参数</b>，不是任何地区的真实政策，只够走通流程。';
+    sub.innerHTML = '示例值 · 起付线 ' + p.ded + ' 元 · 分段 ' + esc(p.seg) + ' · 封顶 ' + esc(p.ceil) +
+      '　选好参保地后自动换成该地文件口径。';
+    acts.innerHTML = '<button type="button" class="primary" data-src="pick">选择我的参保地</button>';
+  }
+}
+
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-src="pick"]'); if (!b) return;
+  showPane(1);
+  var inp = $('#insuredCity');
+  if (inp){
+    setTimeout(function(){
+      try { inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (er) {}
+      inp.focus();
+      try { inp.select(); } catch (er) {}
+    }, 30);
+  }
+});
+
 function chooseRegion(r, by){
+  REGION_DEFAULT = false;   // 用户主动选的，不再算「默认带入」
   var changed = Object.keys(DRIFT);
   if (changed.length && REGION_SEL){
     PENDING = {
@@ -2259,7 +2523,7 @@ function chooseRegion(r, by){
 
 function clearRegion(){
   REGION_SEL = null; REGION_FILL = {}; REGION_MISS = []; REGION_TEXT = [];
-  REGION_BONUS = null; REGION_BY = ''; DRIFT = {}; PENDING = null;
+  REGION_BONUS = null; REGION_BY = ''; DRIFT = {}; PENDING = null; REGION_DEFAULT = false;
   state.policySource = '';
   ['deductible', 'ceiling', 'prepayRate', 'retireBonus', 'segments', 'critical', 'rescue'].forEach(function(t){
     setBadge(t, '', '');
@@ -2404,10 +2668,19 @@ piLoadRegions().then(function(){
   try { last = localStorage.getItem('wb_calc_region') || ''; } catch (e) {}
   var hit = last ? (piRegionsCache || []).filter(function(x){ return x.id === last; })[0] : null;
   if (hit) fillFromRegion(hit, { by: 'saved' });
+  else if ((piRegionsCache || []).length){
+    /* 首次进入：默认地区不取第一条，而取「来源最硬」的那条（A 级 + 有文号 + 有原文），
+       并且明着告诉用户「还没选、只对该地有效」。 */
+    REGION_DEFAULT = true;
+    fillFromRegion(pickDefaultRegion(piRegionsCache), { by: 'default', dontSave: true });
+  } else {
+    renderSrcBar();
+  }
 }).catch(function(e){
   $('#piRegionScope').textContent = '地区政策库加载失败：' + e.message;
   initCityPicker();
   renderCityMenu();
+  renderSrcBar();
 });
 
 $('#piApply').addEventListener('click', piApply);
