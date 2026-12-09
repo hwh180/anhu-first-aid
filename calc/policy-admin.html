@@ -243,7 +243,7 @@ details.ev .evb{margin-top:5px;background:#fdf9f2;border:1px solid var(--line2);
         <div class="hint">抽取是启发式的：同一字段若出现多个数值会全部列出并标注置信度，由你在下一步挑选确认，不会自动替你决定。</div>
         <div class="btnrow">
           <button class="btn" id="btnParse">解析原文，生成候选</button>
-          <button class="btn ghost sm" id="btnDemo">填入示例</button>
+          <button class="btn ghost sm" id="btnDemo">填入样例</button>
         </div>
       </div>
 
@@ -491,7 +491,7 @@ details.ev .evb{margin-top:5px;background:#fdf9f2;border:1px solid var(--line2);
   });
 
   $('#btnDemo').addEventListener('click', function(){
-    $('#fTitle').value = '佛山市基本医疗保险待遇保障管理办法（示例，仅用于演示解析）';
+    $('#fTitle').value = '佛山市基本医疗保险待遇保障管理办法（样例文本）';
     $('#fText').value = '第五条 住院起付标准按照下列规定执行：（一）职工医保：一级及以下定点医疗机构300元/次，二级定点医疗机构600元/次，三级定点医疗机构1200元/次。\n' +
       '第六条 参保人员住院发生的起付标准以上的政策范围内医疗费用，统筹基金支付比例按下列规定执行：（一）职工医保：一级及以下定点医疗机构91%，二级定点医疗机构88%，三级定点医疗机构85%。\n' +
       '第七条 统筹基金年度最高支付限额为720000元。\n本通知自2027年1月1日起施行。';

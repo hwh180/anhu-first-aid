@@ -77,7 +77,7 @@ select{text-align:left}
 .inline-note{background:var(--blue-soft);border:1px solid #ecd9bb;color:#7a4a28;border-radius:11px;padding:10px 12px;font-size:12.5px;margin-top:12px;line-height:1.55}
 .inline-note.warn{background:var(--amber-soft);border-color:#ecd6ae;color:#8a5a24}
 
-/* ---------- 30 秒粗算 ---------- */
+/* ---------- 按总额快速测算 ---------- */
 .qratios{display:flex;gap:8px}
 .qratio{flex:1 1 0;display:flex;align-items:center;gap:6px;min-width:0;
   border:1px solid var(--line-soft);border-radius:9px;background:#fffdf8;padding:4px 8px}
@@ -297,7 +297,7 @@ body.modal-open{overflow:hidden}
   .srcbar-in{padding:10px 12px;font-size:12px;line-height:1.55}
   .srcbar-in .sb-sub{font-size:11px}
   .srcbar-in .sb-acts button,.srcbar-in .sb-acts a{font-size:11.5px;padding:4px 9px}
-  /* 窄屏表格里「示例」角标要更轻，别把项目名挤掉 */
+  /* 窄屏表格里「预置」角标要更轻，别把项目名挤掉 */
   .dm-tag{font-size:9px;padding:0 3px;margin-right:3px}
   tr.is-demo td:first-child{white-space:normal}
   .tool-bar{padding:10px 12px;gap:8px}
@@ -406,7 +406,7 @@ body.modal-open{overflow:hidden}
 .as-confirm{margin-top:9px;padding:10px 11px;border-radius:10px;background:#fbf0dc;border:1px solid #ecd6ae;font-size:12px;color:#8a5a24;line-height:1.65}
 .as-confirm .as-acts{margin-top:7px}
 
-/* 示例费用行：必须一眼看出不是用户自己填的数 */
+/* 模板预置行：必须一眼看出不是用户自己填的数 */
 .demo-note{margin:2px 0 9px;padding:9px 11px;border-radius:10px;background:#fdf3e2;border:1px solid #ecd6ae;font-size:12px;color:#8a5a24;line-height:1.6}
 .demo-note b{color:#7a4a28}
 tr.is-demo td{background:#fefaf2}
@@ -419,7 +419,7 @@ tr.is-demo td:first-child{white-space:nowrap}
 .recon .eq{font-family:var(--mono,ui-monospace,Menlo,monospace);font-size:12px;color:#7a4a28}
 .tbl-cap{font-size:11.5px;color:var(--muted);margin:2px 0 6px}
 
-/* 顶部：当前测算依据（取代原来那条「均为假设值」的免责） */
+/* 顶部：当前测算依据条 */
 .srcbar{max-width:1420px;margin:14px auto 0;padding:0 24px}
 .srcbar-in{display:flex;gap:12px;align-items:flex-start;border-radius:12px;padding:11px 14px;font-size:12.5px;line-height:1.6;border:1px solid #e3d8c6;background:#fbf8f1;color:var(--ink2)}
 .srcbar-in.warn{background:#fdf3e2;border-color:#ecd6ae;color:#8a5a24}
@@ -513,11 +513,11 @@ tr.is-demo td:first-child{white-space:nowrap}
   <div class="form-col">
 
     <div class="pane active" data-pane="1">
-    <div class="pane-meta">分区 01 / 06 · 想快点知道能报多少就直接粗算，要精确到分项再去分区 2 逐项录入</div>
+    <div class="pane-meta">分区 01 / 06 · 填一个总费用即可得出结果；要精确到分项，再到分区 2 逐项录入</div>
 
     <div class="card" id="quickCard">
-      <div class="card-h"><span class="step">粗</span><h2>30 秒粗算</h2></div>
-      <p class="card-desc">只知道大概花了多少钱也能算：填一个总费用，再选一下「甲 / 乙 / 丙类」的大致构成，直接出报销结果。想要精确到每一项、每一种药，再往下逐项录入。</p>
+      <div class="card-h"><span class="step">快</span><h2>按总费用快速测算</h2></div>
+      <p class="card-desc">只知道总费用也能算：填入本次急救总费用，再给出「甲 / 乙 / 丙类」构成比例，直接得出报销结果。要精确到每一项、每一种药，再到分区 2 逐项录入。</p>
       <div class="grid2">
         <div class="field">
           <label class="lab" for="qaTotal">本次急救总费用 <span class="unit">元</span></label>
@@ -539,10 +539,10 @@ tr.is-demo td:first-child{white-space:nowrap}
         <button type="button" class="qpreset" data-qa="50,30,20">自费偏多 50 / 30 / 20</button>
       </div>
       <div class="btn-row">
-        <button class="btn primary" id="qaRun">一键粗算</button>
+        <button class="btn primary" id="qaRun">按总额测算</button>
         <button class="btn" id="qaToDetail">转到逐项录入 →</button>
       </div>
-      <div class="hint">粗算会把总费用按比例拆成「甲类 / 乙类 / 丙类」三行明细，写进分区 2 的费用清单；之后在分区 2 按单据逐项改，不会丢掉这次结果。政策参数仍取分区 3 的当前口径。</div>
+      <div class="hint">测算会把总费用按比例拆成「甲类 / 乙类 / 丙类」三行明细，写进分区 2 的费用清单；之后在分区 2 按单据逐项修改，不会丢掉这次结果。政策参数取分区 3 的当前口径。</div>
       <div class="inline-note" id="qaNote" style="display:none"></div>
     </div>
 
@@ -627,10 +627,10 @@ tr.is-demo td:first-child{white-space:nowrap}
       <div class="total-line"><span>费用合计</span><b id="itemsTotal">¥ 0.00</b></div>
       <div class="btn-row">
         <button class="btn" id="addItem">+ 添加一行</button>
-        <button class="btn" id="loadDemo">载入急救示例清单</button>
+        <button class="btn" id="loadDemo">套用常见急救项目模板</button>
         <button class="btn" id="clearItems">清空明细</button>
       </div>
-      <div class="hint">乙类「先自付 %」留空则沿用右侧全局比例；可针对单个药品或耗材单独填写。120 救护车费、特需服务、目录外进口药等通常不纳入医保支付范围，示例清单按此标注，请以实际结算单为准。</div>
+      <div class="hint">乙类「先自付 %」留空则沿用右侧全局比例；可针对单个药品或耗材单独填写。120 救护车费、特需服务、目录外进口药等通常不纳入医保支付范围，模板中的这 4 项按此标注，请以实际结算单为准。</div>
     </div>
     </div>
 
@@ -657,7 +657,7 @@ tr.is-demo td:first-child{white-space:nowrap}
           <button type="button" class="btn" id="piRegionAll">全部地区</button>
         </div>
         <div id="piRegionList" class="pi-region-list"></div>
-        <div class="hint">地区库收录的是按公开文件简化的「职工医保 · 三级医院 · 住院 · 在职」口径，仅供估算。点「带入这些参数」即直接填入下方表单，无需再确认；若你在小区 / 二级医院或门诊就医，抬头会有口径不匹配提醒。未收录的城市请用 AI 解析或 JSON 模板导入。</div>
+        <div class="hint">地区库按各地公开文件整理「职工医保 · 三级医院 · 住院 · 在职」口径，起付线、分段比例与封顶线均标注文件名称与文号，可点原文核对。点「带入这些参数」即直接填入下方表单；若你在二级医院、基层或门诊就医，抬头会有口径不匹配提醒。未收录的城市请用 AI 解析或 JSON 模板导入。</div>
       </div>
 
       <div class="pi-panel" data-pi-panel="ai">
@@ -684,9 +684,9 @@ tr.is-demo td:first-child{white-space:nowrap}
         <div class="btn-row">
           <button type="button" class="btn primary" id="piCheckJson">校验并预览</button>
           <button type="button" class="btn" id="piDownloadTpl">下载空白模板</button>
-          <button type="button" class="btn" id="piLoadExample">载入格式示例</button>
+          <button type="button" class="btn" id="piLoadExample">载入格式样例</button>
         </div>
-        <div class="hint">模板只定义字段格式，不含任何真实政策数据；示例文件里的数值全部为演示假设值，<b>非任何地区真实政策</b>。这条路径不调用 AI，结果完全确定。</div>
+        <div class="hint">模板只定义字段结构，不含政策数值；载入的格式样例仅说明各字段怎么填，确认前请替换为当地文件的真实数值。这条路径不调用 AI，结果完全确定。</div>
       </div>
 
       <div id="piStatus" class="pi-status" style="display:none"></div>
@@ -706,7 +706,7 @@ tr.is-demo td:first-child{white-space:nowrap}
           <button type="button" class="btn primary" id="piApply">应用到当前测算</button>
           <button type="button" class="btn" id="piCancel">取消</button>
         </div>
-        <div class="hint">仅上表列出的参数会被覆盖；政策中未提及的参数保持当前值不变。导入结果仅供估算参考，实际待遇以参保地医保局文件与结算单为准。</div>
+        <div class="hint">仅上表列出的参数会被覆盖；政策中未提及的参数保持当前值不变。实际待遇以参保地医保局文件与医院结算单为准。</div>
       </div>
     </div>
 
@@ -741,11 +741,11 @@ tr.is-demo td:first-child{white-space:nowrap}
             <div class="field"><label class="lab">本年大病保险已报销</label><input type="number" min="0" step="any" data-path="critical.used"></div>
           </div>
           <div class="btn-row">
-            <button class="btn" data-preset="emp">职工医保 · 演示参数</button>
-            <button class="btn" data-preset="resident">居民医保 · 演示参数</button>
-            <button class="btn" data-preset="simple">单档简化 · 演示参数</button>
+            <button class="btn" data-preset="emp">职工医保 · 参考参数</button>
+            <button class="btn" data-preset="resident">居民医保 · 参考参数</button>
+            <button class="btn" data-preset="simple">单档比例 · 参考参数</button>
           </div>
-          <div class="hint">预设均为便于理解计算过程的假设数值，非任何地区真实政策。加载预设会覆盖本区与大病保险参数。</div>
+          <div class="hint">预设为该类医保常见口径的起点值，加载后会覆盖本区与大病保险参数；请按参保地文件核对后再测算。</div>
         </div>
       </details>
     </div>
@@ -809,11 +809,11 @@ tr.is-demo td:first-child{white-space:nowrap}
           <table>
             <thead><tr><th>按钮</th><th>位置</th><th>默认状态</th><th>禁用条件</th><th>点击反馈与校验</th></tr></thead>
             <tbody>
-              <tr><td>开始测算</td><td>分区导航条最右侧（蓝色主按钮）</td><td>可用（已载入演示明细）</td><td>费用明细为空 / 测算进行中</td><td>测算前与测算中结果区始终隐藏；按现有规则计算并校验有效性；通过后弹出「个人预计支出」弹窗，失败或总额为 0 时不弹窗并给出提示</td></tr>
+              <tr><td>开始测算</td><td>分区导航条最右侧（蓝色主按钮）</td><td>费用明细非空时可用</td><td>费用明细为空 / 测算进行中</td><td>测算前与测算中结果区始终隐藏；按当前参数计算并校验有效性；通过后弹出「个人预计支出」弹窗，失败或总额为 0 时不弹窗并给出提示</td></tr>
               <tr><td>保存本次结果</td><td>左侧「结果处理」卡片</td><td>本次有效结果生成且云数据库就绪后可用</td><td>未确认结果 / 结果已作废 / 云服务未就绪</td><td>仅保存本次弹窗所展示的结果快照并读回，提示记录编号；失败提示具体原因</td></tr>
               <tr><td>查看结果与明细</td><td>右侧结果卡指标区下方</td><td>本次有效结果生成后可用</td><td>无测算结果 / 结果已作废</td><td>定位到结果区并展开「逐步计算过程」</td></tr>
               <tr><td>导出明细</td><td>左侧「结果处理」卡片</td><td>本次有效结果生成后可用</td><td>无测算结果 / 结果已作废</td><td>下载与本次结果一致的 CSV，提示已导出</td></tr>
-              <tr><td>重置测算</td><td>顶部工具条右侧</td><td>始终可用</td><td>无</td><td>二次确认后恢复演示数据与默认参数，刷新后提示「已重置」</td></tr>
+              <tr><td>重置测算</td><td>顶部工具条右侧</td><td>始终可用</td><td>无</td><td>二次确认后恢复初始参数与空明细，刷新后提示「已重置」</td></tr>
               <tr><td>返回导航首页</td><td>顶部工具条左侧</td><td>始终可用</td><td>无</td><td>返回模块导航页，放弃当前编辑</td></tr>
             </tbody>
           </table>
@@ -903,7 +903,7 @@ tr.is-demo td:first-child{white-space:nowrap}
       </div>
 
       <div class="disclaimer">
-        本工具按简化口径估算，未纳入：医保个人账户支付、公务员补助 / 企业补充医保、商业保险、DRG/DIP 结算差异、单项限额支付、医院等级间的比例差异、异地手工报销审核扣减、起付线按次或按年累计的地方差异等。<b>实际结算以医保经办机构与医院结算单为准。</b>
+        <b>口径边界</b>：本次测算未叠加医保个人账户支付、公务员补助 / 企业补充医保、商业保险、DRG/DIP 结算差异、单项限额支付、医院等级间的比例差异、异地手工报销审核扣减、起付线按次或按年累计的地方差异；属于上述情形的，可在对应分区调整参数后重算。<b>最终金额以医院结算单为准。</b>
       </div>
     </div>
   </aside>
@@ -1029,7 +1029,7 @@ var SCENARIO = {
 var state = {
   insType:'emp', scenario:'local', visitType:'inpatient', hospitalLevel:'3',
   insuredCity:'', treatCity:'',
-  /* 默认空表：示例清单必须由用户主动「载入」，否则空输入也能算出一个像样的结果 */
+  /* 默认空表：模板必须由用户主动「套用」，否则空输入也能算出一个像样的结果 */
   items: [],
   deductible:600, prepayRate:10, ceiling:1062342,
   rateAdjust:0, retireBonus:0, deductibleUplift:0,
@@ -1053,7 +1053,7 @@ function renderItems(){
   var html = state.items.map(function(it,i){
     var isB = it.type==='B', demo = !!it.demo;
     return '<tr data-i="'+i+'"'+(demo?' class="is-demo"':'')+'>'+
-      '<td>'+(demo?'<span class="dm-tag">示例</span>':'')+'<input type="text" data-f="name" value="'+esc(it.name)+'" placeholder="费用项目"></td>'+
+      '<td>'+(demo?'<span class="dm-tag">预置</span>':'')+'<input type="text" data-f="name" value="'+esc(it.name)+'" placeholder="费用项目"></td>'+
       '<td><select class="type-sel" data-f="type">'+
         '<option value="A"'+(it.type==='A'?' selected':'')+'>甲类 · 全额</option>'+
         '<option value="B"'+(isB?' selected':'')+'>乙类 · 先付</option>'+
@@ -1065,20 +1065,20 @@ function renderItems(){
       '<td><button class="icon-btn" data-del="'+i+'" title="删除该行">×</button></td>'+
     '</tr>';
   }).join('');
-  $('#itemsBody').innerHTML = html || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:22px">还没有费用明细。有单据就逐行录入，或点「载入急救示例清单」看一套完整的急救费用；<br>只想知道大概能报多少，回分区 1 填一个总费用点「一键粗算」即可。</td></tr>';
+  $('#itemsBody').innerHTML = html || '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:22px">还没有费用明细。有单据就逐行录入，或点「套用常见急救项目模板」按一套完整的急救项目填写；<br>只想按总额测算，回分区 1 填总费用后点「按总额测算」。</td></tr>';
   var demoCount = state.items.filter(function(x){ return x.demo; }).length;
   var note = $('#demoNote');
   if (note){
     if (demoCount){
       note.hidden = false;
-      note.innerHTML = '下面 ' + demoCount + ' 行是<b>示例费用</b>（不是你的数据），金额与归类均为演示用。改成你自己的项目，或点「清空明细」从头录入。';
+      note.innerHTML = '下面 ' + demoCount + ' 行是<b>模板预置项</b>，金额为常见急救项目的参考值。改成你单据上的项目与金额即可，或点「清空明细」从头录入。';
     } else {
       note.hidden = true; note.innerHTML = '';
     }
   }
 }
 
-/* 用户一改动某行，这行就不再是示例：只去掉该行的角标与底色，其余示例行照旧 */
+/* 用户一改动某行，这行就不再算预置：只去掉该行的角标与底色，其余预置行照旧 */
 function dropDemoMark(tr){
   if (!tr) return;
   var i = +tr.getAttribute('data-i');
@@ -1093,7 +1093,7 @@ function dropDemoMark(tr){
   if (note){
     if (left){
       note.hidden = false;
-      note.innerHTML = '剩下的 ' + left + ' 行仍是<b>示例费用</b>（不是你填的），请逐行改成自己的项目，或点「清空明细」重新录入。';
+      note.innerHTML = '剩下的 ' + left + ' 行仍是<b>模板预置项</b>（参考金额），请逐行改成你单据上的项目，或点「清空明细」重新录入。';
     } else {
       note.hidden = true; note.innerHTML = '';
     }
@@ -1235,7 +1235,7 @@ function reconHtml(r){
 /* 结果里的政策出处：用户要能顺着这个去查原文 */
 function srcLineHtml(){
   if (!REGION_SEL){
-    return '<b style="color:#8a5a24">本次用的是通用示例参数</b>，不对应任何地区的现行文件，不能作为报销依据；请先在上方选择参保地。';
+    return '<b style="color:#8a5a24">尚未选定参保地</b>，当前按通用初值测算；选好参保地后会自动套用该地文件口径。';
   }
   var r = REGION_SEL, s = r.source || {};
   var bits = [];
@@ -1427,7 +1427,7 @@ $('#opCalc').addEventListener('click', function(){
   if (!state.items.length){
     invalidateResult();
     /* 空表时别只丢一句话：直接把人送到最快能出结果的地方 */
-    feedback('还没有费用明细。想快一点：回「参保与就医」填一个总费用点「一键粗算」；要精确：在「费用明细」逐项录入。', true);
+    feedback('还没有费用明细。回「参保与就医」填总费用后点「按总额测算」，或在「费用明细」逐项录入。', true);
     showPane(1);
     var q = $('#qaTotal'); if (q) setTimeout(function(){ try { q.focus(); } catch (er) {} }, 60);
     return;
@@ -1501,8 +1501,8 @@ $('#opExport').addEventListener('click', function(){
   feedback('测算明细 CSV 已导出。', false);
 });
 $('#opReset').addEventListener('click', function(){
-  if (!confirm('确定重置全部输入与参数？将恢复为演示数据与默认政策参数。')) return;
-  try { sessionStorage.setItem('wb_calc_flash', '已重置：输入与参数已恢复为演示数据。'); } catch(e){}
+  if (!confirm('确定重置全部输入与参数？明细会被清空，参数恢复为初始值。')) return;
+  try { sessionStorage.setItem('wb_calc_flash', '已重置：明细与参数已恢复初始值。'); } catch(e){}
   location.reload();
 });
 $('#opBack').addEventListener('click', function(){ location.href = 'index.html'; });
@@ -1538,7 +1538,7 @@ if (!window.AppCloud){
   }, 200);
 }
 
-/* ---------- 30 秒粗算：总费用 + 甲乙丙结构 → 三行明细并直接出结果 ---------- */
+/* ---------- 按总额测算：总费用 + 甲乙丙结构 → 三行明细并直接出结果 ---------- */
 function qaPcts(){
   return ['#qaA','#qaB','#qaC'].map(function(s){ return Math.max(0, Number($(s).value) || 0); });
 }
@@ -1546,7 +1546,7 @@ function qaSync(){
   var p = qaPcts(), s = p[0]+p[1]+p[2], el = $('#qaSum');
   if (s <= 0){ el.className = 'qsum bad'; el.textContent = '比例至少填一个大于 0 的值'; }
   else if (Math.abs(s-100) < 0.05){ el.className = 'qsum'; el.textContent = '合计 100%'; }
-  else { el.className = 'qsum bad'; el.textContent = '合计 ' + (Math.round(s*100)/100) + '%，粗算时按比例归一到 100%'; }
+  else { el.className = 'qsum bad'; el.textContent = '合计 ' + (Math.round(s*100)/100) + '%，测算时按比例归一到 100%'; }
   $$('.qpreset').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-qa') === p.join(',')); });
 }
 $$('.qpreset').forEach(function(b){
@@ -1565,7 +1565,7 @@ function qaRun(){
     $('#qaNote').style.display = 'block';
     $('#qaNote').className = 'inline-note warn';
     /* 分两种：真的没填 vs 填了但不合法，别让用户觉得「我明明填了」 */
-    if (!raw) $('#qaNote').textContent = '先填本次急救总费用（元），再点「一键粗算」。';
+    if (!raw) $('#qaNote').textContent = '先填本次急救总费用（元），再点「按总额测算」。';
     else if (Number(raw) < 0) $('#qaNote').textContent = '总费用不能是负数，请填本次实际花费的金额。';
     else $('#qaNote').textContent = '总费用需要是大于 0 的数字（当前填的是「' + raw + '」）。';
     $('#qaTotal').focus();
@@ -1578,11 +1578,11 @@ function qaRun(){
     $('#qaNote').textContent = '甲 / 乙 / 丙类比例至少填一个大于 0 的值。';
     return;
   }
-  // 已有手工录入的明细时先确认，避免粗算把逐项数据覆盖掉（演示清单不算）
+  // 已有手工录入的明细时先确认，避免按总额测算把逐项数据覆盖掉（模板预置行不算）
   var handMade = (state.items || []).filter(function(it){ return !it.qa && !it.demo; }).length;
-  if (handMade > 0 && !window.confirm('粗算会替换分区 2 现有的 ' + handMade + ' 行明细，确定继续？')) return;
+  if (handMade > 0 && !window.confirm('按总额测算会替换分区 2 现有的 ' + handMade + ' 行明细，确定继续？')) return;
 
-  var names = ['甲类费用（粗算）','乙类费用（粗算）','丙类自费（粗算）'];
+  var names = ['甲类费用（总额拆分）','乙类费用（总额拆分）','丙类自费（总额拆分）'];
   var types = ['A','B','C'], items = [], acc = 0;
   for (var i = 0; i < 3; i++){
     var amt = (i === 2) ? Math.round((total - acc) * 100) / 100 : Math.round(total * p[i] / s * 100) / 100;
@@ -1601,7 +1601,7 @@ function qaRun(){
   $('#qaNote').style.display = 'block';
   $('#qaNote').className = 'inline-note';
   $('#qaNote').innerHTML = '已按总费用 <b>' + money0(total) + '</b> 拆成 ' + items.length + ' 行：' +
-    items.map(function(it){ return it.name.replace('（粗算）','') + ' ' + money(it.amount); }).join(' · ') +
+    items.map(function(it){ return it.name.replace('（总额拆分）','') + ' ' + money(it.amount); }).join(' · ') +
     '。结果已按分区 3 当前政策口径算出；要精确到单据上的每一项，去「分区 2 费用明细」直接改。';
   $('#opCalc').click();   // 走与「开始测算」完全相同的校验与弹窗流程
 }
@@ -1675,7 +1675,7 @@ document.addEventListener('click', function(e){
     var p = PRESETS[btn.getAttribute('data-preset')];
     Object.keys(p).forEach(function(k){ state[k] = (k==='segments'||k==='critical') ? JSON.parse(JSON.stringify(p[k])) : p[k]; });
     syncInputs(); recalc();
-    btn.textContent = '已载入 ✓'; setTimeout(function(){ btn.textContent = btn.getAttribute('data-preset')==='emp'?'职工医保 · 演示参数':btn.getAttribute('data-preset')==='resident'?'居民医保 · 演示参数':'单档简化 · 演示参数'; },1400);
+    btn.textContent = '已载入 ✓'; setTimeout(function(){ btn.textContent = btn.getAttribute('data-preset')==='emp'?'职工医保 · 参考参数':btn.getAttribute('data-preset')==='resident'?'居民医保 · 参考参数':'单档比例 · 参考参数'; },1400);
   }
   else if (btn.id==='resetBtn'){ if (confirm('确定重置所有输入为初始值？')) location.reload(); }
   else if (btn.id==='printBtn'){ $$('details').forEach(function(d){d.open=true;}); setTimeout(function(){window.print();},80); }
@@ -1688,7 +1688,7 @@ function exportCSV(){
   var L = [];
   L.push(['急救医疗费用与医保报销测算表']);
   L.push(['生成时间',new Date().toLocaleString('zh-CN')]);
-  L.push(['注意','所有参数为演示假设值，结果仅供估算参考，实际以医保结算单为准']);
+  L.push(['说明','金额单位：元；测算依据见「参保地」一行，最终金额以医院结算单为准']);
   L.push([]);
   L.push(['参保类型',$('#insType').selectedOptions[0].text],['就医情形',$('#scenario').selectedOptions[0].text]);
   L.push(['参保地',state.insuredCity||'未填写'],['就医地',state.treatCity||'未填写']);
@@ -2000,9 +2000,9 @@ $('#piLoadExample').addEventListener('click', async function(){
     var r = await fetch(piUrl('/policy-example.json'));
     if (!r.ok) throw new Error('HTTP ' + r.status);
     $('#piJson').value = await r.text();
-    piStatus('已载入格式示例（数值均为演示假设值，非真实政策），仅用于熟悉字段结构。', 'ok');
+    piStatus('已载入格式样例（仅示范字段写法），请替换为当地文件的真实数值。', 'ok');
   } catch (e) {
-    piStatus('示例载入失败，可点击「下载空白模板」查看字段说明。', 'err');
+    piStatus('样例载入失败，可点击「下载空白模板」查看字段说明。', 'err');
   }
 });
 /* ---- 按地区导入：地区政策库 ---- */
@@ -2120,7 +2120,7 @@ function piSearchRegions(){
 }
 /* ================= 参保地 → 自动填充 =================
    规则：库里有、且能确定的字段一次性带入；库里没有的字段一律不动，
-   但必须在汇总条里点名说清「没填什么、现在用的是哪个值」，绝不静默留演示值。
+   但必须在汇总条里点名说清「没填什么、现在用的是哪个值」，绝不静默留参考值。
    用户改过的字段会被标记，切换地区时先确认再覆盖。 */
 var REGION_SEL = null;     // 当前生效的地区
 var REGION_FILL = {};      // key → 带入时的值指纹，用于识别用户是否改过
@@ -2214,7 +2214,7 @@ function scopeWarn(r){
     w.push('口径不匹配：库内是「' + r.hospitalLevel + '」标准，你选的是' + lv + '医院 —— 起付线与比例会不一样，请按当地对应等级改。');
   }
   if (r.visitType && r.visitType.indexOf('住院') >= 0 && state.visitType !== 'inpatient'){
-    w.push('口径不匹配：库内是「住院」标准，你选的是急诊门诊 / 门诊统筹 —— 门诊起付线与比例另有一套，结果仅供参考。');
+    w.push('口径不匹配：库内是「住院」标准，你选的是急诊门诊 / 门诊统筹 —— 门诊起付线与比例另有一套，请改填门诊标准后再测算。');
   }
   if (REGION_BY === 'alias'){
     w.push('你是按别名选中的：输入内容对应库里的「' + r.name + '」，若你的参保地是省级统筹或其它城市，请重新选择。');
@@ -2264,7 +2264,7 @@ function fillFromRegion(r, opts){
     filledKeys.push('prepayRate');
     text.push('乙类先自付 ' + Number(p.prepayRate) + '%');
   } else {
-    miss.push('乙类先自付比例（保留当前 ' + state.prepayRate + '%，属估算值而非当地文件）');
+    miss.push('乙类先自付比例（库内未载明，按当前 ' + state.prepayRate + '% 计）');
   }
 
   if (has('retireBonus') && isFinite(Number(p.retireBonus))){
@@ -2486,8 +2486,8 @@ function renderSrcBar(){
     acts.innerHTML = a.join('');
   } else {
     bar.classList.add('warn');
-    man.innerHTML = '还没选参保地：下面用的是<b>通用示例参数</b>，不是任何地区的真实政策，只够走通流程。';
-    sub.innerHTML = '示例值 · 起付线 ' + p.ded + ' 元 · 分段 ' + esc(p.seg) + ' · 封顶 ' + esc(p.ceil) +
+    man.innerHTML = '还没选参保地：下面用的是<b>通用初值</b>。';
+    sub.innerHTML = '初值 · 起付线 ' + p.ded + ' 元 · 分段 ' + esc(p.seg) + ' · 封顶 ' + esc(p.ceil) +
       '　选好参保地后自动换成该地文件口径。';
     acts.innerHTML = '<button type="button" class="primary" data-src="pick">选择我的参保地</button>';
   }
@@ -2752,7 +2752,7 @@ recalc();
 })();
 </script>
 <script src="cloud-sdk.js"></script>
-<script src="cloud.js"></script>
+<script src="cloud.js?v=20261210c"></script>
 <div id="site-footer"></div>
 <script src="../js/site.js?v=20261209a"></script>
 

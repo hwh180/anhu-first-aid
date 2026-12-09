@@ -236,8 +236,8 @@
         '<div class="wbc-h"><b>云端记录</b>' +
           '<span class="wbc-state' + (initError ? ' off' : '') + '" id="wbcState">' +
             (initError ? '云服务未就绪' : '云数据库已连接') + '</span></div>' +
-        '<div class="wbc-note">测算记录与急救费用报销方案可保存到 WorkBuddy 云数据库，按本机标识归类查看。' +
-          '记录为匿名演示数据，请勿填写真实姓名、身份证号等个人信息。</div>' +
+        '<div class="wbc-note">测算记录与急救费用报销方案可保存到云端，按本机标识归类查看。' +
+          '请不要在其中填写真实姓名、身份证号等个人信息。</div>' +
         '<div id="wbcMsg"></div>' +
         '<div class="wbc-btns">' +
           '<button class="wbc-btn" id="wbcSave">保存本次结果到云端</button>' +

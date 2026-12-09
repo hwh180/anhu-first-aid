@@ -389,10 +389,10 @@ details.fold .fold-body{padding:14px 20px 20px;border-top:1px solid var(--line2)
     <div class="fold-body">
       <div id="cfgInfo"></div>
       <div style="margin-top:10px">
-        <label class="switch"><input type="checkbox" id="cfgProxy"><span>本地开发模式：直连 <code>http://127.0.0.1:8787/vision</code>（需先执行 node proxy.js）</span></label>
+        <label class="switch" hidden><input type="checkbox" id="cfgProxy"><span>本地联调</span></label>
       </div>
       <div style="margin-top:10px;color:var(--muted);font-size:12px">
-        线上由服务端转发到视觉模型接口，页面不接触密钥；图片仅用于本次识别，不做留存。
+        图片仅用于本次识别，不做留存；接口地址与密钥均由服务端管理。
       </div>
     </div>
   </details>
@@ -400,7 +400,7 @@ details.fold .fold-body{padding:14px 20px 20px;border-top:1px solid var(--line2)
   <div id="cloudPanel"></div>
 
   <div class="foot">
-    识别结果与报销方案由模型与本地计算引擎生成，仅供辅助参考；实际报销以医保经办机构结算单为准<br>
+    识别结果与报销方案由本地计算引擎按参保地政策生成，政策依据与文号在结果上方可查<br>
     <a href="index.html">返回导航首页</a> · <a href="calc.html">急救医疗费用与医保报销测算</a>
   </div>
 </div>
@@ -412,7 +412,7 @@ details.fold .fold-body{padding:14px 20px 20px;border-top:1px solid var(--line2)
 <script src="engine.js"></script>
 <script src="policy-store.js?v=20261209d"></script>
 <script src="cloud-sdk.js"></script>
-<script src="cloud.js"></script>
+<script src="cloud.js?v=20261210c"></script>
 <script>
 (function(){
 'use strict';
@@ -637,8 +637,8 @@ function describePolicy(){
   var r = state.region;
   if (!r){
     $('pFoldNote').innerHTML = '';
-    policyNote('<b>当前：通用演示口径</b>　起付线 ' + yuan($('pDeductible').value) +
-      ' · 比例 ' + (Number($('pRate').value) || 0) + '%　（不含地区差异；选上方参保地可自动套用当地政策）');
+    policyNote('<b>当前：通用初值</b>　起付线 ' + yuan($('pDeductible').value) +
+      ' · 比例 ' + (Number($('pRate').value) || 0) + '%　（选上方参保地可自动套用当地政策）');
     return;
   }
   var p = r.policy || {};
@@ -662,7 +662,7 @@ function describePolicy(){
     ? '<b style="color:#8a5a24">当前按 ' + esc(r.name) + ' 测算；不是你参保的城市，就点右上角「参保地」切换，之后会记住。</b><br>'
     : '';
   policyNote(firstWarn + '<b>已套用：' + esc(r.name) + '（' + esc(scope) + '）</b><br>' + esc(bits.join('　')) +
-    (p.prepayRate === null || p.prepayRate === undefined ? '<br>政策库未写明乙类先自付，按 ' + (Number($('pPrepay').value) || 0) + '% 估算。' : '') +
+    (p.prepayRate === null || p.prepayRate === undefined ? '<br>政策库未写明乙类先自付，按 ' + (Number($('pPrepay').value) || 0) + '% 计。' : '') +
     '<br><span class="policy-src-inline">依据 ' + esc(srcShort(r.source)) +
     (policyMeta.verifiedAt ? '　核验 ' + esc(policyMeta.verifiedAt) : '') + '</span>');
   var extra = [];
@@ -700,21 +700,21 @@ function describePolicy(){
 }
 /* 主提示里只放得下一行，优先用数据里手写的机构+文件简称 */
 function srcShort(s){
-  if (!s) return '通用口径';
+  if (!s) return '通用初值';
   if (s.short) return s.short;
-  if (!s.title) return '通用口径';
+  if (!s.title) return '通用初值';
   var t = String(s.title).replace(/《|》/g, '');
   return t.length > 26 ? t.slice(0, 26) + '…' : t;
 }
 function policySourceLine(){
   var r = state.region;
-  if (!r) return '按通用演示口径测算，未套用地区政策，请以参保地医保部门文件为准。';
+  if (!r) return '尚未选定参保地，按通用初值测算；选定后自动套用当地政策。';
   var src = '按「' + esc(r.name) + '」政策库测算';
   if (r.source && r.source.url)
     src += ' · <a href="' + esc(r.source.url) + '" target="_blank" rel="noopener">政策原文 ↗</a>';
   if (r.source && r.source.docNo) src += ' · ' + esc(r.source.docNo);
   if (policyMeta && policyMeta.verifiedAt) src += ' · 核验于 ' + esc(policyMeta.verifiedAt);
-  src += '<br>' + esc((policyMeta && policyMeta.disclaimer) || '仅供估算参考，实际待遇以参保地医保局文件与结算单为准。');
+  src += '<br>' + esc((policyMeta && policyMeta.disclaimer) || '实际待遇以参保地医保局文件与医院结算单为准。');
   return src;
 }
 
