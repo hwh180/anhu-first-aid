@@ -112,6 +112,11 @@ input[type=file]{display:none}
 .params-fold[open]>summary::before{content:"▾"}
 .policy-extra{font-size:11.5px;line-height:1.7;color:var(--muted);margin-top:10px}
 .policy-extra:empty{display:none}
+.policy-src-inline{font-size:11px;line-height:1.6;color:var(--muted)}
+.policy-meta{font-size:11px;line-height:1.65;color:var(--muted)}
+.policy-meta a{color:var(--blue2)}
+.policy-caveats{margin:6px 0 2px;padding-left:16px;font-size:11.5px;line-height:1.7;color:var(--ink2)}
+.policy-caveats li{margin-bottom:3px}
 .params-fold .params{margin-top:10px}
 .policy-src{font-size:11.5px;color:var(--muted);line-height:1.7;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
 .policy-src a{color:var(--blue2)}
@@ -370,12 +375,22 @@ drop.addEventListener('drop',function(e){ if(e.dataTransfer.files&&e.dataTransfe
 document.addEventListener('paste',function(e){ var f=e.clipboardData&&e.clipboardData.files; if(f&&f[0]) handleFile(f[0]); });
 
 /* ---- 参保地政策库：识别完直接套政策，不用手填参数 ---- */
+/* 数据主源是同目录下 data/policy-regions.json（随站点版本化、可审计、可离线）；
+   远端接口仅作兜底，避免主数据被上游静默改写。 */
+var POLICY_LOCAL = 'data/policy-regions.json';
 var POLICY_BASE = 'https://emergency-med-calc.app.workbuddy.host';
 var POLICY_CODE = 'OXMKYNFLIT';
-var policyRegions = [], policyMeta = null, policyLoaded = false;
+var policyRegions = [], policyMeta = null, policyLoaded = false, policyOrigin = '';
 
 function policyUrl(p){
   return POLICY_BASE + p + (p.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + POLICY_CODE;
+}
+/* 兼容两种形态：本地 {meta,regions} 与远端 {ok,data:{meta,regions}} */
+function normalizePolicyBundle(j){
+  if (j && Array.isArray(j.regions) && j.regions.length) return { meta: j.meta || {}, regions: j.regions };
+  if (j && j.ok && j.data && Array.isArray(j.data.regions) && j.data.regions.length)
+    return { meta: j.data.meta || {}, regions: j.data.regions };
+  return null;
 }
 function policyNote(html, isErr){
   var el = $('pPolicyNote');
@@ -383,12 +398,25 @@ function policyNote(html, isErr){
   el.innerHTML = html;
 }
 function loadPolicyRegions(){
-  return fetch(policyUrl('/api/site-config')).then(function(r){
+  return fetch(POLICY_LOCAL, { cache: 'no-cache' }).then(function(r){
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }).then(function(j){
-    var d = (j && j.ok && j.data && Array.isArray(j.data.regions) && j.data.regions.length) ? j.data : null;
-    if (!d) throw new Error('政策库暂无内容');
+    var d = normalizePolicyBundle(j);
+    if (!d) throw new Error('本地政策库为空');
+    policyOrigin = 'local';
+    return d;
+  }).catch(function(){
+    return fetch(policyUrl('/api/site-config')).then(function(r){
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(j){
+      var d = normalizePolicyBundle(j);
+      if (!d) throw new Error('政策库暂无内容');
+      policyOrigin = 'remote';
+      return d;
+    });
+  }).then(function(d){
     policyRegions = d.regions;
     policyMeta = d.meta || {};
     var sel = $('pRegion');
@@ -417,10 +445,26 @@ function yuan(v){
   var n = Number(v) || 0;
   return n.toLocaleString('zh-CN', { maximumFractionDigits: 0 }) + ' 元';
 }
+function segAmt(n){
+  if (n >= 10000){
+    var w = n / 10000;
+    return (w % 1 === 0 ? w : w.toFixed(1)) + '万';
+  }
+  return n.toLocaleString('zh-CN');
+}
+/* 分段是「累计金额段」，显示成区间才不会让「4 万以内 90%」被误读 */
 function segText(segs){
-  return (segs || []).map(function(s){
-    return (s.cap === null || s.cap === undefined || s.cap === '' ? '以上' : yuan(s.cap) + '以内') + ' ' + s.rate + '%';
-  }).join('　');
+  var prev = null, out = [];
+  (segs || []).forEach(function(s){
+    var cap = (s.cap === null || s.cap === undefined || s.cap === '') ? null : Number(s.cap);
+    var label;
+    if (prev === null) label = (cap === null ? '政策范围内' : '起付线以上–' + segAmt(cap));
+    else if (cap === null) label = segAmt(prev) + '以上';
+    else label = segAmt(prev) + '–' + segAmt(cap);
+    out.push(label + ' ' + s.rate + '%');
+    prev = cap;
+  });
+  return out.join('　');
 }
 function applyRegion(id){
   var r = policyRegions.filter(function(x){ return x.id === id; })[0];
@@ -456,24 +500,69 @@ function describePolicy(){
   var curD = Number($('pDeductible').value) || 0;
   var curC = $('pCeiling').value === '' ? null : Number($('pCeiling').value);
   bits.push('起付线 ' + yuan(curD) + (p.deductible !== null && p.deductible !== undefined && Math.abs(Number(p.deductible)-curD) > 0.005 ? '（库值 ' + yuan(p.deductible) + '）' : ''));
-  if (state.segs) bits.push('分段 ' + segText(state.segs));
-  else if (p.segments && p.segments.length) bits.push('分段 ' + segText(p.segments));
-  bits.push('封顶 ' + (curC === null ? '不限' : yuan(curC)));
+  var segsNow = state.segs || (p.segments && p.segments.length ? p.segments : null);
+  if (segsNow){
+    // 单段且无上限时不必说“分段”，直接给比例，避免出现“以上 90%”这种别扭说法
+    var single = segsNow.length === 1 &&
+      (segsNow[0].cap === null || segsNow[0].cap === undefined || segsNow[0].cap === '');
+    bits.push(single ? '政策范围内 ' + segsNow[0].rate + '%' : '分段 ' + segText(segsNow));
+  }
+  // 「未列明」不等于「不限」：库里没录到具体金额时，不能让用户误以为没有封顶
+  bits.push('封顶 ' + (curC === null ? '未列明（按不限计算）' : yuan(curC)));
   var scope = [r.insuranceType, r.hospitalLevel, r.visitType, r.year].filter(Boolean).join(' · ');
   policyNote('<b>已套用：' + esc(r.name) + '（' + esc(scope) + '）</b><br>' + esc(bits.join('　')) +
-    (p.prepayRate === null || p.prepayRate === undefined ? '<br>政策库未写明乙类先自付，按 ' + (Number($('pPrepay').value) || 0) + '% 估算。' : ''));
+    (p.prepayRate === null || p.prepayRate === undefined ? '<br>政策库未写明乙类先自付，按 ' + (Number($('pPrepay').value) || 0) + '% 估算。' : '') +
+    '<br><span class="policy-src-inline">依据 ' + esc(srcShort(r.source)) +
+    (policyMeta.verifiedAt ? '　核验 ' + esc(policyMeta.verifiedAt) : '') + '</span>');
   var extra = [];
-  if (r.notes) extra.push('<b>政策备注：</b>' + esc(r.notes));
-  if (r.source && r.source.title) extra.push('<b>来源：</b>' + esc(r.source.title));
+  var cv = Array.isArray(r.caveats) ? r.caveats : null;
+  if (cv && cv.length){
+    extra.push('<b>口径与已知差异</b>');
+    extra.push('<ul class="policy-caveats">' + cv.map(function(t){
+      return '<li>' + esc(t) + '</li>';
+    }).join('') + '</ul>');
+  } else if (r.notes){
+    extra.push('<b>政策备注：</b>' + esc(r.notes));
+  }
+  if (r.source && r.source.title){
+    var s = r.source, sm = [];
+    if (s.docNo) sm.push(esc(s.docNo));
+    if (s.published) sm.push('发布 ' + esc(s.published));
+    if (s.effective) sm.push('生效 ' + esc(s.effective));
+    if (s.level) sm.push('来源等级 ' + esc(s.level) +
+      (policyMeta.sourceLevels && policyMeta.sourceLevels[s.level] ? '（' + esc(policyMeta.sourceLevels[s.level]) + '）' : ''));
+    extra.push('<b>政策依据：</b>' + esc(s.title) +
+      (sm.length ? '<br><span class="policy-meta">' + sm.join(' · ') + '</span>' : '') +
+      (s.url ? ' <a href="' + esc(s.url) + '" target="_blank" rel="noopener">查看原文 ↗</a>' : ''));
+    if (Array.isArray(s.extra) && s.extra.length){
+      extra.push('<span class="policy-meta">另见：' + s.extra.map(function(x){
+        return x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.title) + '</a>' : esc(x.title);
+      }).join('；') + '</span>');
+    }
+  }
+  if (policyMeta.version || policyMeta.verifiedAt){
+    extra.push('<span class="policy-meta">库版本 ' + esc(policyMeta.version || '-') +
+      (policyMeta.verifiedAt ? ' · 逐条核验于 ' + esc(policyMeta.verifiedAt) : '') + '</span>');
+  }
+  if (policyMeta.verifiedNote) extra.push('<span class="policy-meta">' + esc(policyMeta.verifiedNote) + '</span>');
   $('pFoldNote').innerHTML = extra.join('<br>');
+}
+/* 主提示里只放得下一行，优先用数据里手写的机构+文件简称 */
+function srcShort(s){
+  if (!s) return '通用口径';
+  if (s.short) return s.short;
+  if (!s.title) return '通用口径';
+  var t = String(s.title).replace(/《|》/g, '');
+  return t.length > 26 ? t.slice(0, 26) + '…' : t;
 }
 function policySourceLine(){
   var r = state.region;
-  if (!r) return '按通用演示口径测算，未套用地区政策。';
+  if (!r) return '按通用演示口径测算，未套用地区政策，请以参保地医保部门文件为准。';
   var src = '按「' + esc(r.name) + '」政策库测算';
   if (r.source && r.source.url)
-    src += ' · <a href="' + esc(r.source.url) + '" target="_blank" rel="noopener">官方来源 ↗</a>';
-  if (policyMeta && policyMeta.version) src += ' · 库版本 ' + esc(policyMeta.version);
+    src += ' · <a href="' + esc(r.source.url) + '" target="_blank" rel="noopener">政策原文 ↗</a>';
+  if (r.source && r.source.docNo) src += ' · ' + esc(r.source.docNo);
+  if (policyMeta && policyMeta.verifiedAt) src += ' · 核验于 ' + esc(policyMeta.verifiedAt);
   src += '<br>' + esc((policyMeta && policyMeta.disclaimer) || '仅供估算参考，实际待遇以参保地医保局文件与结算单为准。');
   return src;
 }
