@@ -407,6 +407,7 @@ details.fold .fold-body{padding:14px 20px 20px;border-top:1px solid var(--line2)
 <script>window.VISION_ENDPOINT="https://emergency-med-calc.app.workbuddy.host/api/vision?sharecode=OXMKYNFLIT";</script>
 <script src="hunyuan.js"></script>
 <script src="engine.js"></script>
+<script src="policy-store.js?v=20261209d"></script>
 <script src="cloud-sdk.js"></script>
 <script src="cloud.js"></script>
 <script>
@@ -537,6 +538,10 @@ function loadPolicyRegions(){
       return d;
     });
   }).then(function(d){
+    /* 政策变更台写入的本地覆盖层：在这里合并；异常则退回基线，不影响识别与测算 */
+    if (window.PolicyStore) {
+      try { d = window.PolicyStore.mergeOverlay(d); } catch(e){ /* 静默退回基线 */ }
+    }
     policyRegions = d.regions;
     policyMeta = d.meta || {};
     var sel = $('pRegion');

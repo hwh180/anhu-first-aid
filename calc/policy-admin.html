@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-site-root="../">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政策变更台 · 安护急救通</title>
+<style>
+:root{
+  --bg:#faf6ee; --card:#fffdf8; --ink:#3b2f26; --ink2:#5b4a3b; --muted:#73604e;
+  --line:#e8dac5; --line2:#f2e8d9;
+  --brand:#9a5a31; --brand2:#7d4726; --brand-soft:#f8e9d5;
+  --blue:#9a5a31; --blue-soft:#f8ecd8;
+  --amber:#b07d33; --amber-soft:#fbf0dc;
+  --red:#8f463a; --red-soft:#f9e9e3;
+  --green:#4f6b45; --green-soft:#eef3e7;
+  --shadow:0 1px 2px rgba(112,80,52,.05), 0 10px 28px rgba(112,80,52,.07);
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px 64px}
+
+/* header */
+.topbar{background:linear-gradient(120deg,#6f4026 0%,#93552f 52%,#a56238 100%);color:#fff;padding:20px 0 22px;margin-bottom:20px}
+.topbar .wrap{padding-bottom:0}
+.brandline{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);display:grid;place-items:center;flex:none}
+.topbar h1{font-size:19px;margin:0;font-weight:600;letter-spacing:.3px}
+.topbar p{margin:6px 0 0;font-size:12.5px;color:rgba(255,255,255,.82);line-height:1.65}
+.toplinks{margin-left:auto;display:flex;gap:8px;align-items:center}
+.toplinks a{color:#fff;font-size:12.5px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 12px;border-radius:9px}
+
+/* status */
+.statgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 14px;box-shadow:var(--shadow)}
+.stat .k{font-size:11.5px;color:var(--muted);letter-spacing:.2px}
+.stat .v{font-size:19px;font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12px;font-weight:400;color:var(--muted);margin-left:3px}
+
+/* card */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden}
+.card-h{display:flex;align-items:center;gap:10px;padding:15px 18px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.step{width:23px;height:23px;border-radius:7px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.card-h h2{font-size:15px;margin:0;font-weight:600}
+.card-h .sp{margin-left:auto;font-size:12px;color:var(--muted)}
+.card-b{padding:16px 18px}
+
+/* tabs */
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line2);margin-bottom:16px;flex-wrap:wrap}
+.tab{border:0;background:transparent;padding:9px 13px;color:var(--muted);font-size:13px;border-bottom:2px solid transparent;border-radius:8px 8px 0 0}
+.tab:hover{background:var(--line2)}
+.tab.on{color:var(--brand);border-bottom-color:var(--brand);font-weight:600;background:var(--brand-soft)}
+.pane{display:none}.pane.on{display:block}
+
+label.f{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:5px;font-weight:600}
+label.f span{font-weight:400;color:var(--muted)}
+input[type=text],input[type=url],select,textarea{
+  width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;
+  color:var(--ink);outline:none;transition:border-color .15s,box-shadow .15s;
+}
+input[type=text]:focus,input[type=url]:focus,select:focus,textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(154,90,49,.1)}
+textarea{min-height:150px;resize:vertical;line-height:1.7;font-size:13px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mb{margin-bottom:12px}
+.hint{font-size:12px;color:var(--muted);line-height:1.7;margin-top:6px}
+
+/* buttons */
+.btn{border:1px solid transparent;border-radius:10px;padding:9px 16px;font-size:13px;font-weight:600;background:var(--brand);color:#fff;transition:transform .08s,filter .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.ghost{background:#fff;color:var(--brand);border-color:var(--line)}
+.btn.ghost:hover{background:var(--brand-soft)}
+.btn.sm{padding:6px 11px;font-size:12px;font-weight:500}
+.btn.danger{background:var(--red)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+th{font-size:11.5px;color:var(--muted);font-weight:600;background:#fdf9f2;letter-spacing:.2px;white-space:nowrap}
+tbody tr:hover{background:#fdfaf4}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto;border:1px solid var(--line2);border-radius:12px}
+.tw table{min-width:100%}
+
+/* badges */
+.bdg{display:inline-block;font-size:11px;padding:2px 7px;border-radius:6px;font-weight:600;white-space:nowrap;line-height:1.5}
+.bdg.rule{background:var(--blue-soft);color:var(--brand)}
+.bdg.config{background:var(--amber-soft);color:var(--amber)}
+.bdg.text{background:#eef3e7;color:var(--green)}
+.bdg.high{background:var(--green-soft);color:var(--green)}
+.bdg.medium{background:var(--amber-soft);color:var(--amber)}
+.bdg.low{background:#f1ece4;color:var(--muted)}
+.bdg.ok{background:var(--green-soft);color:var(--green)}
+.bdg.bad{background:var(--red-soft);color:var(--red)}
+.old{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(115,96,78,.45)}
+.new{color:var(--brand);font-weight:600}
+
+/* messages */
+.msg{border-radius:11px;padding:11px 13px;font-size:12.5px;line-height:1.7;margin-bottom:10px;border:1px solid transparent}
+.msg.ok{background:var(--green-soft);border-color:#d5e2c8;color:#3f5537}
+.msg.err{background:var(--red-soft);border-color:#efd2c9;color:var(--red)}
+.msg.warn{background:var(--amber-soft);border-color:#efdcbb;color:#8a6320}
+.msg.info{background:var(--brand-soft);border-color:#ecd9bb;color:var(--ink2)}
+.msg ul{margin:6px 0 0;padding-left:18px}
+.msg li{margin:2px 0}
+.empty{padding:26px 10px;text-align:center;color:var(--muted);font-size:12.5px}
+
+/* evidence */
+details.ev{font-size:11.5px;color:var(--muted)}
+details.ev summary{cursor:pointer;color:var(--brand);list-style:none}
+details.ev summary::-webkit-details-marker{display:none}
+details.ev .evb{margin-top:5px;background:#fdf9f2;border:1px solid var(--line2);border-radius:8px;padding:7px 9px;line-height:1.7}
+
+/* audit */
+.audit-item{border-left:3px solid var(--line);padding:9px 0 9px 13px;margin-left:4px;position:relative}
+.audit-item:before{content:'';position:absolute;left:-6px;top:14px;width:9px;height:9px;border-radius:50%;background:var(--line);border:2px solid var(--card)}
+.audit-item.success{border-left-color:#a8be97}
+.audit-item.success:before{background:#7d9a6a}
+.audit-item.failed{border-left-color:#e0b3a6}
+.audit-item.failed:before{background:var(--red)}
+.audit-item .ah{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.audit-item .at{font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.audit-item .ab{margin-top:5px;font-size:12px;color:var(--ink2);line-height:1.7}
+.audit-item .ab code{background:#fdf9f2;border:1px solid var(--line2);border-radius:5px;padding:1px 5px;font-size:11.5px}
+.chg-list{margin:6px 0 0;padding-left:16px;font-size:12px;color:var(--ink2)}
+.chg-list li{margin:2px 0}
+
+@media(max-width:760px){
+  .statgrid{grid-template-columns:repeat(2,1fr)}
+  .row2,.row3{grid-template-columns:1fr}
+  .wrap{padding:0 14px 48px}
+  .card-b{padding:14px}
+  .toplinks{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brandline">
+      <div class="logo">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z"/><path d="M9 12l2.2 2.2L15.5 10"/>
+        </svg>
+      </div>
+      <div>
+        <h1>政策变更台</h1>
+        <p>接入政策变更 → 自动识别差异 → 校验后同步生效；全过程留痕，失败自动保留原状态</p>
+      </div>
+      <div class="toplinks">
+        <a href="index.html">费用测算首页</a>
+        <a href="calc.html">手工测算</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="statgrid">
+    <div class="stat"><div class="k">政策库版本</div><div class="v" id="sVer">—</div></div>
+    <div class="stat"><div class="k">收录地区</div><div class="v" id="sRegions">—<small>个</small></div></div>
+    <div class="stat"><div class="k">本地未发布变更</div><div class="v" id="sOverlay">—<small>条</small></div></div>
+    <div class="stat"><div class="k">变更记录</div><div class="v" id="sAudit">—<small>条</small></div></div>
+  </div>
+
+  <!-- 步骤 1 -->
+  <div class="card">
+    <div class="card-h">
+      <div class="step">1</div><h2>接入变更内容</h2>
+      <div class="sp">支持政策原文、补丁 JSON、远端地址三种来源</div>
+    </div>
+    <div class="card-b">
+      <div class="tabs">
+        <button class="tab on" data-tab="text">粘贴政策原文</button>
+        <button class="tab" data-tab="json">补丁 JSON</button>
+        <button class="tab" data-tab="url">远端地址</button>
+      </div>
+
+      <!-- 原文 -->
+      <div class="pane on" id="pane-text">
+        <div class="row2 mb">
+          <div>
+            <label class="f">变更涉及的地区 <span>（用于对比新旧值）</span></label>
+            <select id="fRegion"></select>
+          </div>
+          <div>
+            <label class="f">依据文件标题 <span>（可选，写入审计）</span></label>
+            <input type="text" id="fTitle" placeholder="如：佛山市基本医疗保险待遇保障管理办法（2027 年修订）">
+          </div>
+        </div>
+        <div class="row2 mb">
+          <div>
+            <label class="f">原文链接 <span>（可选）</span></label>
+            <input type="url" id="fUrl" placeholder="https://...">
+          </div>
+          <div>
+            <label class="f">文号 <span>（可选，留空则自动从原文识别）</span></label>
+            <input type="text" id="fDocNo" placeholder="如：佛医保〔2027〕2 号">
+          </div>
+        </div>
+        <label class="f">政策原文 <span>（直接粘贴官方文件正文，会自动抽取起付线、报销比例、封顶线、文号与生效日期）</span></label>
+        <textarea id="fText" placeholder="把官方政策原文粘贴到这里，例如：
+
+第五条 住院起付标准按照下列规定执行：（一）职工医保：一级及以下定点医疗机构250元/次，二级定点医疗机构500元/次，三级定点医疗机构1000元/次。
+第六条 …职工医保三级定点医疗机构87%。"></textarea>
+        <div class="hint">抽取是启发式的：同一字段若出现多个数值会全部列出并标注置信度，由你在下一步挑选确认，不会自动替你决定。</div>
+        <div class="btnrow">
+          <button class="btn" id="btnParse">解析原文，生成候选</button>
+          <button class="btn ghost sm" id="btnDemo">填入示例</button>
+        </div>
+      </div>
+
+      <!-- JSON -->
+      <div class="pane" id="pane-json">
+        <label class="f">补丁 JSON <span>（schema: policy-patch/v1）</span></label>
+        <textarea id="fJson" placeholder='{
+  "schema": "policy-patch/v1",
+  "source": { "title": "佛山市 2027 年待遇标准", "url": "https://..." },
+  "changes": [
+    { "regionId": "foshan", "path": "policy.deductible", "after": 1200 },
+    { "regionId": "foshan", "path": "policy.segments", "after": [{ "cap": null, "rate": 85 }] }
+  ]
+}'></textarea>
+        <div class="hint">只需要写 <code>regionId</code> + <code>path</code> + <code>after</code>；旧值由系统从当前库实时读取，避免补丁里写错的 before 误导判断。</div>
+        <div class="btnrow"><button class="btn" id="btnLoadJson">载入补丁并比对</button></div>
+      </div>
+
+      <!-- URL -->
+      <div class="pane" id="pane-url">
+        <label class="f">远端补丁地址 <span>（返回 policy-patch/v1 结构的 JSON）</span></label>
+        <input type="url" id="fRemote" placeholder="https://example.com/policy/patch-latest.json">
+        <div class="hint">适用于把变更包放在自有服务器 / OSS / 对象存储上，每次发版后前端「检查更新」即可拉到最新补丁。跨域被拦截时会明确提示，不会静默失败。</div>
+        <div class="btnrow"><button class="btn" id="btnFetch">拉取并比对</button></div>
+      </div>
+
+      <div id="loadMsg"></div>
+    </div>
+  </div>
+
+  <!-- 步骤 2 -->
+  <div class="card">
+    <div class="card-h">
+      <div class="step">2</div><h2>确认差异</h2>
+      <div class="sp" id="diffSp">尚未载入变更</div>
+    </div>
+    <div class="card-b">
+      <div id="diffBox"><div class="empty">先在上一步接入变更内容，差异会显示在这里。</div></div>
+    </div>
+  </div>
+
+  <!-- 步骤 3 -->
+  <div class="card">
+    <div class="card-h">
+      <div class="step">3</div><h2>校验并应用</h2>
+      <div class="sp">校验不通过不会写入任何数据</div>
+    </div>
+    <div class="card-b">
+      <div id="checkBox"><div class="empty">确认差异后，这里会显示规则校验与试算结果。</div></div>
+    </div>
+  </div>
+
+  <!-- 步骤 4 -->
+  <div class="card">
+    <div class="card-h">
+      <div class="step">4</div><h2>变更记录</h2>
+      <div class="sp">
+        <button class="btn ghost sm" id="btnExport">导出合并后的政策库</button>
+        <button class="btn ghost sm" id="btnClearAudit" style="margin-left:6px">清空记录</button>
+      </div>
+    </div>
+    <div class="card-b">
+      <div id="auditBox"><div class="empty">还没有变更记录。</div></div>
+      <div class="btnrow" id="rollbackRow" style="display:none">
+        <button class="btn danger sm" id="btnRollback">撤销全部本地变更，恢复基线</button>
+        <span class="hint" style="margin:0">回滚只影响本机覆盖层，不修改基线文件。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="msg info" style="margin-top:4px">
+    <b>关于「自动更新」的边界（请务必了解）</b>
+    <ul>
+      <li>本站是纯静态站点，浏览器无法直接改写服务器上的 <code>data/policy-regions.json</code>。因此变更写入的是<b>本地覆盖层</b>，在本机立即生效、可随时回滚。</li>
+      <li>要让所有访客都看到新政策，需在确认无误后点「导出合并后的政策库」，用它替换 <code>data/policy-regions.json</code> 并发布；或把补丁包放到远端地址，让其他人在本页面「拉取并比对」后应用。</li>
+      <li>基线版本号变化（站点发新版）时，旧覆盖层会自动忽略，避免旧补丁打在新规则上。</li>
+    </ul>
+  </div>
+</div>
+
+<script src="engine.js"></script>
+<script src="policy-store.js?v=20261209d"></script>
+<script>
+(function(){
+  'use strict';
+  var PS = window.PolicyStore;
+  var baseBundle = null, baseVersion = '', currentPatch = null, draftCandidates = null;
+
+  function $(s){ return document.querySelector(s); }
+  function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];
+  }); }
+  function money(n){ return '¥' + Math.round(Number(n||0)*100)/100; }
+  function yuan(n){ if(n===null||n===undefined) return '—'; return Number(n).toLocaleString('zh-CN'); }
+  function msg(html, kind){
+    var el = $('#loadMsg');
+    el.innerHTML = html ? '<div class="msg ' + (kind||'info') + '">' + html + '</div>' : '';
+  }
+
+  /* ---------- 初始化 ---------- */
+  function boot(){
+    if (!PS) { msg('政策变更引擎加载失败，请确认 policy-store.js 与页面同目录。', 'err'); return; }
+    fetch('data/policy-regions.json', { cache: 'no-cache' })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(j){
+        baseBundle = j;
+        baseVersion = (j.meta && j.meta.version) || '';
+        var sel = $('#fRegion');
+        sel.innerHTML = j.regions.map(function(r){
+          return '<option value="' + esc(r.id) + '">' + esc(r.name) +
+            '（' + esc([r.insuranceType, r.hospitalLevel, r.visitType].filter(Boolean).join(' · ')) + '）</option>';
+        }).join('');
+        refreshStats();
+        renderAudit();
+      })
+      .catch(function(e){
+        msg('<b>政策库加载失败</b>：' + esc(e.message) + '<br>请确认本页与 <code>data/policy-regions.json</code> 在同一站点目录下。', 'err');
+      });
+  }
+
+  function refreshStats(){
+    if (!baseBundle) return;
+    $('#sVer').textContent = baseVersion || '—';
+    $('#sRegions').innerHTML = baseBundle.regions.length + '<small>个</small>';
+    var ov = PS.getOverlay();
+    var n = (ov.patches || []).reduce(function(a,p){ return a + (p.changes||[]).length; }, 0);
+    $('#sOverlay').innerHTML = n + '<small>条</small>';
+    $('#sAudit').innerHTML = PS.listAudit().length + '<small>条</small>';
+    $('#rollbackRow').style.display = n > 0 ? 'flex' : 'none';
+  }
+
+  /* ---------- tabs ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(t){
+    t.addEventListener('click', function(){
+      Array.prototype.forEach.call(document.querySelectorAll('.tab'), function(x){ x.classList.remove('on'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.pane'), function(x){ x.classList.remove('on'); });
+      t.classList.add('on');
+      $('#pane-' + t.dataset.tab).classList.add('on');
+    });
+  });
+
+  $('#btnDemo').addEventListener('click', function(){
+    $('#fTitle').value = '佛山市基本医疗保险待遇保障管理办法（示例，仅用于演示解析）';
+    $('#fText').value = '第五条 住院起付标准按照下列规定执行：（一）职工医保：一级及以下定点医疗机构300元/次，二级定点医疗机构600元/次，三级定点医疗机构1200元/次。\n' +
+      '第六条 参保人员住院发生的起付标准以上的政策范围内医疗费用，统筹基金支付比例按下列规定执行：（一）职工医保：一级及以下定点医疗机构91%，二级定点医疗机构88%，三级定点医疗机构85%。\n' +
+      '第七条 统筹基金年度最高支付限额为720000元。\n本通知自2027年1月1日起施行。';
+    $('#fRegion').value = 'foshan';
+  });
+
+  /* ---------- 一、原文解析 ---------- */
+  $('#btnParse').addEventListener('click', function(){
+    if (!baseBundle) { msg('政策库还没加载好，请稍候重试。', 'warn'); return; }
+    var text = $('#fText').value.trim();
+    if (text.length < 10) { msg('请先粘贴政策原文（至少 10 个字）。', 'warn'); return; }
+    var rid = $('#fRegion').value;
+    var region = baseBundle.regions.filter(function(r){ return r.id === rid; })[0];
+    if (!region) { msg('没有找到目标地区，请重新选择。', 'err'); return; }
+
+    var res;
+    try { res = PS.parsePolicyText(text, {
+      hospitalLevel: region.hospitalLevel || '三级',
+      insuranceType: region.insuranceType || '职工'
+    }); } catch(e){ msg('解析出错：' + esc(e.message), 'err'); return; }
+
+    if (!res.candidates.length){
+      msg('<b>没有识别出可用字段</b>。可能原因：原文缺少“元/%/万”等数值表述，或表述方式超出规则范围。<br>可改用「补丁 JSON」手动录入。', 'warn');
+      renderDiff(null);
+      return;
+    }
+
+    // 记录草稿：每个 path 的候选，默认勾选置信度最高的
+    draftCandidates = { region: region, candidates: res.candidates, text: text, source: {
+      title: $('#fTitle').value.trim() || '政策原文（未注明标题）',
+      url: $('#fUrl').value.trim(),
+      docNo: $('#fDocNo').value.trim(),
+      type: 'text',
+      published: ''
+    }};
+
+    var autoDoc = res.candidates.filter(function(c){ return c.path === 'source.docNo'; })[0];
+    if (autoDoc && !draftCandidates.source.docNo) draftCandidates.source.docNo = autoDoc.value;
+    var autoEff = res.candidates.filter(function(c){ return c.path === 'source.effective'; })[0];
+    if (autoEff) draftCandidates.source.effective = autoEff.value;
+
+    msg('已从原文识别出 <b>' + res.candidates.length + '</b> 个候选字段' +
+      (res.warnings.length ? '，另有 ' + res.warnings.length + ' 条口径提示' : '') +
+      '。请在下方逐项确认。', 'ok');
+
+    renderCandidates(draftCandidates, res.warnings);
+  });
+
+  /* ---------- 二、补丁 JSON ---------- */
+  $('#btnLoadJson').addEventListener('click', function(){
+    if (!baseBundle) { msg('政策库还没加载好，请稍候重试。', 'warn'); return; }
+    var raw = $('#fJson').value.trim();
+    if (!raw) { msg('请先粘贴补丁 JSON。', 'warn'); return; }
+    var patch;
+    try { patch = JSON.parse(raw); }
+    catch(e){ msg('<b>JSON 格式错误</b>：' + esc(e.message), 'err'); return; }
+    loadExternalPatch(patch, 'json');
+  });
+
+  /* ---------- 三、远端地址 ---------- */
+  $('#btnFetch').addEventListener('click', function(){
+    if (!baseBundle) { msg('政策库还没加载好，请稍候重试。', 'warn'); return; }
+    var url = $('#fRemote').value.trim();
+    if (!/^https?:\/\//.test(url)) { msg('请填写完整的 http(s) 地址。', 'warn'); return; }
+    msg('正在拉取…', 'info');
+    fetch(url, { cache: 'no-store' })
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(function(j){ loadExternalPatch(j, 'url', url); })
+      .catch(function(e){
+        var hint = /Failed to fetch|NetworkError/i.test(e.message)
+          ? '可能是跨域（CORS）被拦截，或地址不可访问。请确认该地址允许本站跨域读取。'
+          : '请确认返回的是合法 JSON。';
+        msg('<b>拉取失败</b>：' + esc(e.message) + '<br>' + hint, 'err');
+      });
+  });
+
+  function loadExternalPatch(patch, type, url){
+    if (!patch || !Array.isArray(patch.changes) || !patch.changes.length){
+      msg('<b>补丁内容为空</b>：需要包含非空的 <code>changes</code> 数组。', 'err');
+      return;
+    }
+    // 用当前库的真实旧值覆盖补丁声明的 before
+    var mismatched = [];
+    var rows = patch.changes.map(function(ch){
+      var region = baseBundle.regions.filter(function(r){ return r.id === ch.regionId; })[0];
+      var actual = region ? PS.getPath(region, ch.path) : undefined;
+      if (!region) mismatched.push('地区 ' + ch.regionId + ' 不存在');
+      else if (ch.before !== undefined && PS.stable(ch.before) !== PS.stable(actual === undefined ? null : actual)) {
+        mismatched.push((region.name || ch.regionId) + ' 的 ' + (PS.FIELD_LABELS[ch.path] || ch.path) + ' 补丁声明为旧值，实际库中不同');
+      }
+      return {
+        region: region,
+        path: ch.path,
+        before: actual === undefined ? null : actual,
+        after: ch.after,
+        kind: PS.classify(ch.path),
+        confidence: ch.confidence || '',
+        evidence: ch.evidence || ch.note || ''
+      };
+    });
+
+    currentPatch = { raw: patch, type: type, url: url || '', rows: rows };
+    if (mismatched.length) {
+      msg('<b>注意：补丁里有 ' + mismatched.length + ' 处旧值与当前库不一致</b>（已自动改用库中真实值作为对比基准）：<ul>' +
+        mismatched.slice(0,6).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>', 'warn');
+    } else {
+      msg('补丁已载入，共 <b>' + patch.changes.length + '</b> 项变更。', 'ok');
+    }
+    renderPatchRows(currentPatch);
+  }
+
+  /* ---------- 渲染：候选（原文解析） ---------- */
+  function renderCandidates(draft, warnings){
+    var region = draft.region;
+    var byPath = {};
+    draft.candidates.forEach(function(c){
+      (byPath[c.path] = byPath[c.path] || []).push(c);
+    });
+
+    var html = '';
+    if (warnings && warnings.length){
+      html += '<div class="msg warn"><b>口径提示</b><ul>' +
+        warnings.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
+    }
+
+    html += '<div class="msg info">目标地区：<b>' + esc(region.name) + '</b> · 当前库中口径 ' +
+      esc([region.insuranceType, region.hospitalLevel, region.visitType].join(' / ')) +
+      '。每个字段只能选一个值，未勾选的视为忽略。</div>';
+
+    html += '<div class="tw"><table><thead><tr>' +
+      '<th style="width:52px">采用</th><th style="width:150px">字段</th><th>当前值</th><th>新值</th>' +
+      '<th style="width:74px">置信度</th><th>依据</th></tr></thead><tbody>';
+
+    Object.keys(byPath).forEach(function(path){
+      var list = byPath[path];
+      var cur = PS.getPath(region, path);
+      var curText = PS.displayValue(path, cur === undefined ? null : cur);
+      list.forEach(function(c, i){
+        var checked = (i === 0);   // 已按置信度排序，默认取第一条
+        var afterText = path === 'policy.segments'
+          ? PS.displayValue(path, [{ cap: null, rate: c.value }])
+          : PS.displayValue(path, c.value);
+        html += '<tr>' +
+          '<td><input type="radio" name="pick-' + esc(path) + '" value="' + i + '"' + (checked ? ' checked' : '') +
+            ' data-path="' + esc(path) + '" data-idx="' + i + '"></td>' +
+          '<td><b>' + esc(PS.FIELD_LABELS[path] || path) + '</b></td>' +
+          '<td class="num">' + esc(curText) + '</td>' +
+          '<td class="num new">' + esc(afterText) + '</td>' +
+          '<td><span class="bdg ' + esc(c.confidence) + '">' +
+            (c.confidence === 'high' ? '高' : c.confidence === 'medium' ? '中' : '低') + '</span></td>' +
+          '<td>' + (c.why ? esc(c.why) : '') +
+            '<details class="ev"><summary>查看原文</summary><div class="evb">' + esc(c.evidence) + '</div></details>' +
+          '</td>' +
+        '</tr>';
+      });
+    });
+    html += '</tbody></table></div>';
+
+    html += '<div class="btnrow">' +
+      '<button class="btn" id="btnBuildDiff">按所选生成差异并校验</button>' +
+      '<span class="hint" style="margin:0">低置信度项建议对照原文再确认一次。</span>' +
+      '</div>';
+
+    $('#diffBox').innerHTML = html;
+    $('#diffSp').textContent = '原文解析：' + draft.candidates.length + ' 个候选，待确认';
+    $('#checkBox').innerHTML = '<div class="empty">确认差异后，这里会显示规则校验与试算结果。</div>';
+
+    $('#btnBuildDiff').addEventListener('click', function(){
+      var picks = [], skipped = 0;
+      Object.keys(byPath).forEach(function(path){
+        var sel = document.querySelector('input[name="pick-' + cssEsc(path) + '"]:checked');
+        if (!sel) return;
+        var c = byPath[path][Number(sel.value)];
+        if (!c) return;
+        var before = PS.getPath(region, path);
+        // 原文抽出的比例是单个数字，这里转成引擎要求的分段结构
+        var afterVal = path === 'policy.segments' ? [{ cap: null, rate: c.value }] : c.value;
+        if (PS.stable(before === undefined ? null : before) === PS.stable(afterVal)) { skipped++; return; }
+        picks.push({ path: path, before: before === undefined ? null : before, after: afterVal,
+          confidence: c.confidence, evidence: c.evidence });
+      });
+      if (!picks.length) {
+        msg('所选字段与当前库中的值一致，没有需要同步的变更。' +
+          (skipped ? '（已略过 ' + skipped + ' 项相同值）' : ''), 'info');
+        return;
+      }
+      var patch = PS.buildPatch(region.id, picks, {
+        baseVersion: baseVersion,
+        source: draft.source,
+        type: 'text'
+      });
+      currentPatch = { raw: patch, type: 'text', url: draft.source.url || '', rows: null };
+      validateAndRender(patch, draft.text);
+    });
+  }
+
+  function cssEsc(s){ return String(s).replace(/"/g, '\\"'); }
+
+  /* ---------- 渲染：补丁行 ---------- */
+  function renderPatchRows(ctx){
+    var rows = ctx.rows;
+    var html = '<div class="tw"><table><thead><tr>' +
+      '<th style="width:52px">采用</th><th style="width:170px">地区 / 字段</th><th>当前库中的值</th><th>变更后</th><th style="width:60px">类型</th></tr></thead><tbody>';
+    rows.forEach(function(r, i){
+      var regionName = r.region ? r.region.name : r.regionId;
+      html += '<tr>' +
+        '<td><input type="checkbox" class="pickRow" data-idx="' + i + '" checked></td>' +
+        '<td><b>' + esc(regionName) + '</b><br><span style="font-size:12px;color:var(--muted)">' +
+          esc(PS.FIELD_LABELS[r.path] || r.path) + '</span></td>' +
+        '<td class="num">' + esc(PS.displayValue(r.path, r.before)) + '</td>' +
+        '<td class="num new">' + esc(PS.displayValue(r.path, r.after)) + '</td>' +
+        '<td><span class="bdg ' + esc(r.kind) + '">' +
+          (r.kind === 'rule' ? '规则' : r.kind === 'config' ? '口径' : '文案') + '</span></td>' +
+      '</tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="btnrow"><button class="btn" id="btnApplyPatch">校验并应用所选变更</button>' +
+      '<span class="hint" style="margin:0">取消勾选的行不会写入。</span></div>';
+    $('#diffBox').innerHTML = html;
+    $('#diffSp').textContent = '补丁：' + rows.length + ' 项';
+    $('#checkBox').innerHTML = '<div class="empty">点击上方按钮开始校验。</div>';
+
+    $('#btnApplyPatch').addEventListener('click', function(){
+      var picked = [];
+      Array.prototype.forEach.call(document.querySelectorAll('.pickRow'), function(cb){
+        if (cb.checked) picked.push(rows[Number(cb.dataset.idx)]);
+      });
+      if (!picked.length) { msg('至少勾选一项。', 'warn'); return; }
+      var patch = {
+        schema: PS.SCHEMA,
+        id: (ctx.raw && ctx.raw.id) || PS.uid('patch'),
+        baseVersion: baseVersion,
+        source: (ctx.raw && ctx.raw.source) || { title: '外部补丁', type: ctx.type, url: ctx.url },
+        changes: picked.map(function(r){
+          return { regionId: r.region ? r.region.id : r.regionId, path: r.path, before: r.before, after: r.after };
+        })
+      };
+      currentPatch = { raw: patch, type: ctx.type, url: ctx.url, rows: rows };
+      validateAndRender(patch, '');
+    });
+  }
+
+  /* ---------- 校验渲染 ---------- */
+  function validateAndRender(patch, rawText){
+    var v;
+    try { v = PS.validatePatch(baseBundle, patch, { engineInstance: window.E }); }
+    catch(e){
+      $('#checkBox').innerHTML = '<div class="msg err"><b>校验过程出错</b>：' + esc(e.message) + '<br>未写入任何数据。</div>';
+      return;
+    }
+
+    var html = '';
+    if (v.ok) {
+      html += '<div class="msg ok"><b>校验通过</b>：' + patch.changes.length + ' 项变更符合字段规则，引擎试算无异常。</div>';
+    } else {
+      html += '<div class="msg err"><b>校验未通过（' + v.errors.length + ' 项），不会写入任何数据</b><ul>' +
+        v.errors.map(function(e){ return '<li>' + esc(e) + '</li>'; }).join('') + '</ul></div>';
+    }
+    if (v.warnings && v.warnings.length) {
+      html += '<div class="msg warn"><b>需要留意（不阻断）</b><ul>' +
+        v.warnings.map(function(w){ return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>';
+    }
+
+    // 试算对比
+    var smokeIds = Object.keys(v.smoke || {});
+    var anySkipped = smokeIds.length && smokeIds.every(function(id){ return v.smoke[id].skipped; });
+    if (anySkipped) {
+      html += '<div class="msg warn"><b>未加载测算引擎，本次只做了字段规则校验</b>，没有执行试算。' +
+        '请确认 <code>engine.js</code> 与本页在同一目录，刷新后重新校验。</div>';
+    }
+    if (smokeIds.length && !anySkipped) {
+      html += '<div class="tw" style="margin-bottom:12px"><table><thead><tr>' +
+        '<th>地区 / 情形</th><th>变更前报销</th><th>变更后报销</th><th>变化</th><th>变更后自付</th></tr></thead><tbody>';
+      smokeIds.forEach(function(rid){
+        var before = PS.smokeTest(baseBundle.regions.filter(function(r){ return r.id === rid; })[0], window.E);
+        var after = v.smoke[rid];
+        var list = after.rows.length ? after.rows : before.rows;
+        list.forEach(function(row, i){
+          var b = before.rows[i], a = after.rows[i];
+          if (!a) return;
+          var delta = a.reimburse - b.reimburse;
+          html += '<tr><td><b>' + esc(rid) + '</b> · ' + esc(row.label) + '</td>' +
+            '<td class="num">' + money(b.reimburse) + '</td>' +
+            '<td class="num new">' + money(a.reimburse) + '</td>' +
+            '<td class="num" style="color:' + (Math.abs(delta) < 0.005 ? 'var(--muted)' : delta > 0 ? 'var(--green)' : 'var(--red)') + '">' +
+              (Math.abs(delta) < 0.005 ? '无变化' : (delta > 0 ? '+' : '−') + money(Math.abs(delta)).slice(1)) + '</td>' +
+            '<td class="num">' + money(a.self) + '</td></tr>';
+        });
+      });
+      html += '</tbody></table></div>';
+    }
+
+    html += '<div class="btnrow">' +
+      '<button class="btn" id="btnCommit">' + (v.ok ? '应用变更' : '尝试应用（当前未通过校验）') + '</button>' +
+      (v.ok
+        ? '<span class="hint" style="margin:0">应用后立即在本机生效，可在下方变更记录里回滚。</span>'
+        : '<span class="hint" style="margin:0">点击后会被拒绝并记录失败原因，原有数据不变。</span>') +
+      '</div>';
+
+    $('#checkBox').innerHTML = html;
+
+    var btn = $('#btnCommit');
+    if (btn) btn.addEventListener('click', function(){
+      btn.disabled = true;
+      var res = PS.commitPatch(baseBundle, patch, { engineInstance: window.E });
+      if (res.ok) {
+        var ov = PS.getOverlay();
+        var n = (ov.patches || []).reduce(function(a,p){ return a + (p.changes||[]).length; }, 0);
+        $('#checkBox').innerHTML =
+          '<div class="msg ok"><b>已应用并生效</b>：' + res.audit.changeCount + ' 项变更已写入本地覆盖层，' +
+          '刷新 <a href="calc.html">手工测算</a> / <a href="scan.html">拍照识别</a> 页面即可看到新政策。' +
+          '本机累计未发布变更 ' + n + ' 条。</div>' +
+          '<div class="msg info">要让所有访客看到新政策：点下方「导出合并后的政策库」，用它替换 <code>data/policy-regions.json</code> 后发布。</div>' +
+          '<div class="btnrow"><button class="btn ghost" id="btnExport2">导出合并后的政策库</button></div>';
+        var e2 = $('#btnExport2');
+        if (e2) e2.addEventListener('click', exportBundle);
+        refreshStats(); renderAudit();
+      } else {
+        $('#checkBox').innerHTML =
+          '<div class="msg err"><b>应用失败，原有数据未改动</b><br>' +
+          (res.errors || []).map(esc).join('<br>') + '</div>' +
+          '<div class="btnrow"><button class="btn ghost" id="btnRetry">重新校验</button></div>';
+        var rt = $('#btnRetry');
+        if (rt) rt.addEventListener('click', function(){ validateAndRender(patch, rawText); });
+        refreshStats(); renderAudit();
+      }
+    });
+  }
+
+  /* ---------- 审计渲染 ---------- */
+  function renderAudit(){
+    var list = PS.listAudit();
+    if (!list.length){
+      $('#auditBox').innerHTML = '<div class="empty">还没有变更记录。</div>';
+      return;
+    }
+    var html = list.map(function(a){
+      var src = a.source || {};
+      var ok = a.result === 'success';
+      var changes = a.changes || [];
+      var body = '';
+      if (changes.length){
+        body += '<ul class="chg-list">' + changes.slice(0,6).map(function(c){
+          return '<li>' + esc(c.regionId) + ' · ' + esc(c.label) + '：' +
+            '<span class="old">' + esc(c.beforeText) + '</span> → <span class="new">' + esc(c.afterText) + '</span></li>';
+        }).join('') + (changes.length > 6 ? '<li>…共 ' + changes.length + ' 项</li>' : '') + '</ul>';
+      }
+      if (a.error) body += '<div style="color:var(--red);margin-top:4px">' + esc(a.error) + '</div>';
+      body += '<div style="margin-top:4px;font-size:11.5px;color:var(--muted)">' +
+        '库版本 ' + esc(a.baseVersion || '—') +
+        ' · 指纹 <code>' + esc(a.beforeHash || '—') + '</code> → <code>' + esc(a.afterHash || '—') + '</code>' +
+        ' · ' + esc(a.operator || '') + '</div>';
+
+      return '<div class="audit-item ' + (ok ? 'success' : 'failed') + '">' +
+        '<div class="ah"><span class="bdg ' + (ok ? 'ok' : 'bad') + '">' + (ok ? '成功' : '失败') + '</span>' +
+          '<b>' + esc(src.title || '未注明来源') + '</b>' +
+          (src.docNo ? '<span class="bdg low">' + esc(src.docNo) + '</span>' : '') +
+          '<span class="at">' + esc(fmtTime(a.at)) + '</span>' +
+          (a.regionIds && a.regionIds.length ? '<span class="at">' + esc(a.regionIds.join('、')) + '</span>' : '') +
+          (a.target ? '<span class="at">回滚目标 ' + esc(a.target) + '</span>' : '') +
+        '</div>' + body +
+        (ok && a.id ? '<div style="margin-top:5px"><button class="btn ghost sm" data-rb="' + esc(a.id) + '">回滚到此次之前</button></div>' : '') +
+      '</div>';
+    }).join('');
+
+    $('#auditBox').innerHTML = html;
+    Array.prototype.forEach.call(document.querySelectorAll('[data-rb]'), function(b){
+      b.addEventListener('click', function(){
+        var r = PS.rollbackTo(b.dataset.rb);
+        if (r.ok) { msg('已回滚到该次变更之前。', 'ok'); refreshStats(); renderAudit(); }
+        else { msg('回滚失败：' + esc(r.error), 'err'); }
+      });
+    });
+  }
+
+  function fmtTime(iso){
+    if (!iso) return '';
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return iso;
+    function p(n){ return ('0' + n).slice(-2); }
+    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  /* ---------- 导出 / 回滚 ---------- */
+  function exportBundle(){
+    if (!baseBundle) return;
+    var merged = PS.mergeOverlay(baseBundle);
+    var text = PS.serializeBundle(merged);
+    var blob = new Blob([text], { type: 'application/json;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'policy-regions.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+    msg('已导出合并后的政策库（含本地变更）。用它替换 <code>data/policy-regions.json</code> 后发布，所有访客才会看到新政策。', 'ok');
+  }
+
+  $('#btnExport').addEventListener('click', exportBundle);
+  $('#btnRollback').addEventListener('click', function(){
+    if (!confirm('确定撤销全部本地变更，恢复到基线政策库吗？')) return;
+    var r = PS.rollbackAll();
+    if (r.ok){ msg('已恢复基线政策库。', 'ok'); refreshStats(); renderAudit(); }
+    else msg('回滚失败：' + esc(r.error), 'err');
+  });
+  $('#btnClearAudit').addEventListener('click', function(){
+    if (!confirm('清空本机变更记录？（已生效的变更不受影响）')) return;
+    PS.clearAudit(); renderAudit(); refreshStats(); msg('变更记录已清空。', 'ok');
+  });
+
+  boot();
+})();
+</script>
+</body>
+</html>

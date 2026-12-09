@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "meta": {
-    "version": "2026-12-09b",
+    "version": "2026-12-09c",
     "verifiedAt": "2026-12-09",
-    "verifiedNote": "2026-12-09 逐条对照各地医保部门官网公开原文、公开答复或政府规章核对数字与口径；本轮新增天津、重庆、西安、苏州、青岛、郑州、长沙（湖南全省）、昆明 8 地，共 17 个地区。每条均可点「政策原文」自行复核，发现出入请以官方文件为准。",
+    "verifiedNote": "2026-12-09 逐条对照各地医保部门官网公开原文、政府规章、公开答复或年度待遇标准表核对数字与口径；本轮补齐广东全省 21 个地级市（新增佛山、东莞、中山、珠海、惠州、江门、汕头、湛江、肇庆、茂名、清远、韶关、梅州、阳江、潮州、揭阳、汕尾、河源、云浮 19 市），共 36 个地区。每条均可点「政策原文」自行复核，发现出入请以官方文件为准。",
     "scope": "职工医保 · 三级医疗机构 · 住院（在职人员、本年度首次住院）",
     "disclaimer": "本库每条地区政策均标注官方文件名称、文号（如已公开）、生效时间与核验日期，可点开原文逐项核对。为适配快速估算，做了简化：不区分门诊、退休人员、二次住院起付线减半、异地就医降比例、年龄加成、目录外项目特殊先自付等差异；分段比例按「政策范围内合规基数」近似，而部分城市文件规定的是「医疗费用金额段」。结果仅供估算，实际待遇以参保地医保部门文件与医院结算单为准。",
     "sourceLevels": {
@@ -66,6 +66,1175 @@
           {
             "cap": null,
             "rate": 90
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "guangzhou",
+      "name": "广州市",
+      "aliases": [
+        "广州",
+        "广州市",
+        "guangzhou",
+        "gz",
+        "穗"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度",
+      "source": {
+        "title": "广州市医保局等《关于广州市职工医疗保险和生育保险待遇标准的通知》",
+        "docNo": "",
+        "published": "现行有效",
+        "effective": "现行",
+        "url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsylbzj/content/post_8689748.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "广州市政府 12345 知识库《2026 年职工医保待遇怎么样？》（2026 年度最高支付限额 986,658 元，更新于 2026-01-05）",
+            "url": "https://www.gz.gov.cn/gz12345/kmInterfGov/kmPointDetail.do?id=1410084"
+          }
+        ],
+        "short": "广州市职工医保待遇标准通知"
+      },
+      "caveats": [
+        "一、二、三级定点医疗机构起付标准分别为 250 元、500 元、1000 元，在职与退休相同。",
+        "在职职工三级医院统筹基金支付比例 80%（一级 90%、二级 85%）；退休人员三级 86%。",
+        "2026 年度统筹基金最高支付限额 986,658 元。",
+        "乙类药品先自付 5%（国家基本药物为 0）；治疗项目 10%、检查项目 15%、一次性医用材料 10%、植入材料 20% 的先自付差异本工具未区分。"
+      ],
+      "policy": {
+        "deductible": 1000,
+        "prepayRate": 5,
+        "ceiling": 986658,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 80
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "shenzhen",
+      "name": "深圳市",
+      "aliases": [
+        "深圳",
+        "深圳市",
+        "shenzhen",
+        "sz",
+        "鹏城"
+      ],
+      "insuranceType": "职工医保一档",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度",
+      "source": {
+        "title": "深圳市人民政府令第 358 号《深圳市医疗保障办法》第三十六、三十七、三十八条",
+        "docNo": "深圳市人民政府令第 358 号",
+        "published": "现行有效",
+        "effective": "现行",
+        "url": "https://hsa.sz.gov.cn/zwgk/zcfgjzcjd/zcfg/ylbx/content/post_10826882.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "深圳市医保局 2026 年度基本医保待遇偿付基数 177,057 元/年（据此计算连续参保满 72 个月的 6 倍限额）",
+            "url": "https://hsa.sz.gov.cn/"
+          }
+        ],
+        "short": "深圳市医疗保障办法（市政府令第 358 号）"
+      },
+      "caveats": [
+        "三级医院起付线 600 元（二级 400 元、一级以下 200 元），一个医保年度内二次及以上住院三级 300 元。",
+        "职工医保一档三级医院支付比例 90%（一级以下 94%、二级 92%），退休人员 95%。",
+        "封顶线不是固定金额：按连续参保时间取上上年度在岗职工年平均工资的 1–6 倍。本工具按连续参保满 72 个月的 6 倍、2026 年度偿付基数 177,057 元计算为 1,062,342 元；连续参保不足 72 个月的实际限额更低，测算结果会偏乐观。"
+      ],
+      "policy": {
+        "deductible": 600,
+        "prepayRate": null,
+        "ceiling": 1062342,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 90
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "foshan",
+      "name": "佛山市",
+      "aliases": [
+        "佛山",
+        "佛山市",
+        "foshan",
+        "fs",
+        "禅城"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 年度（2026-05-01 起施行）",
+      "source": {
+        "title": "佛山市医疗保障局《佛山市基本医疗保险待遇保障管理办法》（佛医保〔2026〕14 号）第五、六、七条",
+        "docNo": "佛医保〔2026〕14 号",
+        "published": "2026-04-06",
+        "effective": "2026-05-01",
+        "url": "https://www.foshan.gov.cn/fsybj/gkmlpt/content/7/7131/post_7131138.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "佛山市政府知识库《佛山市医保待遇标准表》（2026 年 1 月 1 日起限额：在职满 12 个月 695,022 元、退休 764,524 元）",
+            "url": "https://www.foshan.gov.cn/zsk/?kCode=CFS00015662"
+          }
+        ],
+        "short": "佛医保〔2026〕14 号"
+      },
+      "caveats": [
+        "三级定点医疗机构起付 1000 元/次（二级 500 元、一级及以下 250 元），不分在职与退休。",
+        "起付标准以上政策范围内费用，职工医保三级支付 87%（一级 93%、二级 90%）。",
+        "年度最高支付限额与连续参保时间挂钩：连续缴费满 12 个月及以上为 6 倍上上年度城镇单位在岗职工年平均工资，2026 年为 695,022 元；退休职工在此基础上提高 10%（764,524 元）。本条目按在职满 12 个月口径。",
+        "日间手术起付 500 元/次；严重精神障碍住院不设起付标准；市内转院起付标准可连续计算。",
+        "异地：办理转诊备案后比例降 10 个百分点；异地急诊抢救按市内标准；非急诊未转诊自行外出降 20 个百分点。"
+      ],
+      "policy": {
+        "deductible": 1000,
+        "prepayRate": null,
+        "ceiling": 695022,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 87
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "dongguan",
+      "name": "东莞市",
+      "aliases": [
+        "东莞",
+        "东莞市",
+        "dongguan",
+        "dg",
+        "莞"
+      ],
+      "insuranceType": "职工医保（统账结合）",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度",
+      "source": {
+        "title": "《东莞市医疗保障办法》（东府〔2023〕60 号）第三十七条，东莞市医疗保障局 12345 答复引用原文",
+        "docNo": "东府〔2023〕60 号",
+        "published": "2023",
+        "effective": "现行",
+        "url": "https://www.dg.gov.cn/attachment/0/229/229273/4128108.docx",
+        "level": "A",
+        "extra": [
+          {
+            "title": "东莞市人民政府公报 2026 年第 17 期（规范最高支付限额为 6 倍，低于 2026 年度实际限额时暂按 2026 年度执行）",
+            "url": "https://www.dg.gov.cn/attachment/0/423/423401/4559128.pdf"
+          }
+        ],
+        "short": "东府〔2023〕60 号"
+      },
+      "caveats": [
+        "市内三级定点医疗机构起付 1300 元/次（二级 800 元、一级以下 500 元）；市外三级 2000 元。",
+        "分段支付：三级医院基本医疗费用 ≤10 万元报 85%、>10 万元报 75%。统账结合职工医保参保人在此基础上增加 5 个百分点，即 90% / 80%；退休人员再增加 5 个百分点，即 95% / 85%。本条目按「统账结合 · 在职」建模。",
+        "单建统筹职工医保不享受上述 5 个百分点加成，实际为 85% / 75%，测算结果会偏高。",
+        "14 周岁以下儿童及统账结合职工医保参保人起付标准按 50% 执行（三级 650 元）。",
+        "年度最高支付限额：连续参保满 2 年以上为 8 倍上上年度城镇单位在岗职工年平均工资，2026 年为 841,500 元（政府公报拟按 6 倍规范，但低于 2026 年实际限额时暂按实际执行）。",
+        "东莞另有「职工大额补助」与「大病保险」两层补充保障，本工具未建模，高额费用时自付会被高估。",
+        "该市无同一年度多次住院起付递减政策（市医保局 2026-10 明确答复）。"
+      ],
+      "policy": {
+        "deductible": 1300,
+        "prepayRate": null,
+        "ceiling": 841500,
+        "rateAdjust": null,
+        "retireBonus": 5,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": 100000,
+            "rate": 90
+          },
+          {
+            "cap": null,
+            "rate": 80
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "zhongshan",
+      "name": "中山市",
+      "aliases": [
+        "中山",
+        "中山市",
+        "zhongshan",
+        "zs",
+        "香山"
+      ],
+      "insuranceType": "职工医保（统账结合）",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度（办法 2026-12-01 施行）",
+      "source": {
+        "title": "《中山市医疗保障办法》第三十一、三十二、三十三条（2026-12-01 施行）",
+        "docNo": "",
+        "published": "2026",
+        "effective": "2026-12-01",
+        "url": "https://www.zs.gov.cn/zwgk/zfgb/zfgb202618/szfwj/content/post_2655663.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "中山市医保局《2026 年度中山市职工医疗保险缴费标准及待遇表》（统账结合三级 800 元 / 在职 90% / 退休 92%，限额 1,309,476 元）",
+            "url": "https://hsa.zs.gov.cn/attachment/0/558/558340/2583314.pdf"
+          }
+        ],
+        "short": "中山市医疗保障办法"
+      },
+      "caveats": [
+        "三级医院起付 800 元/次（二级 600 元、一级及以下 400 元）；日间手术在此基础上降低 200 元。",
+        "统账结合职工医保在职人员三级支付 90%、退休 92%；单建统筹职工医保为 85% / 87%，本条目按统账结合建模。",
+        "基本医疗保险年度最高支付限额与连续参保时间挂钩：连续参保超过 2 年的统账结合职工医保为 12 倍上上年度城镇非私营单位在岗职工年平均工资，2026 年为 1,309,476 元；连续参保不满 1 年为 436,492 元。",
+        "大病保险（统账结合）起付 3000 元，超过起付标准至 5 万元报 80%、5 万至 10 万元报 85%、10 万元以上报 90%，年限额 85 万元。本工具按前两段建模，超过 10 万元部分按 85% 计，会略低估报销。"
+      ],
+      "policy": {
+        "deductible": 800,
+        "prepayRate": null,
+        "ceiling": 1309476,
+        "rateAdjust": null,
+        "retireBonus": 2,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 90
+          }
+        ],
+        "critical": {
+          "enabled": true,
+          "deductible": 3000,
+          "rate": 80,
+          "highStart": 50000,
+          "highRate": 85,
+          "ceiling": 850000
+        },
+        "rescue": null
+      }
+    },
+    {
+      "id": "zhuhai",
+      "name": "珠海市",
+      "aliases": [
+        "珠海",
+        "珠海市",
+        "zhuhai",
+        "zh",
+        "百岛之市"
+      ],
+      "insuranceType": "职工医保（统账结合）",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度",
+      "source": {
+        "title": "《珠海市人民政府关于印发珠海市基本医疗保险办法的通知》第三十三条住院支付比例",
+        "docNo": "",
+        "published": "现行",
+        "effective": "现行",
+        "url": "https://www.zhuhai.gov.cn/attachment/0/408/408411/3811971.pdf",
+        "level": "A",
+        "extra": [
+          {
+            "title": "珠海市社会保险基金管理中心《医疗保险热点问题》（起付标准与报销比例问答，2026 年更新）",
+            "url": "https://zhsi.zhuhai.gov.cn/rdwt/content/post_3752050.html"
+          }
+        ],
+        "short": "珠海市基本医疗保险办法"
+      },
+      "caveats": [
+        "三级医院起付 1000 元（二级 500 元、一级 300 元）；学生和未成年人按 50% 执行。",
+        "在职人员三级医院支付 92%（一级 94%、二级 93%）；统账结合职工医保退休人员一、二、三级统一 95%。",
+        "年度最高支付限额与连续缴费时间挂钩：连续缴费 6 个月以内 2 万元、6 个月至 1 年 8 万元、1 年以上 40 万元。本条目按 40 万元计算；新参保或中断超 3 个月的实际限额远低于此，测算会偏乐观。",
+        "市内转院 48 小时内办理入院的，转入医院不再收起付标准。",
+        "珠海另有补充医疗保险（自付超一定额度后再报），本工具未建模，高额费用自付会被高估。"
+      ],
+      "policy": {
+        "deductible": 1000,
+        "prepayRate": null,
+        "ceiling": 400000,
+        "rateAdjust": null,
+        "retireBonus": 3,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 92
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "huizhou",
+      "name": "惠州市",
+      "aliases": [
+        "惠州",
+        "惠州市",
+        "huizhou",
+        "hz",
+        "鹅城"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度",
+      "source": {
+        "title": "《惠州市社会基本医疗保险实施细则》（惠医保规〔2024〕1 号）住院待遇条款",
+        "docNo": "惠医保规〔2024〕1 号",
+        "published": "2024",
+        "effective": "现行",
+        "url": "https://www.dayawan.gov.cn/gzdt/bmdt/content/mpost_5719698.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "惠州医保《“惠保保”讲医保⑨：职工医保详细解读》（住院、大病、大额补助口径）",
+            "url": "https://mp.weixin.qq.com/s?__biz=MzU4MTg5MTk4MA==&mid=2247524139&idx=1&sn=b952e6771348b375a56344a7d7258882"
+          }
+        ],
+        "short": "惠医保规〔2024〕1 号"
+      },
+      "caveats": [
+        "三级医院起付 800 元（二级 400 元、一级 200 元，县级及二级中医院 200 元）；市外医院起付统一 1600 元。",
+        "参保职工连续缴费满 6 个月以上，市内三级医院支付 95%；未按规定转诊或非急诊的临时外出就医为 75%；连续缴费不满 6 个月为 50%。",
+        "职工医保统筹基金年度最高支付限额 60 万元；超过部分由职工大额医疗费用补助基金支付 95%。",
+        "大病保险：经基本医保与大额补助支付后，个人自付政策范围内费用年度累计超过 1 万元的部分报 95%。",
+        "已按大病保险建模；职工大额补助（超 60 万元部分 95%）未单独建模。"
+      ],
+      "policy": {
+        "deductible": 800,
+        "prepayRate": null,
+        "ceiling": 600000,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 95
+          }
+        ],
+        "critical": {
+          "enabled": true,
+          "deductible": 10000,
+          "rate": 95,
+          "highStart": null,
+          "highRate": null,
+          "ceiling": null
+        },
+        "rescue": null
+      }
+    },
+    {
+      "id": "jiangmen",
+      "name": "江门市",
+      "aliases": [
+        "江门",
+        "江门市",
+        "jiangmen",
+        "jm",
+        "五邑"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 年度（2026-01-01 至 2026-12-31）",
+      "source": {
+        "title": "江门市医保局、财政局、卫健局《关于公布 2026 年度江门市基本医疗保险（含生育保险）待遇标准的通知》",
+        "docNo": "",
+        "published": "2025-12-26",
+        "effective": "2026-01-01",
+        "url": "https://www.jiangmen.gov.cn/jmybj/gkmlpt/content/3/3418/mpost_3418470.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "江门市医保局《解读文本：2026 年度江门市基本医疗保险（含生育保险）待遇标准》（含大病保险 24 万元、合计 82 万元口径）",
+            "url": "https://www.jiangmen.gov.cn/bmpd/jmsylbzj/zwgk/bmwj/content/post_3418597.html"
+          }
+        ],
+        "short": "江门市 2026 年度医保待遇标准"
+      },
+      "caveats": [
+        "三级医院起付 900 元（二级 600 元、一级及以下 500 元）；异地定点医疗机构起付统一 1500 元。",
+        "在职职工三级医院支付 83%（二级 90%、一级 93%）。享受退休职工医保待遇人员，起付标准在上述基础上降低 100 元、支付比例提高 3 个百分点。",
+        "职工基本医疗保险年度最高支付限额 58 万元；叠加大病保险 24 万元后为 82 万元。",
+        "大病保险起付 5000 元，起付标准以上至 20 万元报 85%、20 万元以上报 90%，年度限额 24 万元。",
+        "异地转诊支付比例降 10 个百分点（三级 73%），未经转诊降 20 个百分点（三级 63%）；大病保险异地相应降 10/20 个百分点，本工具未单列。"
+      ],
+      "policy": {
+        "deductible": 900,
+        "prepayRate": null,
+        "ceiling": 580000,
+        "rateAdjust": null,
+        "retireBonus": 3,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 83
+          }
+        ],
+        "critical": {
+          "enabled": true,
+          "deductible": 5000,
+          "rate": 85,
+          "highStart": 200000,
+          "highRate": 90,
+          "ceiling": 240000
+        },
+        "rescue": null
+      }
+    },
+    {
+      "id": "shantou",
+      "name": "汕头市",
+      "aliases": [
+        "汕头",
+        "汕头市",
+        "shantou",
+        "st",
+        "鮀城"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 年度（限额按 2027 年度公布值）",
+      "source": {
+        "title": "汕头市医保局《汕头市职工医保和生育保险规定知识库》（2026-06-05 更新，表 1-7 住院待遇）",
+        "docNo": "",
+        "published": "2026-06-05",
+        "effective": "2026-01-01",
+        "url": "https://www.shantou.gov.cn/ylbzj/zwgk/zcfg/content/post_2305862.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "汕头市医保局《关于公布我市 2027 年度职工和城乡居民年度统筹基金及普通门诊年度最高支付限额的通知》（2026-11-10，连续参保超 12 个月 5 倍即 55 万元）",
+            "url": "https://12345.shantou.gov.cn/kmDetail.html?klpId=1122238"
+          }
+        ],
+        "short": "汕头市职工医保知识库（住院待遇表）"
+      },
+      "caveats": [
+        "本市三级医院起付 1000 元（二级 400 元、一级 200 元）；市外定点医院起付同为 1000 元。",
+        "在职职工三级医院支付 80%、退休 84%（二级在职 85%/退休 88%，一级在职 90%/退休 92%）。",
+        "统筹基金年度最高支付限额：连续参保超过 12 个月为 5 倍上上年度城镇单位在岗职工年平均工资，2027 年度公布为 55 万元；连续参保 12 个月以内为 3 倍即 33 万元。本条目按 55 万元（2026 年度略低）。",
+        "异地：经市级转诊会诊服务中心转诊降约 8 个百分点，其他临时外出降 15 个百分点；异地长期居住备案按市内标准。",
+        "汕潮揭都市圈已签协同发展框架协议，三地经办互通，但待遇标准仍各自执行。"
+      ],
+      "policy": {
+        "deductible": 1000,
+        "prepayRate": null,
+        "ceiling": 550000,
+        "rateAdjust": null,
+        "retireBonus": 4,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 80
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "zhanjiang",
+      "name": "湛江市",
+      "aliases": [
+        "湛江",
+        "湛江市",
+        "zhanjiang",
+        "zj",
+        "港城"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度",
+      "source": {
+        "title": "湛江市医疗保障局《湛江市医疗保险待遇表》（职工住院：三类医院起付 800 元 / 在职 80% / 退休 83%）",
+        "docNo": "",
+        "published": "2026",
+        "effective": "2026-01-01",
+        "url": "https://www.zhanjiang.gov.cn/hdjlpt/detail?pid=984578",
+        "level": "B",
+        "extra": [
+          {
+            "title": "湛江市人民政府 12345 答复（退休职工三甲住院报销 83%、统筹基金最高支付限额 10 万元、大病保险超限额部分 90%）",
+            "url": "https://www.zhanjiang.gov.cn/hdjlpt/detail?pid=3399846"
+          }
+        ],
+        "short": "湛江市医保局待遇表"
+      },
+      "caveats": [
+        "「三类医院」即三级医院，起付 800 元（二类 500 元、一类 200 元）。",
+        "在职职工三级医院支付 80%、退休 83%（二级在职 85%/退休 88%，一级在职 90%/退休 93%）。",
+        "职工基本医疗保险统筹基金年度累计最高支付限额仅 10 万元；超过 10 万元部分由大病补充保险按 90% 报销，年度限额 70 万元。",
+        "注意：湛江大病是「超统筹限额后才启动」的超限型，与「个人负担合规费用超起付线再报」不同，本工具未建模。急诊费用超过 10 万元时，实际可报远高于本工具结果，自付会被高估。",
+        "公务员补充保险、企事业单位职工住院补充保险（10 万元以下个人自付部分再报 45%~90%）另计，未纳入。"
+      ],
+      "policy": {
+        "deductible": 800,
+        "prepayRate": null,
+        "ceiling": 100000,
+        "rateAdjust": null,
+        "retireBonus": 3,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 80
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "zhaoqing",
+      "name": "肇庆市",
+      "aliases": [
+        "肇庆",
+        "肇庆市",
+        "zhaoqing",
+        "zq",
+        "端州"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度",
+      "source": {
+        "title": "《肇庆市人民政府关于印发〈肇庆市基本医疗保险办法〉的通知》（肇府规〔2022〕8 号）第二十五条",
+        "docNo": "肇府规〔2022〕8 号",
+        "published": "2022",
+        "effective": "现行",
+        "url": "https://www.zhaoqing.gov.cn/sybj/content/post_2747872.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "肇庆市医保局《收藏！肇庆职工医保待遇一文说清》（2026 年大病保险起付 1 万元、限额 75 万元）",
+            "url": "https://mp.weixin.qq.com/s?__biz=Mzg2MTIwODY4OA==&mid=2247541876&idx=1&sn=9b1004b54fd21530cf103db71b2c0647"
+          }
+        ],
+        "short": "肇府规〔2022〕8 号"
+      },
+      "caveats": [
+        "三级医院起付 1200 元/次（二级 800 元、一级 400 元）；市外转诊或自主市外就医起付为市内同级的 120%。",
+        "在职职工三级支付 80%、退休 85%（二级在职 85%/退休 90%，一级在职 91%/退休 93%）。",
+        "治疗恶性肿瘤、地中海贫血、慢性肾功能不全（尿毒症期）的，支付比例再提高 5 个百分点，本工具未单列病种加成。",
+        "基本医疗保险基金年度累计最高支付限额 30 万元；补充医疗保险 43 万元，合计 73 万元。",
+        "大病保险 2026 年起付 1 万元（含职工医保起付线），1–5 万元报 80%、5–10 万元报 85%、10 万元以上报 90%，年度限额 75 万元。本工具按前两段建模，10 万元以上按 85% 计，会略低估报销。",
+        "异地自主选择就医支付比例降 30 个百分点，降幅全省较大。"
+      ],
+      "policy": {
+        "deductible": 1200,
+        "prepayRate": null,
+        "ceiling": 300000,
+        "rateAdjust": null,
+        "retireBonus": 5,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 80
+          }
+        ],
+        "critical": {
+          "enabled": true,
+          "deductible": 10000,
+          "rate": 80,
+          "highStart": 50000,
+          "highRate": 85,
+          "ceiling": 750000
+        },
+        "rescue": null
+      }
+    },
+    {
+      "id": "maoming",
+      "name": "茂名市",
+      "aliases": [
+        "茂名",
+        "茂名市",
+        "maoming",
+        "mm",
+        "油城"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 年度",
+      "source": {
+        "title": "茂名市医疗保障局《茂名市职工医保政策待遇一览表（2026 年版）》",
+        "docNo": "",
+        "published": "2026",
+        "effective": "2026-01-01",
+        "url": "http://www.xinyi.gov.cn/zdly/ylwsxx/ywgk/xyszyy/ylfwgk/content/mpost_1624815.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "茂名市医疗保障局《关于市十三届人大七次会议第 20260101 号建议答复的函》（职工住院三级在职 80%、封顶 30 万元、大病 1 万元起付 80%）",
+            "url": "http://www.maoming.gov.cn/zwgk/jytabljggb/content/post_1626441.html"
+          }
+        ],
+        "short": "茂名市 2026 年职工医保待遇一览表"
+      },
+      "caveats": [
+        "三级定点医院起付 700 元/次（二级 500 元、一级及乡镇卫生院 200 元）；市外定点医院起付 1200 元。",
+        "在职职工三级、二级医院支付均为 80%，一级及乡镇卫生院 90%；退休职工三级、二级 85%，一级及乡镇卫生院 92%。",
+        "职工医保统筹基金年度最高支付限额 30 万元。",
+        "大病保险：个人年度累计自付 1 万元以上部分报 80%，年度限额 60 万元。",
+        "异地：办理长期居住备案按市内标准；异地转诊、异地急诊抢救降 10 个百分点；非急诊且未转诊的临时外出降 20 个百分点。"
+      ],
+      "policy": {
+        "deductible": 700,
+        "prepayRate": null,
+        "ceiling": 300000,
+        "rateAdjust": null,
+        "retireBonus": 5,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 80
+          }
+        ],
+        "critical": {
+          "enabled": true,
+          "deductible": 10000,
+          "rate": 80,
+          "highStart": null,
+          "highRate": null,
+          "ceiling": 600000
+        },
+        "rescue": null
+      }
+    },
+    {
+      "id": "qingyuan",
+      "name": "清远市",
+      "aliases": [
+        "清远",
+        "清远市",
+        "qingyuan",
+        "qy",
+        "凤城"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 年度",
+      "source": {
+        "title": "清远市医保局、财政局《关于建立清远市医疗保障待遇清单制度的实施方案》（职工三级 88%、退休提高 3%）",
+        "docNo": "",
+        "published": "",
+        "effective": "现行",
+        "url": "https://www.gdqy.gov.cn/qyylbzj/gkmlpt/content/1/1653/post_1653708.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "清远市 12345《2026 年清远市医疗保障待遇支付简表》（本地三级起付 1200 元、在职 88%、退休 91%，统筹限额 6.5 万元 + 大额 53.5 万元 + 大病 30 万元）",
+            "url": "https://12345.gdqy.gov.cn/201809/page/km/FAQ/faqDetail.html?klpId=857351"
+          }
+        ],
+        "short": "清远市医疗保障待遇清单实施方案"
+      },
+      "caveats": [
+        "市内三级医院起付 1200 元/次（二级 800 元、一级及以下 500 元/基层 300 元）；市外三级起付 1600 元。",
+        "在职职工三级支付 88%、退休 91%（二级在职 90%/退休 93%，一级在职 92%/退休 95%）。",
+        "职工基本医疗保险统筹基金年度最高支付限额仅 6.5 万元；超过部分由职工大额补充保险支付（年度限额 53.5 万元），叠加大病保险 30 万元后合计 90 万元。",
+        "注意：清远大额补充是「超统筹限额后才启动」的超限型，本工具未建模。急诊费用超过 6.5 万元时，实际可报远高于本工具结果，自付会被明显高估。",
+        "异地转诊或异地急诊抢救支付比例较本地下降 10 个百分点（三级 78%）。",
+        "灵活就业人员连续参保不足 6 个月限额仅 41,576 元、不足 12 个月 83,153 元。"
+      ],
+      "policy": {
+        "deductible": 1200,
+        "prepayRate": null,
+        "ceiling": 65000,
+        "rateAdjust": null,
+        "retireBonus": 3,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 88
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "shaoguan",
+      "name": "韶关市",
+      "aliases": [
+        "韶关",
+        "韶关市",
+        "shaoguan",
+        "sg",
+        "善美之城"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 年度",
+      "source": {
+        "title": "《韶关市基本医疗保险实施办法》（韶府规〔2022〕18 号）第二十七至二十九条",
+        "docNo": "韶府规〔2022〕18 号",
+        "published": "2022",
+        "effective": "现行",
+        "url": "https://www.sg.gov.cn/zfxxgkml/content/post_2335315.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "韶关市医保局 12345 答复（市内三级起付 1000 元、职工 80%、大额补助超限额 85%）",
+            "url": "https://wlwz.sg.gov.cn/201904/page/order/detail.html?formId=8ba09b724f8bc72f80fb4836b5901833"
+          }
+        ],
+        "short": "韶府规〔2022〕18 号"
+      },
+      "caveats": [
+        "市内三级医院起付 1000 元（二级综合 500 元、二级专科 300 元、一级及以下 200 元）；市外三级 1600 元。",
+        "职工医保三级支付 80%（二级 85%、一级及以下 90%），办法未区分在职与退休。",
+        "统筹基金年度累计最高支付限额 15 万元；职工大额医疗费用补助 60 万元，叠加 75 万元。部分医院 2026 年宣传口径称叠加额度已提高至 90 万元，本条目仍按办法原文 75 万元，请以最新文件为准。",
+        "职工大病保险为自愿参保（单位统一参加，每月 35 元）：基本医保报销后个人自付年度累计超 3000 元部分，三级医院报 70%、年度限额 5 万元。因非强制参保，本工具未默认启用。",
+        "临时外出就医人员未备案在市外住院，报销比例降低 20 个百分点。"
+      ],
+      "policy": {
+        "deductible": 1000,
+        "prepayRate": null,
+        "ceiling": 150000,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 80
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "meizhou",
+      "name": "梅州市",
+      "aliases": [
+        "梅州",
+        "梅州市",
+        "meizhou",
+        "mz",
+        "客都"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 年度",
+      "source": {
+        "title": "《梅州市人民政府关于印发梅州市职工基本医疗保险和生育保险办法的通知》第二十九条",
+        "docNo": "",
+        "published": "",
+        "effective": "现行",
+        "url": "https://www.meizhou.gov.cn/zzzs/fggw/content/mpost_2435149.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "梅州市医保局《2026 年梅州市职工医保报销待遇标准一览表》（三级 650 元 / 在职 85% / 退休 90%，基本 15 万元 + 大额 55 万元 = 70 万元）",
+            "url": "https://www.meizhou.gov.cn/zwgk/zfjg/sylbzj/ybzs/content/mpost_2715631.html"
+          }
+        ],
+        "short": "梅州市职工医保和生育保险办法"
+      },
+      "caveats": [
+        "市内三级医院起付 650 元（二级 450 元、一级 200 元）。",
+        "办法规定支付比例不分医院等级，统一为在职 85%、退休 90%。",
+        "基本医疗保险年度累计最高支付限额 15 万元；职工大额医疗费用补助 55 万元（超基本限额后按 90% 支付），合计 70 万元。本工具按 15 万元封顶计算，未建模大额补助，高额费用自付会被高估。",
+        "异地转诊或临时异地就医备案：在职 80%、退休 85%；未办理备案自行异地就医：在职 75%、退休 80%，起付统一 1600 元。",
+        "乙类药品先由个人自付 10% 后再按比例支付，本工具默认 10% 与之相符。"
+      ],
+      "policy": {
+        "deductible": 650,
+        "prepayRate": 10,
+        "ceiling": 150000,
+        "rateAdjust": null,
+        "retireBonus": 5,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 85
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "yangjiang",
+      "name": "阳江市",
+      "aliases": [
+        "阳江",
+        "阳江市",
+        "yangjiang",
+        "yj",
+        "漠阳"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 年度（阳医保通〔2024〕35 号，有效期 3 年）",
+      "source": {
+        "title": "阳江市医保局、财政局《关于调整我市职工医保及城乡居民医保待遇标准的通知》（阳医保通〔2024〕35 号）",
+        "docNo": "阳医保通〔2024〕35 号",
+        "published": "2024-09-22",
+        "effective": "2024-10-01",
+        "url": "http://www.yangjiang.gov.cn/yjylbzj/gkmlpt/content/0/813/mpost_813364.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "阳江市医保局政策解读（三级在职 82%、退休 84%，基本 15 万元 + 大额补助 70 万元）",
+            "url": "http://www.yangjiang.gov.cn/yjylbzj/attachment/0/66/66629/833828.pdf"
+          }
+        ],
+        "short": "阳医保通〔2024〕35 号"
+      },
+      "caveats": [
+        "市内三级医院起付 700 元（二级 500 元、一级及以下 300 元）；异地长期居住按市内标准，异地转诊、急诊在市外起付 1000 元。",
+        "在职人员三级支付 82%、退休 84%（二级在职 90%/退休 92%，一级在职 95%/退休 97%）。",
+        "职工基本医疗保险年度最高支付限额 15 万元；职工大额医疗费用补助 70 万元。",
+        "本工具按 15 万元封顶计算，未建模大额补助，高额费用自付会被高估。",
+        "未办理异地备案在市外就医，支付比例较市内同级下降 15 个百分点；已备案的转诊、急诊下降 10 个百分点。"
+      ],
+      "policy": {
+        "deductible": 700,
+        "prepayRate": null,
+        "ceiling": 150000,
+        "rateAdjust": null,
+        "retireBonus": 2,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 82
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "chaozhou",
+      "name": "潮州市",
+      "aliases": [
+        "潮州",
+        "潮州市",
+        "chaozhou",
+        "cz",
+        "凤城"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度",
+      "source": {
+        "title": "《潮州市人民政府关于印发〈潮州市基本医疗保险规定〉的通知》第三十三、三十六条",
+        "docNo": "",
+        "published": "",
+        "effective": "现行",
+        "url": "https://www.chaozhou.gov.cn/zwgk/zfwj/content/post_3998723.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "潮州市医保局、财政局《关于 2025 至 2027 年度潮州市大病保险及公务员补充医疗保险有关问题的通知》（职工大病 1 万元起付、本地 95%、限额 60 万元）",
+            "url": "https://www.chaozhou.gov.cn/attachment/0/552/552229/3931025.pdf"
+          }
+        ],
+        "short": "潮州市基本医疗保险规定"
+      },
+      "caveats": [
+        "本市三级医院起付 700 元（二级 500 元、一级及以下 300 元、精神专科 100 元）；市外定点医院 1200 元。",
+        "职工医保连续缴费满 6 个月后，三级支付 80%（二级 90%、一级及以下 95%）；连续缴费未满 6 个月按居民标准（三级 65%）。",
+        "基本医疗保险统筹基金年度累计支付限额（含住院和门诊）职工 35 万元。",
+        "职工大病保险：个人自付年度累计超 1 万元部分，本地就医报 95%、异地 85%，年度限额 60 万元。",
+        "异地：转诊或异地急诊抢救降 8 个百分点；出院前补办备案降 15 个百分点；未补办按「免备案」降 20 个百分点。",
+        "潮安区人民医院自 2026-09-01 起按三级医院标准执行。"
+      ],
+      "policy": {
+        "deductible": 700,
+        "prepayRate": null,
+        "ceiling": 350000,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 80
+          }
+        ],
+        "critical": {
+          "enabled": true,
+          "deductible": 10000,
+          "rate": 95,
+          "highStart": null,
+          "highRate": null,
+          "ceiling": 600000
+        },
+        "rescue": null
+      }
+    },
+    {
+      "id": "jieyang",
+      "name": "揭阳市",
+      "aliases": [
+        "揭阳",
+        "揭阳市",
+        "jieyang",
+        "jy",
+        "榕城"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度",
+      "source": {
+        "title": "《揭阳市人民政府关于印发揭阳市职工基本医疗保险实施办法的通知》（揭府规〔2022〕6 号）第二十四条",
+        "docNo": "揭府规〔2022〕6 号",
+        "published": "2022",
+        "effective": "现行",
+        "url": "http://www.jieyang.gov.cn/attachment/0/164/164588/704935.pdf",
+        "level": "A",
+        "extra": [
+          {
+            "title": "揭阳市医疗保障事业管理中心《揭阳市医疗保障就医指南》（职工市内普通疾病三级 85%、市外 75%）",
+            "url": "http://www.jieyang.gov.cn/attachment/0/147/147370/923656.pdf"
+          }
+        ],
+        "short": "揭府规〔2022〕6 号"
+      },
+      "caveats": [
+        "市内三级医院起付 700 元（二级 500 元、一级及以下 300 元）；市外定点医院起付统一 1200 元。",
+        "支付比例存在两份文件口径差异：市政府办法第二十四条表述为「市内定点医疗机构统一 90%」，市医保中心就医指南按医院等级列出「市内三级 85%、二级 90%、一级 95%」。本条目取指南的 85%（较保守），并与市医保局 2025 年公布「职工住院政策范围内支付比例 85% 左右」相互印证。",
+        "基本医疗保险统筹基金年度最高支付限额 30 万元。",
+        "职工大病保险：个人年度累计自付超 1 万元部分，市内定点医院报 85%、年度限额 40 万元。",
+        "特殊病种倾斜：恶性肿瘤、透析、器官移植及抗排斥治疗在市内住院支付比例统一 95%。",
+        "临时外出就医人员住院支付比例在市内标准基础上降低 15 个百分点。"
+      ],
+      "policy": {
+        "deductible": 700,
+        "prepayRate": null,
+        "ceiling": 300000,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 85
+          }
+        ],
+        "critical": {
+          "enabled": true,
+          "deductible": 10000,
+          "rate": 85,
+          "highStart": null,
+          "highRate": null,
+          "ceiling": 400000
+        },
+        "rescue": null
+      }
+    },
+    {
+      "id": "shanwei",
+      "name": "汕尾市",
+      "aliases": [
+        "汕尾",
+        "汕尾市",
+        "shanwei",
+        "sw",
+        "红海湾"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 年度",
+      "source": {
+        "title": "汕尾市医保局、财政局《汕尾市医疗保障待遇清单（2026 年版）》",
+        "docNo": "",
+        "published": "",
+        "effective": "2026-01-01",
+        "url": "https://www.shanwei.gov.cn:443/attachment/0/81/81008/1218439.pdf",
+        "level": "A",
+        "extra": [
+          {
+            "title": "汕尾市医保局《汕尾市医保待遇保障政策一览表（更新）》（2026-06-29 成文：三级起付 800 元、85%、年度限额 75.4 万元）",
+            "url": "https://www.shanwei.gov.cn/swsybj/gkmlpt/content/1/1259/post_1259375.html"
+          }
+        ],
+        "short": "汕尾市医疗保障待遇清单（2026 年版）"
+      },
+      "caveats": [
+        "市内三级医院起付 800 元（二级 600 元、一级及以下 300 元）；异地定点医院起付 1200 元。",
+        "职工医保市内三级支付 85%（二级 90%、一级及以下 95%），不分在职与退休。",
+        "职工医保基金最高支付限额 20 万元；大病保险 55.4 万元（其中大额补充 20 万元、二次补偿 35.4 万元），年度合计 75.4 万元。",
+        "本工具按 20 万元封顶计算，未建模大额补充与二次补偿，高额费用自付会被明显高估。",
+        "异地：异地急诊抢救、异地转诊三级 75%；非急诊未转诊三级 65%。"
+      ],
+      "policy": {
+        "deductible": 800,
+        "prepayRate": null,
+        "ceiling": 200000,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 85
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "heyuan",
+      "name": "河源市",
+      "aliases": [
+        "河源",
+        "河源市",
+        "heyuan",
+        "hy",
+        "槎城"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 医保年度",
+      "source": {
+        "title": "河源市医疗保障局《河源市基本医疗保险住院待遇政策》（起付标准与职工支付比例）",
+        "docNo": "",
+        "published": "",
+        "effective": "现行",
+        "url": "https://www.heyuan.gov.cn/hysylbzj/gkmlpt/content/0/650/post_650206.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "和平县医保中心《2024 年河源市基本医疗保险政策宣传（住院报销政策）》（基本 45 万元 + 补充 57 万元）",
+            "url": "https://www.heping.gov.cn/zfxxgkml/xylbzj/qt/content/post_588015.html"
+          }
+        ],
+        "short": "河源市住院待遇政策"
+      },
+      "caveats": [
+        "市内三级医院起付 700 元（二级 500 元、一级及以下 300 元）；市外定点医院统一 1200 元。",
+        "职工医保三级支付 80%（二级 85%、一级及以下 92%），不分在职与退休；连续缴费不满 6 个月为 65%。",
+        "基本医疗保险年度最高支付限额 45 万元；补充医疗保险 57 万元（超基本限额后按约 76% 支付）。",
+        "本工具按 45 万元封顶计算，未建模补充医疗保险，高额费用自付会被高估。",
+        "异地：办理异地转诊转院三级 75%，非急诊未转诊三级 65%。",
+        "急诊抢救、留院观察后未转入住院的，不设起付线，按同级住院比例报销。"
+      ],
+      "policy": {
+        "deductible": 700,
+        "prepayRate": null,
+        "ceiling": 450000,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 80
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "yunfu",
+      "name": "云浮市",
+      "aliases": [
+        "云浮",
+        "云浮市",
+        "yunfu",
+        "yf",
+        "石都"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2025-2026 医保年度",
+      "source": {
+        "title": "《云浮市人民政府办公室关于印发云浮市基本医疗保险管理办法的通知》（云府办〔2024〕1 号）第二十六条",
+        "docNo": "云府办〔2024〕1 号",
+        "published": "2024",
+        "effective": "2024",
+        "url": "https://www.yunfu.gov.cn/xb/jcxxgk/zfgb/2024/d1q/content/post_1973220.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "云浮市医保局《关于 2025 年职工基本医疗保险和生育保险年度调整有关事项的通知》（云医保函〔2024〕419 号，统筹基金限额 553,116 元）",
+            "url": "https://yunfu.gov.cn/ybj/zwgk/gzdt/content/post_1877113.html"
+          }
+        ],
+        "short": "云府办〔2024〕1 号"
+      },
+      "caveats": [
+        "市内三级医院起付 800 元（二级 500 元、一级 200 元）；市外定点医院 1000 元。",
+        "职工医保市内二级、三级支付均为 85%，一级 95%；市外按规定转诊或急诊的二级、三级 75%，未转诊的 65%。",
+        "统筹基金年度最高支付限额为上上年度城镇单位在岗职工年平均工资的 6 倍：2025 年度 553,116 元，2027 年度已公布为 663,402 元。本条目取 2025 年度可查证值，封顶偏保守（自付可能被高估）。",
+        "备案有效期内回本市就医，支付比例按市内同级降低 10 个百分点。",
+        "云浮另有职工大病保险（2027 年度居民起付线 15,082 元），本工具未建模。"
+      ],
+      "policy": {
+        "deductible": 800,
+        "prepayRate": null,
+        "ceiling": 553116,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 85
           }
         ],
         "critical": null,
@@ -175,109 +1344,6 @@
           {
             "cap": null,
             "rate": 85
-          }
-        ],
-        "critical": null,
-        "rescue": null
-      }
-    },
-    {
-      "id": "guangzhou",
-      "name": "广州市",
-      "aliases": [
-        "广州",
-        "广州市",
-        "guangzhou",
-        "gz",
-        "穗"
-      ],
-      "insuranceType": "职工医保",
-      "hospitalLevel": "三级",
-      "visitType": "住院",
-      "year": "2026 医保年度",
-      "source": {
-        "title": "广州市医保局等《关于广州市职工医疗保险和生育保险待遇标准的通知》",
-        "docNo": "",
-        "published": "现行有效",
-        "effective": "现行",
-        "url": "https://www.gz.gov.cn/gfxwj/sbmgfxwj/gzsylbzj/content/post_8689748.html",
-        "level": "A",
-        "extra": [
-          {
-            "title": "广州市政府 12345 知识库《2026 年职工医保待遇怎么样？》（2026 年度最高支付限额 986,658 元，更新于 2026-01-05）",
-            "url": "https://www.gz.gov.cn/gz12345/kmInterfGov/kmPointDetail.do?id=1410084"
-          }
-        ],
-        "short": "广州市职工医保待遇标准通知"
-      },
-      "caveats": [
-        "一、二、三级定点医疗机构起付标准分别为 250 元、500 元、1000 元，在职与退休相同。",
-        "在职职工三级医院统筹基金支付比例 80%（一级 90%、二级 85%）；退休人员三级 86%。",
-        "2026 年度统筹基金最高支付限额 986,658 元。",
-        "乙类药品先自付 5%（国家基本药物为 0）；治疗项目 10%、检查项目 15%、一次性医用材料 10%、植入材料 20% 的先自付差异本工具未区分。"
-      ],
-      "policy": {
-        "deductible": 1000,
-        "prepayRate": 5,
-        "ceiling": 986658,
-        "rateAdjust": null,
-        "retireBonus": null,
-        "deductibleUplift": null,
-        "segments": [
-          {
-            "cap": null,
-            "rate": 80
-          }
-        ],
-        "critical": null,
-        "rescue": null
-      }
-    },
-    {
-      "id": "shenzhen",
-      "name": "深圳市",
-      "aliases": [
-        "深圳",
-        "深圳市",
-        "shenzhen",
-        "sz",
-        "鹏城"
-      ],
-      "insuranceType": "职工医保一档",
-      "hospitalLevel": "三级",
-      "visitType": "住院",
-      "year": "2026 医保年度",
-      "source": {
-        "title": "深圳市人民政府令第 358 号《深圳市医疗保障办法》第三十六、三十七、三十八条",
-        "docNo": "深圳市人民政府令第 358 号",
-        "published": "现行有效",
-        "effective": "现行",
-        "url": "https://hsa.sz.gov.cn/zwgk/zcfgjzcjd/zcfg/ylbx/content/post_10826882.html",
-        "level": "A",
-        "extra": [
-          {
-            "title": "深圳市医保局 2026 年度基本医保待遇偿付基数 177,057 元/年（据此计算连续参保满 72 个月的 6 倍限额）",
-            "url": "https://hsa.sz.gov.cn/"
-          }
-        ],
-        "short": "深圳市医疗保障办法（市政府令第 358 号）"
-      },
-      "caveats": [
-        "三级医院起付线 600 元（二级 400 元、一级以下 200 元），一个医保年度内二次及以上住院三级 300 元。",
-        "职工医保一档三级医院支付比例 90%（一级以下 94%、二级 92%），退休人员 95%。",
-        "封顶线不是固定金额：按连续参保时间取上上年度在岗职工年平均工资的 1–6 倍。本工具按连续参保满 72 个月的 6 倍、2026 年度偿付基数 177,057 元计算为 1,062,342 元；连续参保不足 72 个月的实际限额更低，测算结果会偏乐观。"
-      ],
-      "policy": {
-        "deductible": 600,
-        "prepayRate": null,
-        "ceiling": 1062342,
-        "rateAdjust": null,
-        "retireBonus": null,
-        "deductibleUplift": null,
-        "segments": [
-          {
-            "cap": null,
-            "rate": 90
           }
         ],
         "critical": null,

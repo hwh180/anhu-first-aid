@@ -549,6 +549,10 @@ body.modal-open{overflow:hidden}
             <div class="combo-menu" id="cityMenu" role="listbox" aria-label="参保地候选"></div>
           </div>
           <div class="hint" id="cityHint">选中即自动带入当地政策参数；未收录的城市可用下方「AI 解析」或「JSON 模板」导入。</div>
+          <div class="hint" style="margin-top:4px">
+            <a href="policy-admin.html" style="text-decoration:underline">政策变更与修订记录 →</a>
+            <span style="color:var(--muted)">（政策有更新时，可在这里接入原文、比对差异后再生效）</span>
+          </div>
         </div>
         <div class="field">
           <label class="lab" for="treatCity">就医地 <span class="unit">（选填）</span></label>
@@ -907,6 +911,7 @@ body.modal-open{overflow:hidden}
 
 <!-- ==================== CALCULATION ENGINE (pure, DOM-free) ==================== -->
 <script src="engine.js"></script>
+<script src="policy-store.js?v=20261209d"></script>
 
 <!-- ==================== UI ==================== -->
 <script>
@@ -1880,11 +1885,18 @@ function piLoadRegions(){
       return d;
     });
   }).then(function(bundle){
+    /* 政策变更台写入的本地覆盖层：在这里合并。
+       任何异常都退回基线，保证测算功能不受变更影响。 */
+    if (window.PolicyStore) {
+      try { bundle = window.PolicyStore.mergeOverlay(bundle); } catch (e) { /* 静默退回基线 */ }
+    }
     piRegionsCache = bundle.regions;
-    piRegionsMeta = bundle.meta;
+    piRegionsMeta = bundle.meta || {};
     $('#piRegionScope').innerHTML = esc(piRegionsMeta.scope || '统一口径：职工医保 · 三级医疗机构 · 住院') +
       (piRegionsMeta.version ? '　<b>版本：</b>' + esc(piRegionsMeta.version) : '') +
-      (piRegionsMeta.verifiedAt ? '　<b>逐条核验：</b>' + esc(piRegionsMeta.verifiedAt) : '');
+      (piRegionsMeta.verifiedAt ? '　<b>逐条核验：</b>' + esc(piRegionsMeta.verifiedAt) : '') +
+      (piRegionsMeta.overlayCount ? '　<b style="color:#8a6320">本地变更：</b>' + piRegionsMeta.overlayCount + ' 项未发布' : '') +
+      (piRegionsMeta.overlayStale ? '　<b style="color:#8f463a">本地变更已因库升级失效</b>' : '');
     return piRegionsCache;
   });
 }
