@@ -351,6 +351,56 @@ body.modal-open{overflow:hidden}
 .pi-region-item a{font-size:11.5px}
 .pi-empty{font-size:12.5px;color:var(--muted);padding:16px;text-align:center;border:1px dashed var(--line);border-radius:12px;line-height:1.7}
 .pi-scope{font-size:12px;color:var(--ink2);background:var(--blue-soft);border:1px solid #ecd9bb;border-radius:10px;padding:9px 12px;line-height:1.7;margin-bottom:4px}
+
+/* ===== 参保地选择器：选中即自动带入政策参数 ===== */
+.combo{position:relative}
+.combo input{padding-right:34px}
+.combo-btn{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:var(--muted);width:26px;height:26px;font-size:12px;cursor:pointer;border-radius:7px;line-height:1}
+.combo-btn:hover{background:var(--line2)}
+.combo-menu{position:absolute;z-index:70;left:0;right:0;top:calc(100% + 5px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);max-height:308px;overflow:auto;padding:6px;display:none}
+.combo-menu.open{display:block}
+.combo-item{display:flex;gap:9px;align-items:baseline;padding:8px 10px;border-radius:9px;cursor:pointer;line-height:1.45}
+.combo-item:hover,.combo-item.active{background:var(--brand-soft)}
+.combo-item .ci-n{font-weight:650;font-size:13px;color:var(--ink);white-space:nowrap}
+.combo-item .ci-m{font-size:11px;color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.combo-item .ci-k{font-size:10.5px;color:var(--muted);white-space:nowrap}
+.combo-empty{padding:12px;font-size:12.5px;color:var(--muted);line-height:1.75}
+.combo-empty b{color:var(--ink2)}
+.combo-empty .as-btn{margin-top:7px}
+
+/* 字段来源徽标：已带入 / 已改 / 未收录 */
+.pf-badge{display:inline-flex;align-items:center;margin-left:6px;font-size:10px;font-weight:600;padding:1px 7px;border-radius:999px;line-height:1.7;border:1px solid transparent;white-space:nowrap;letter-spacing:.2px;font-style:normal}
+.pf-badge.auto{background:var(--green-soft);border-color:#e0cfae;color:#6b4a24}
+.pf-badge.changed{background:var(--amber-soft);border-color:#ecd6ae;color:#8a5a24}
+.pf-badge.off{background:var(--red-soft);border-color:#eed3ca;color:#8f463a}
+.pf-badge.missing{background:#f3ece1;border-color:var(--line);color:var(--muted)}
+.sect-title .pf-badge{margin-left:2px;text-transform:none}
+.switch-wrap .pf-badge{margin-left:2px}
+
+/* 自动带入汇总条 */
+.auto-strip{margin-top:12px;border:1px solid #e0cfae;background:#fdf6e9;border-radius:12px;padding:11px 13px;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.auto-strip[hidden]{display:none}
+.auto-strip.err{border-color:#eed3ca;background:#fdf1ec}
+.auto-strip .as-h{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-weight:650;color:var(--ink)}
+.auto-strip .as-h .dot{width:7px;height:7px;border-radius:50%;background:#7a552c;flex:none}
+.auto-strip.err .as-h .dot{background:var(--red)}
+.auto-strip .as-h .as-src{font-weight:400;font-size:11px;color:var(--muted)}
+.auto-strip .as-line{margin-top:4px}
+.auto-strip .as-line b{color:var(--ink);font-weight:650}
+.auto-strip .as-miss{color:#8a5a24}
+.auto-strip .as-warn{color:#8f463a}
+.auto-strip .as-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}
+.as-btn{font-size:11.5px;padding:4px 10px;border-radius:8px;border:1px solid #dcc9a8;background:#fffdf8;color:#7d4726;cursor:pointer;font-weight:600;font-family:inherit}
+.as-btn:hover{background:var(--brand-soft)}
+.as-btn.primary{background:var(--brand);color:#fff9ef;border-color:var(--brand)}
+.as-btn.primary:hover{background:var(--brand2)}
+.as-confirm{margin-top:9px;padding:10px 11px;border-radius:10px;background:#fbf0dc;border:1px solid #ecd6ae;font-size:12px;color:#8a5a24;line-height:1.65}
+.as-confirm .as-acts{margin-top:7px}
+@media(max-width:640px){
+  .auto-strip{font-size:12px;padding:10px 12px}
+  .combo-menu{max-height:256px}
+  .combo-item .ci-m{display:none}
+}
 </style>
 </head>
 <body>
@@ -492,8 +542,13 @@ body.modal-open{overflow:hidden}
           </select>
         </div>
         <div class="field">
-          <label class="lab" for="insuredCity">参保地 <span class="unit">（选填）</span></label>
-          <input type="text" id="insuredCity" data-path="insuredCity" placeholder="如：某市 / 某省">
+          <label class="lab" for="insuredCity">参保地 <span class="unit">选中即自动带入政策</span></label>
+          <div class="combo">
+            <input type="text" id="insuredCity" data-path="insuredCity" placeholder="输入或选择，如 合肥 / 北京" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="cityMenu" aria-autocomplete="list">
+            <button type="button" class="combo-btn" id="cityToggle" tabindex="-1" aria-label="展开参保地列表">▾</button>
+            <div class="combo-menu" id="cityMenu" role="listbox" aria-label="参保地候选"></div>
+          </div>
+          <div class="hint" id="cityHint">选中即自动带入当地政策参数；未收录的城市可用下方「AI 解析」或「JSON 模板」导入。</div>
         </div>
         <div class="field">
           <label class="lab" for="treatCity">就医地 <span class="unit">（选填）</span></label>
@@ -501,6 +556,7 @@ body.modal-open{overflow:hidden}
         </div>
       </div>
       <div class="inline-note" id="scenarioNote"></div>
+      <div class="auto-strip" data-role="auto-strip" hidden></div>
     </div>
     </div>
 
@@ -534,7 +590,8 @@ body.modal-open{overflow:hidden}
     <!-- ===== 新增：导入当地医保政策 ===== -->
     <div class="card" id="piCard">
       <div class="card-h"><span class="step">导</span><h2>导入当地医保政策</h2></div>
-      <p class="card-desc">输入参保地即可一键导入当地政策，也可用 AI 解析文件或 JSON 模板。替代下方「演示参数」预设；<b>所有参数需人工核对后才生效</b>，工具不会自动采信未写明的数值。</p>
+      <p class="card-desc">选好参保地就<b>直接带入</b>该地全部已收录参数，不用逐项填写；库内没有的参数会明确列出并保留当前值。AI 解析与 JSON 导入仍会先给出预览，供你逐项核对。</p>
+      <div class="auto-strip" data-role="auto-strip" hidden></div>
 
       <div class="pi-tabs">
         <button type="button" class="pi-tab active" data-pi-tab="region">按地区导入</button>
@@ -550,7 +607,7 @@ body.modal-open{overflow:hidden}
           <button type="button" class="btn" id="piRegionAll">全部地区</button>
         </div>
         <div id="piRegionList" class="pi-region-list"></div>
-        <div class="hint">地区库收录的是按公开文件简化的「职工医保 · 三级医院 · 住院 · 在职」口径，仅供估算；退休、门诊、异地、二次住院等差异未纳入。未收录的城市请用 AI 解析或 JSON 模板导入当地政策。选择地区后仍需逐项核对才会生效。</div>
+        <div class="hint">地区库收录的是按公开文件简化的「职工医保 · 三级医院 · 住院 · 在职」口径，仅供估算。点「带入这些参数」即直接填入下方表单，无需再确认；若你在小区 / 二级医院或门诊就医，抬头会有口径不匹配提醒。未收录的城市请用 AI 解析或 JSON 模板导入。</div>
       </div>
 
       <div class="pi-panel" data-pi-panel="ai">
@@ -615,7 +672,7 @@ body.modal-open{overflow:hidden}
         <div class="field"><label class="lab">起付线上浮 <span class="unit">%（异地未备案时）</span></label><input type="number" min="0" step="any" data-path="deductibleUplift"></div>
       </div>
 
-      <div class="sect-title">起付线以上费用 · 分段报销比例</div>
+      <div class="sect-title">起付线以上费用 · 分段报销比例<span class="pf-badge" id="segBadge" style="display:none"></span></div>
       <div class="tbl-scroll">
         <table class="tbl-seg">
           <thead><tr><th>段上限（累计可报基数，元）</th><th class="num" style="width:130px">报销比例 %</th><th style="width:36px"></th></tr></thead>
@@ -652,7 +709,7 @@ body.modal-open{overflow:hidden}
 
       <div class="switch-wrap">
         <label class="switch"><input type="checkbox" data-path="critical.enabled"><span>启用大病保险 / 大额补助</span></label>
-        <span class="tag B" id="critState">未启用</span>
+        <span class="tag B" id="critState">未启用</span><span class="pf-badge" id="critBadge" style="display:none"></span>
       </div>
       <div class="grid3" id="critFields">
         <div class="field"><label class="lab">大病起付线 <span class="unit">元</span></label><input type="number" min="0" step="any" data-path="critical.deductible"></div>
@@ -665,7 +722,7 @@ body.modal-open{overflow:hidden}
       <div class="sect-title">医疗救助</div>
       <div class="switch-wrap">
         <label class="switch"><input type="checkbox" data-path="rescue.enabled"><span>启用医疗救助（特困 / 低保 / 返贫致贫等）</span></label>
-        <span class="tag B" id="rescueState">未启用</span>
+        <span class="tag B" id="rescueState">未启用</span><span class="pf-badge" id="rescueBadge" style="display:none"></span>
       </div>
       <div class="grid3" id="rescueFields">
         <div class="field"><label class="lab">救助比例 <span class="unit">%</span></label><input type="number" min="0" max="100" step="any" data-path="rescue.rate"></div>
@@ -1427,9 +1484,10 @@ function onField(e){
     setPath(state,path,val);
     if (path==='scenario') applyScenarioDefaults();
     if (path==='insType'){
-      state.retireBonus = (val==='retire') ? 2 : 0;
-      var rb = $('[data-path="retireBonus"]'); if (rb) rb.value = state.retireBonus;
+      applyRetireBonus();
+      if (REGION_BONUS !== null) REGION_FILL.retireBonus = String(expectedRetireBonus());
     }
+    checkDrift(path);
     recalc(); return;
   }
   var f = el.getAttribute('data-f');
@@ -1445,6 +1503,7 @@ function onField(e){
       }
     } else if (tr.parentNode.id === 'segBody'){
       state.segments[i][f] = el.value;
+      checkDrift('segments');
     }
     recalc();
   }
@@ -1860,7 +1919,7 @@ function piRegionCard(r){
       ' · ' + esc(r.visitType || '') + '<br>' + esc(bits.join('　')) + '</div>' +
     (srcBits.length ? '<div class="pi-reg-src">' + esc(srcBits.join(' · ')) + '</div>' : '') +
     '<div class="btn-row">' +
-      '<button type="button" class="btn primary pi-region-import">导入此政策</button>' +
+      '<button type="button" class="btn primary pi-region-import">带入这些参数</button>' +
       (r.source && r.source.url ? '<a href="' + esc(r.source.url) + '" target="_blank" rel="noopener">政策原文 ↗</a>' : '') +
     '</div></div>';
 }
@@ -1888,30 +1947,422 @@ function piSearchRegions(){
   }
   piRenderRegions(filter(kw));
 }
+/* ================= 参保地 → 自动填充 =================
+   规则：库里有、且能确定的字段一次性带入；库里没有的字段一律不动，
+   但必须在汇总条里点名说清「没填什么、现在用的是哪个值」，绝不静默留演示值。
+   用户改过的字段会被标记，切换地区时先确认再覆盖。 */
+var REGION_SEL = null;     // 当前生效的地区
+var REGION_FILL = {};      // key → 带入时的值指纹，用于识别用户是否改过
+var REGION_MISS = [];      // 库内未收录、保持原值的字段说明
+var REGION_BONUS = null;   // 该地区退休加成（只对退休身份生效）
+var REGION_BY = '';        // 选中方式：city 直选 / alias 别名命中 / library 列表点击
+var REGION_TEXT = [];      // 已带入项的文字描述
+var DRIFT = {};            // 已被用户改动的 key
+var PENDING = null;        // 待确认的覆盖操作
+
+function cityNormalize(s){
+  return String(s == null ? '' : s).trim().toLowerCase().replace(/[\s　]/g, '');
+}
+
+function segShort(arr){
+  return (arr || []).map(function(s, i, a){
+    var cap = (s.cap === '' || s.cap === null || s.cap === undefined) ? null : Number(s.cap);
+    var pv = i === 0 ? null : ((a[i-1].cap === '' || a[i-1].cap == null) ? null : Number(a[i-1].cap));
+    var lab = pv === null ? (cap === null ? '政策范围内' : '起付线以上–' + piAmt(cap))
+            : (cap === null ? piAmt(pv) + '以上' : piAmt(pv) + '–' + piAmt(cap));
+    return lab + ' ' + s.rate + '%';
+  }).join(' / ');
+}
+
+function normKey(k){
+  if (k === 'segments'){
+    return (state.segments || []).map(function(s){
+      var cap = (s.cap === '' || s.cap === null || s.cap === undefined) ? '' : Number(s.cap);
+      return cap + ':' + Number(s.rate);
+    }).join('|');
+  }
+  if (k === 'critical'){
+    var c = state.critical || {};
+    return [c.enabled ? 1 : 0, c.deductible, c.rate, c.highStart, c.highRate, c.ceiling].join('|');
+  }
+  if (k === 'rescue'){
+    var x = state.rescue || {};
+    return [x.enabled ? 1 : 0, x.rate, x.ceiling].join('|');
+  }
+  var v = state[k];
+  return (v === null || v === undefined) ? '' : String(v);
+}
+
+function expectedRetireBonus(){
+  if (REGION_BONUS === null) return null;
+  return state.insType === 'retire' ? REGION_BONUS : 0;
+}
+function applyRetireBonus(){
+  var v = (state.insType === 'retire')
+    ? (REGION_BONUS !== null ? REGION_BONUS : 2)
+    : 0;
+  state.retireBonus = v;
+  var el = document.querySelector('[data-path="retireBonus"]');
+  if (el) el.value = v;
+}
+
+/* 字段徽标：把「这数是哪来的」直接标在字段上 */
+function setBadge(t, kind, txt){
+  var em = null;
+  if (t === 'segments' || t === 'critical' || t === 'rescue'){
+    em = $('#' + (t === 'segments' ? 'segBadge' : t === 'critical' ? 'critBadge' : 'rescueBadge'));
+  } else {
+    var el = document.querySelector('[data-path="' + t + '"]');
+    if (!el) return;
+    var host = el.closest('.field') || el.closest('.switch-wrap');
+    if (!host) return;
+    em = host.querySelector('.pf-badge[data-for="' + t + '"]');
+    if (!em){
+      em = document.createElement('em');
+      em.className = 'pf-badge';
+      em.setAttribute('data-for', t);
+      (host.querySelector('.lab') || host).appendChild(em);
+    }
+  }
+  if (!em) return;
+  if (!txt){ em.style.display = 'none'; em.textContent = ''; return; }
+  em.className = 'pf-badge ' + (kind || 'auto');
+  em.textContent = txt;
+  em.style.display = '';
+}
+
+function scopeWarn(r){
+  var w = [];
+  if (r.insuranceType && r.insuranceType.indexOf('职工') >= 0 &&
+      state.insType !== 'emp' && state.insType !== 'retire'){
+    w.push('口径不匹配：库内是「' + r.insuranceType + '」标准，你选的是居民医保 —— 起付线与比例通常不同，结果会偏高，请改用当地居民医保口径。');
+  }
+  if (r.hospitalLevel && String(r.hospitalLevel).indexOf(String(state.hospitalLevel)) < 0 &&
+      state.hospitalLevel !== '3'){
+    var lv = { '3':'三级', '2':'二级', '1':'一级及以下' }[String(state.hospitalLevel)] || state.hospitalLevel;
+    w.push('口径不匹配：库内是「' + r.hospitalLevel + '」标准，你选的是' + lv + '医院 —— 起付线与比例会不一样，请按当地对应等级改。');
+  }
+  if (r.visitType && r.visitType.indexOf('住院') >= 0 && state.visitType !== 'inpatient'){
+    w.push('口径不匹配：库内是「住院」标准，你选的是急诊门诊 / 门诊统筹 —— 门诊起付线与比例另有一套，结果仅供参考。');
+  }
+  if (REGION_BY === 'alias'){
+    w.push('你是按别名选中的：输入内容对应库里的「' + r.name + '」，若你的参保地是省级统筹或其它城市，请重新选择。');
+  }
+  return w;
+}
+
+function fillFromRegion(r, opts){
+  opts = opts || {};
+  var p = r.policy || {};
+  var filledKeys = [], miss = [], text = [];
+  function has(k){
+    var v = p[k];
+    if (v === null || v === undefined || v === '') return false;
+    if (Array.isArray(v) && !v.length) return false;
+    return true;
+  }
+
+  if (has('deductible') && isFinite(Number(p.deductible))){
+    state.deductible = Number(p.deductible);
+    filledKeys.push('deductible');
+    text.push('起付线 ' + Number(p.deductible).toLocaleString('zh-CN') + ' 元');
+  } else {
+    miss.push('起付线（保留当前 ' + Number(state.deductible || 0).toLocaleString('zh-CN') + ' 元）');
+  }
+
+  if (has('ceiling') && isFinite(Number(p.ceiling))){
+    state.ceiling = Number(p.ceiling);
+    filledKeys.push('ceiling');
+    text.push('年度限额 ' + piAmt(Number(p.ceiling)) + ' 元');
+  } else {
+    miss.push('年度最高支付限额（保留当前 ' + (state.ceiling === '' || state.ceiling == null ? '不限' : piAmt(Number(state.ceiling)) + ' 元') + '）');
+  }
+
+  if (has('segments') && Array.isArray(p.segments) && p.segments.length){
+    state.segments = p.segments.map(function(s){
+      return { cap: (s.cap === null || s.cap === undefined || s.cap === '') ? '' : Number(s.cap), rate: Number(s.rate) };
+    });
+    filledKeys.push('segments');
+    text.push('分段比例 ' + state.segments.length + ' 段（' + segShort(state.segments) + '）');
+  } else {
+    miss.push('分段报销比例（保留当前分段表，请按当地文件核对）');
+  }
+
+  if (has('prepayRate') && isFinite(Number(p.prepayRate))){
+    state.prepayRate = Number(p.prepayRate);
+    filledKeys.push('prepayRate');
+    text.push('乙类先自付 ' + Number(p.prepayRate) + '%');
+  } else {
+    miss.push('乙类先自付比例（保留当前 ' + state.prepayRate + '%，属估算值而非当地文件）');
+  }
+
+  if (has('retireBonus') && isFinite(Number(p.retireBonus))){
+    REGION_BONUS = Number(p.retireBonus);
+    text.push('退休加成 +' + REGION_BONUS + ' 个百分点（仅退休身份生效）');
+  } else {
+    REGION_BONUS = null;
+    miss.push('退休 / 身份加成（库内未列明，退休人员请自行补充）');
+  }
+  applyRetireBonus();
+
+  if (has('critical') && p.critical && typeof p.critical === 'object'){
+    state.critical = Object.assign({}, state.critical, p.critical, { enabled: p.critical.enabled !== false });
+    filledKeys.push('critical');
+    text.push('大病保险（起付 ' + Number(p.critical.deductible || 0).toLocaleString('zh-CN') + ' 元 / ' + p.critical.rate + '%）');
+  } else {
+    var keepC = DRIFT.critical || opts.keepCritical;
+    if (!keepC) state.critical.enabled = false;
+    miss.push('大病保险 / 大额补助（库内未收录，' + (keepC ? '保留你的设置' : '已关闭，否则会凭空多算一次报销') + '）');
+  }
+
+  if (has('rescue') && p.rescue && typeof p.rescue === 'object'){
+    state.rescue = Object.assign({}, state.rescue, p.rescue, { enabled: p.rescue.enabled !== false });
+    filledKeys.push('rescue');
+    text.push('医疗救助');
+  } else if (state.rescue.enabled && !DRIFT.rescue){
+    state.rescue.enabled = false;
+  }
+
+  REGION_SEL = r;
+  REGION_MISS = miss;
+  REGION_TEXT = text;
+  REGION_BY = opts.by || 'city';
+  DRIFT = {};
+  PENDING = null;
+  state.insuredCity = r.name;
+  state.policySource = r.name;
+  try { localStorage.setItem('wb_calc_region', r.id); } catch (e) {}
+
+  // 就医情形决定的比例调整与起付线上浮，永远以情形为准，不被地区覆盖
+  applyScenarioDefaults();
+  syncInputs(); renderSegments(); recalc();
+
+  REGION_FILL = {};
+  filledKeys.forEach(function(k){ REGION_FILL[k] = normKey(k); });
+  if (REGION_BONUS !== null) REGION_FILL.retireBonus = String(expectedRetireBonus());
+
+  refreshBadges();
+  renderAutoStrip();
+}
+
+function refreshBadges(){
+  ['deductible', 'ceiling', 'prepayRate', 'retireBonus'].forEach(function(t){
+    var ok = REGION_FILL.hasOwnProperty(t) || (t === 'retireBonus' && REGION_BONUS !== null);
+    if (DRIFT[t]) setBadge(t, 'changed', '已改');
+    else if (ok) setBadge(t, 'auto', t === 'retireBonus' ? '退休 +' + REGION_BONUS : '已带入');
+    else setBadge(t, '', '');
+  });
+  if (REGION_FILL.segments) setBadge('segments', DRIFT.segments ? 'changed' : 'auto', DRIFT.segments ? '已改' : '已带入');
+  else setBadge('segments', '', '');
+  if (REGION_FILL.critical) setBadge('critical', DRIFT.critical ? 'changed' : 'auto', DRIFT.critical ? '已改' : '已带入');
+  else if (REGION_SEL) setBadge('critical', 'off', '库内未收录 · 已关闭');
+  else setBadge('critical', '', '');
+  if (REGION_FILL.rescue) setBadge('rescue', DRIFT.rescue ? 'changed' : 'auto', DRIFT.rescue ? '已改' : '已带入');
+  else setBadge('rescue', '', '');
+}
+
+/* 用户在表单里改动 → 与带入值比对，实时改徽标并更新汇总条 */
+function checkDrift(k){
+  if (k.indexOf('critical.') === 0) k = 'critical';
+  else if (k.indexOf('rescue.') === 0) k = 'rescue';
+  if (k === 'retireBonus'){
+    if (REGION_BONUS === null) return;
+    var exp = expectedRetireBonus();
+    if (Number(state.retireBonus) === exp){
+      delete DRIFT.retireBonus; setBadge('retireBonus', 'auto', '退休 +' + REGION_BONUS);
+    } else {
+      DRIFT.retireBonus = true; setBadge('retireBonus', 'changed', '已改');
+    }
+    renderAutoStrip();
+    return;
+  }
+  if (!REGION_FILL.hasOwnProperty(k)) return;
+  if (normKey(k) === REGION_FILL[k]){
+    delete DRIFT[k];
+    setBadge(k, 'auto', '已带入');
+  } else {
+    DRIFT[k] = true;
+    setBadge(k, 'changed', '已改');
+  }
+  renderAutoStrip();
+}
+
+function renderAutoStrip(){
+  var strips = $$('[data-role="auto-strip"]');
+  if (!strips.length) return;
+  var html = '';
+  if (PENDING){
+    html = '<div class="as-confirm"><b>切换前确认：</b>' + esc(PENDING.msg) +
+      '<div class="as-acts">' +
+        '<button type="button" class="as-btn primary" data-as="pend-overwrite">覆盖，按新地区重算</button>' +
+        '<button type="button" class="as-btn" data-as="pend-cancel">保留我的修改</button>' +
+      '</div></div>';
+  } else if (REGION_SEL){
+    var r = REGION_SEL, changed = Object.keys(DRIFT);
+    var src = (r.source && (r.source.short || r.source.title)) || '地区政策库';
+    var bits = [];
+    bits.push('<div class="as-h"><i class="dot"></i>已按「' + esc(r.name) + '」带入 ' +
+      (Object.keys(REGION_FILL).length + (REGION_BONUS !== null && !REGION_FILL.retireBonus ? 1 : 0)) +
+      ' 项参数<span class="as-src">依据 ' + esc(src) +
+      ((piRegionsMeta && piRegionsMeta.verifiedAt) ? ' · 核验 ' + esc(piRegionsMeta.verifiedAt) : '') + '</span></div>');
+    if (REGION_TEXT.length) bits.push('<div class="as-line">' + esc(REGION_TEXT.join(' · ')) + '</div>');
+    if (REGION_MISS.length) bits.push('<div class="as-line as-miss">库内没有、<b>未做改动</b>：' + esc(REGION_MISS.join('；')) + '</div>');
+    if (changed.length) bits.push('<div class="as-line as-miss"><b>' + changed.length + ' 项已由你手动改过</b>，测算按你的值计算，与政策库不再一致。</div>');
+    scopeWarn(r).forEach(function(w){ bits.push('<div class="as-line as-warn">' + esc(w) + '</div>'); });
+    var acts = [];
+    if (r.source && r.source.url) acts.push('<a class="as-btn" href="' + esc(r.source.url) + '" target="_blank" rel="noopener">政策原文 ↗</a>');
+    acts.push('<button type="button" class="as-btn" data-as="goto3">查看已填表单</button>');
+    if (changed.length) acts.push('<button type="button" class="as-btn primary" data-as="restore">恢复政策值（' + changed.length + '）</button>');
+    acts.push('<button type="button" class="as-btn" data-as="clear">撤销地区标记</button>');
+    bits.push('<div class="as-acts">' + acts.join('') + '</div>');
+    html = bits.join('');
+  }
+  strips.forEach(function(s){ s.innerHTML = html; s.hidden = !html; });
+}
+
+function chooseRegion(r, by){
+  var changed = Object.keys(DRIFT);
+  if (changed.length && REGION_SEL){
+    PENDING = {
+      r: r, by: by,
+      msg: '当前「' + REGION_SEL.name + '」的参数里有 ' + changed.length + ' 项是你手动改过的，切到「' + r.name + '」会被覆盖。'
+    };
+    renderAutoStrip();
+    return;
+  }
+  fillFromRegion(r, { by: by });
+  closeCityMenu();
+}
+
+function clearRegion(){
+  REGION_SEL = null; REGION_FILL = {}; REGION_MISS = []; REGION_TEXT = [];
+  REGION_BONUS = null; REGION_BY = ''; DRIFT = {}; PENDING = null;
+  state.policySource = '';
+  ['deductible', 'ceiling', 'prepayRate', 'retireBonus', 'segments', 'critical', 'rescue'].forEach(function(t){
+    setBadge(t, '', '');
+  });
+  renderAutoStrip();
+  feedback('已撤销地区标记，参数保持当前值不变。', false);
+}
+
+/* ---- 参保地选择器 ---- */
+var cityList = [], cityActive = -1;
+
+function matchRegions(kw){
+  var k = cityNormalize(kw), all = piRegionsCache || [], exact = [], fuzzy = [];
+  if (!k) return { list: all, exact: [] };
+  all.forEach(function(r){
+    var keys = [r.name, r.id].concat(r.aliases || []).map(cityNormalize);
+    if (keys.indexOf(k) >= 0) exact.push(r);
+    else if (keys.some(function(x){ return x.indexOf(k) >= 0; })) fuzzy.push(r);
+  });
+  return { list: exact.concat(fuzzy), exact: exact };
+}
+
+function closeCityMenu(){
+  var m = $('#cityMenu'), i = $('#insuredCity');
+  if (m) m.classList.remove('open');
+  if (i) i.setAttribute('aria-expanded', 'false');
+  cityActive = -1;
+}
+
+function renderCityMenu(showAll){
+  var m = $('#cityMenu'), inp = $('#insuredCity');
+  if (!m || !inp) return;
+  if (!piRegionsCache){
+    m.innerHTML = '<div class="combo-empty">地区库还没加载好，稍等或点下面的按钮重试。' +
+      '<div><button type="button" class="as-btn" data-as="reload-regions">重新加载地区库</button></div></div>';
+    return;
+  }
+  var res = matchRegions((showAll === undefined ? (REGION_SEL && inp.value === REGION_SEL.name) : showAll) ? '' : inp.value);
+  cityList = res.list;
+  cityActive = -1;
+  if (!cityList.length){
+    m.innerHTML = '<div class="combo-empty">没找到「' + esc(inp.value) + '」对应的地区。<br>' +
+      '地区库目前收录 ' + piRegionsCache.length + ' 个城市；未收录的地区不会瞎猜，请用 AI 解析原文或 JSON 模板导入当地政策。' +
+      '<div><button type="button" class="as-btn" data-as="goto-ai">去「AI 解析政策文件」</button></div></div>';
+    return;
+  }
+  m.innerHTML = cityList.map(function(r, i){
+    var p = r.policy || {}, bits = [];
+    if (p.deductible != null) bits.push('起付 ' + Number(p.deductible).toLocaleString('zh-CN') + ' 元');
+    if (Array.isArray(p.segments) && p.segments.length) bits.push(p.segments.map(function(s){ return s.rate + '%'; }).join('/'));
+    if (p.ceiling != null) bits.push('限额 ' + piAmt(Number(p.ceiling)));
+    var isExact = res.exact.indexOf(r) >= 0;
+    return '<div class="combo-item" role="option" data-city-i="' + i + '">' +
+      '<span class="ci-n">' + esc(r.name) + '</span>' +
+      '<span class="ci-m">' + esc(bits.join('　')) + '</span>' +
+      '<span class="ci-k">' + (isExact ? '匹配' : '') + '</span></div>';
+  }).join('');
+}
+
+function cityPick(i){
+  var r = cityList[i];
+  if (!r) return;
+  var by = (r.aliases || []).map(cityNormalize).indexOf(cityNormalize($('#insuredCity').value)) >= 0 ? 'alias' : 'city';
+  chooseRegion(r, by);
+  closeCityMenu();
+}
+
+function cityMove(d){
+  var menu = $('#cityMenu');
+  if (!menu || !menu.classList.contains('open')) return;
+  var items = $$('.combo-item', menu);
+  if (!items.length) return;
+  cityActive = (cityActive + d + items.length) % items.length;
+  items.forEach(function(el, i){ el.classList.toggle('active', i === cityActive); });
+  items[cityActive].scrollIntoView({ block: 'nearest' });
+}
+
+function initCityPicker(){
+  var inp = $('#insuredCity'), menu = $('#cityMenu'), tog = $('#cityToggle');
+  if (!inp || !menu) return;
+  var hint = $('#cityHint');
+  if (hint && piRegionsCache) hint.textContent = '已收录 ' + piRegionsCache.length +
+    ' 个城市，选中即自动带入当地政策参数；未收录的地区可用下方「AI 解析」或「JSON 模板」导入。';
+
+  inp.addEventListener('focus', function(){
+    // 已带入某个地区时，再点开应列出全部候选，方便直接改选
+    menu.classList.add('open');
+    inp.setAttribute('aria-expanded', 'true');
+    renderCityMenu(!!REGION_SEL);
+    try { inp.select(); } catch (e) {}
+  });
+  inp.addEventListener('input', function(){
+    if (!menu.classList.contains('open')){ menu.classList.add('open'); inp.setAttribute('aria-expanded', 'true'); }
+    renderCityMenu(false);
+  });
+  inp.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowDown'){ e.preventDefault(); if (!menu.classList.contains('open')) { menu.classList.add('open'); renderCityMenu(); } cityMove(1); }
+    else if (e.key === 'ArrowUp'){ e.preventDefault(); cityMove(-1); }
+    else if (e.key === 'Escape'){ closeCityMenu(); }
+    else if (e.key === 'Enter'){
+      e.preventDefault();
+      if (menu.classList.contains('open') && cityActive >= 0){ cityPick(cityActive); return; }
+      var m = matchRegions(inp.value);
+      if (m.exact.length) { chooseRegion(m.exact[0], 'city'); closeCityMenu(); }
+      else if (m.list.length === 1){ chooseRegion(m.list[0], 'city'); closeCityMenu(); }
+      else if (!m.list.length){ renderCityMenu(); }
+      else { menu.classList.add('open'); renderCityMenu(); }
+    }
+  });
+  if (tog) tog.addEventListener('click', function(){
+    if (menu.classList.contains('open')) closeCityMenu();
+    else { inp.focus(); menu.classList.add('open'); inp.setAttribute('aria-expanded','true'); renderCityMenu(); }
+  });
+  menu.addEventListener('mousedown', function(e){
+    var it = e.target.closest('.combo-item');
+    if (it){ e.preventDefault(); cityPick(+it.getAttribute('data-city-i')); }
+  });
+  document.addEventListener('click', function(e){
+    if (!e.target.closest('.combo')) closeCityMenu();
+  });
+}
+
 function piImportRegion(id){
   var r = (piRegionsCache || []).filter(function(x){ return x.id === id; })[0];
   if (!r) return;
-  var p = r.policy || {};
-  var present = Object.keys(p).filter(function(k){
-    return p[k] !== null && p[k] !== undefined && p[k] !== '';
-  });
-  var patch = {};
-  present.forEach(function(k){ patch[k] = p[k]; });
-  var res = {
-    ok: true, policy: patch, evidence: {},
-    meta: {
-      region: r.name, insuranceType: r.insuranceType || '', hospitalLevel: r.hospitalLevel || '',
-      visitType: r.visitType || '', year: r.year || '',
-      source: (r.source && r.source.title) || '', sourceUrl: (r.source && r.source.url) || '',
-      note: r.notes || ''
-    },
-    missing: PI_ORDER.filter(function(k){ return present.indexOf(k) < 0; }).map(function(k){ return PI_LABELS[k]; }),
-    warnings: [], source: 'region-library'
-  };
-  res.warnings.push('已选择「' + r.name + '」政策库参数。' +
-    ((piRegionsMeta && piRegionsMeta.disclaimer) || ''));
-  piRender(res);
-  piStatus('已选择「' + r.name + '」，请在下方逐项核对后再点击「应用到当前测算」。', 'ok');
+  chooseRegion(r, 'library');
 }
 $('#piRegionSearch').addEventListener('click', piSearchRegions);
 $('#piRegionInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') piSearchRegions(); });
@@ -1922,13 +2373,56 @@ $('#piRegionList').addEventListener('click', function(e){
   var item = btn.closest('.pi-region-item');
   if (item) piImportRegion(item.getAttribute('data-region-id'));
 });
-piLoadRegions().then(function(){ piRenderRegions(piRegionsCache); }).catch(function(e){
+piLoadRegions().then(function(){
+  piRenderRegions(piRegionsCache);
+  initCityPicker();
+  // 上次选过的参保地直接还原，省掉重复选择
+  var last = '';
+  try { last = localStorage.getItem('wb_calc_region') || ''; } catch (e) {}
+  var hit = last ? (piRegionsCache || []).filter(function(x){ return x.id === last; })[0] : null;
+  if (hit) fillFromRegion(hit, { by: 'saved' });
+}).catch(function(e){
   $('#piRegionScope').textContent = '地区政策库加载失败：' + e.message;
+  initCityPicker();
+  renderCityMenu();
 });
 
 $('#piApply').addEventListener('click', piApply);
 $('#piCancel').addEventListener('click', function(){
   $('#piPreview').style.display = 'none'; piResult = null; piHideStatus();
+});
+
+/* 汇总条上的操作 */
+document.addEventListener('click', function(e){
+  var b = e.target.closest('[data-as]'); if (!b) return;
+  var act = b.getAttribute('data-as');
+  if (act === 'pend-overwrite'){
+    var p = PENDING; PENDING = null;
+    if (p && p.r) fillFromRegion(p.r, { by: p.by });
+    closeCityMenu();
+  } else if (act === 'pend-cancel'){
+    PENDING = null;
+    if (REGION_SEL){ state.insuredCity = REGION_SEL.name; syncInputs(); }
+    renderAutoStrip();
+    closeCityMenu();
+  } else if (act === 'restore'){
+    if (REGION_SEL) fillFromRegion(REGION_SEL, { by: REGION_BY, keepCritical: true });
+  } else if (act === 'clear'){
+    clearRegion();
+  } else if (act === 'goto3'){
+    showPane(3);
+    try { $('#piCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
+  } else if (act === 'goto-ai'){
+    closeCityMenu();
+    showPane(3);
+    piSetTab('ai');
+    try { $('#piCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
+  } else if (act === 'reload-regions'){
+    piRegionsCache = null;
+    piLoadRegions().then(function(){ renderCityMenu(); }).catch(function(err){
+      $('#cityMenu').innerHTML = '<div class="combo-empty">地区库仍然加载失败：' + esc(err.message) + '</div>';
+    });
+  }
 });
 
 /* ---------- boot ---------- */

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 2,
   "meta": {
-    "version": "2026-12-09",
+    "version": "2026-12-09b",
     "verifiedAt": "2026-12-09",
-    "verifiedNote": "2026-12-09 逐条对照各地医保部门官网公开原文或公开答复核对数字与口径；安徽省文件（皖医保发〔2026〕12 号）、上海市文件（沪医保规〔2026〕4 号）已核对原文与文号。每条均可点「政策原文」自行复核，发现出入请以官方文件为准。",
+    "verifiedNote": "2026-12-09 逐条对照各地医保部门官网公开原文、公开答复或政府规章核对数字与口径；本轮新增天津、重庆、西安、苏州、青岛、郑州、长沙（湖南全省）、昆明 8 地，共 17 个地区。每条均可点「政策原文」自行复核，发现出入请以官方文件为准。",
     "scope": "职工医保 · 三级医疗机构 · 住院（在职人员、本年度首次住院）",
     "disclaimer": "本库每条地区政策均标注官方文件名称、文号（如已公开）、生效时间与核验日期，可点开原文逐项核对。为适配快速估算，做了简化：不区分门诊、退休人员、二次住院起付线减半、异地就医降比例、年龄加成、目录外项目特殊先自付等差异；分段比例按「政策范围内合规基数」近似，而部分城市文件规定的是「医疗费用金额段」。结果仅供估算，实际待遇以参保地医保部门文件与医院结算单为准。",
     "sourceLevels": {
@@ -491,6 +491,464 @@
           {
             "cap": null,
             "rate": 95
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "tianjin",
+      "name": "天津市",
+      "aliases": [
+        "天津",
+        "天津市",
+        "tianjin",
+        "tj",
+        "津"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2025 年度标准（现行）",
+      "source": {
+        "title": "天津市人力资源和社会保障局《城镇职工基本医疗保险住院待遇标准》",
+        "docNo": "",
+        "published": "",
+        "effective": "2025 年度",
+        "url": "https://rclk.hrss.tj.gov.cn/ecdomain/cjtynew/cjty_shbx2_2_1.html",
+        "level": "B",
+        "extra": [
+          {
+            "title": "天津市滨海新区中医医院《2025 年度城镇职工基本医疗保险待遇标准》（公示版，在职 12 万以下 85%、12–45 万 80%）",
+            "url": "http://www.bhxqzyyy.com/system/2026/07/22/030194879.shtml"
+          },
+          {
+            "title": "天津市发展和改革委员会《关于提升城市服务保障水平促进新市民安居乐业的若干措施》政策解读（住院起付 270–1700 元、封顶 45 万元、政策范围内报销约 85%）",
+            "url": "https://fzgg.tj.gov.cn/zwgk_47325/zcjd/202503/t20250327_6894907.html"
+          }
+        ],
+        "short": "天津市人社局城镇职工住院待遇标准"
+      },
+      "caveats": [
+        "三级医院首次住院起付 1700 元、第二次及以上 500 元；二级 1100/350 元，一级 800/270 元。",
+        "在职人员起付标准以上至 12 万元部分报 85%，12 万至 45 万元部分报 80%；年度封顶 45 万元。",
+        "退休人员同一分段为 90%、80%，本条目未单独建模退休加成，退休人员请把「退休 / 身份加成」手动改为 +5。",
+        "门诊特殊病起付 1300 元/年，与住院起付按就高原则合并计算，本工具未纳入。",
+        "网上仍大量流传旧版待遇表（统筹 15 万 / 大额 35 万、5.5 万分段），本条目按 2025 年度 12 万 / 45 万口径整理。"
+      ],
+      "policy": {
+        "deductible": 1700,
+        "prepayRate": null,
+        "ceiling": 450000,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": 120000,
+            "rate": 85
+          },
+          {
+            "cap": 450000,
+            "rate": 80
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "chongqing",
+      "name": "重庆市",
+      "aliases": [
+        "重庆",
+        "重庆市",
+        "chongqing",
+        "cq",
+        "渝"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 现行",
+      "source": {
+        "title": "重庆市医疗保障局《我市职工医保一档和二档报销比例、限额是多少？》局长信箱答复",
+        "docNo": "",
+        "published": "2024-10-14",
+        "effective": "2026 年度",
+        "url": "https://ylbzj.cq.gov.cn/hdjl_535/gkxx/lxxd/detail.html?metadataId=1011216",
+        "level": "B",
+        "extra": [
+          {
+            "title": "重庆市医疗保障局《关于市六届人大四次会议第0153号代表建议办理情况的答复函》（在职一/二/三级 90%、87%、85%，起付 200/440/880 元）",
+            "url": "https://ylbzj.cq.gov.cn/zwgk_535/fdzdgknr/qtfdxx/jyta/2026nd/202608/t20260831_16008844.html"
+          }
+        ],
+        "short": "重庆市医保局待遇答复"
+      },
+      "caveats": [
+        "三级医院起付 880 元、在职报销 85%、退休统一 95%；二级 440 元 87%，一级 200 元 90%。",
+        "一年内多次住院，起付标准每次在上次基础上降低 10%，三级不低于 620 元、二级不低于 260 元、一级不低于 100 元。",
+        "基本医保年报销限额 4.7 万元；超过后由职工大额医疗互助保险按 100% 报销，年限额 50 万元。本工具未建模大额互助，高额费用情形下的自付会被高估。",
+        "在三级、二级中医医疗机构住院，起付线降低一个档次；使用目录内中药和中医诊疗项目，比例提高 2 个百分点。"
+      ],
+      "policy": {
+        "deductible": 880,
+        "prepayRate": null,
+        "ceiling": 47000,
+        "rateAdjust": null,
+        "retireBonus": 10,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 85
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "xian",
+      "name": "西安市",
+      "aliases": [
+        "西安",
+        "西安市",
+        "xian",
+        "xa",
+        "镐"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 现行",
+      "source": {
+        "title": "西安市医疗保障局《关于西安医保 你关心的报销比例在这里》",
+        "docNo": "",
+        "published": "",
+        "effective": "2026 年度",
+        "url": "https://ybj.xa.gov.cn/szyw/ybdt/xaybdt/641bae18f8fd1c163f6e8685.html",
+        "level": "B",
+        "extra": [
+          {
+            "title": "西安市未央区人民政府《城镇职工报销比例和范围》（起付与分段比例条文）",
+            "url": "http://www.weiyang.gov.cn/ztzl/ydjyfw/fwzn/czzgbxblhfw/1.html"
+          }
+        ],
+        "short": "西安市医保局报销比例说明"
+      },
+      "caveats": [
+        "三级医院年度首次住院起付 650 元、第二次 550 元、第三次 350 元，第四次及以上不设起付标准；三级特等为 850/800/550 元。",
+        "在职人员：起付标准以上至 1 万元报 88%，1 万至 5 万元报 91%，5 万元以上至封顶线报 95%；退休人员对应为 91%、94%、95%（非统一加成，本条目未建模）。",
+        "基本医保年度最高支付限额 40 万元；超过部分由职工大额医疗补助保险报 95%，不设封顶线。本工具未建模大额补助，极高费用情形下的自付会被高估。",
+        "乙类药品个人先行自付比例为 4%，本工具默认 10%，需要精确测算请手动改为 4。"
+      ],
+      "policy": {
+        "deductible": 650,
+        "prepayRate": 4,
+        "ceiling": 400000,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": 10000,
+            "rate": 88
+          },
+          {
+            "cap": 50000,
+            "rate": 91
+          },
+          {
+            "cap": 400000,
+            "rate": 95
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "suzhou",
+      "name": "苏州市",
+      "aliases": [
+        "苏州",
+        "苏州市",
+        "suzhou",
+        "姑苏"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 现行",
+      "source": {
+        "title": "苏州市人民政府《苏州市基本医疗保险和生育保险市级统筹基本政策和待遇标准调整方案》（职工住院待遇表）",
+        "docNo": "",
+        "published": "2022-03",
+        "effective": "2026 年度",
+        "url": "https://www.suzhou.gov.cn/szsrmzf/szfgfxwjk/202203/63f5aa5467ee499fb6e8b7b10e4acbcd.shtml",
+        "level": "A",
+        "extra": [
+          {
+            "title": "苏州工业园区社会保险基金和公积金管理中心《职工医疗保险住院待遇》",
+            "url": "https://www.sipspf.org.cn/publish/main/346/2022/20221103124911000005171/20221103124911000005171_.html"
+          }
+        ],
+        "short": "苏州市政府市级统筹待遇标准"
+      },
+      "caveats": [
+        "三级医院在职首次住院起付 800 元、退休 600 元；二级 600/400 元，一级 300/200 元。",
+        "在职：起付线至 4 万元报 90%，4 万元以上报 95%；退休人员起付线以上统一报 95%（非固定加成，本条目未建模）。",
+        "当年度第二次住院起付为首次的 50%，第三次及以上统一 100 元。",
+        "基本医保统筹基金封顶 35 万元；35 万元以上由大额医疗费用社会共济基金按 95% 支付。本工具按 35 万元封顶计算，未建模共济基金，高额费用自付会被高估。",
+        "结算年度为每年 7 月 1 日起，与自然年不同，跨年度累计需注意。"
+      ],
+      "policy": {
+        "deductible": 800,
+        "prepayRate": null,
+        "ceiling": 350000,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": 40000,
+            "rate": 90
+          },
+          {
+            "cap": 350000,
+            "rate": 95
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "qingdao",
+      "name": "青岛市",
+      "aliases": [
+        "青岛",
+        "青岛市",
+        "qingdao",
+        "qd",
+        "青"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 现行",
+      "source": {
+        "title": "青岛市医疗保障局《参保职工可享受哪些普通住院待遇?》",
+        "docNo": "",
+        "published": "2026-02-06",
+        "effective": "2026 年度",
+        "url": "http://ybj.qingdao.gov.cn/ybyw_117/ybdt_117/202602/t20260206_10505705.shtml",
+        "level": "A",
+        "extra": [
+          {
+            "title": "青岛市医疗保障局《青岛市社会医疗保险政策简表（2026）》",
+            "url": "http://ybj.qingdao.gov.cn/gg_117/202602/t20260204_10502903.shtml"
+          }
+        ],
+        "short": "青岛市医保局住院待遇问答"
+      },
+      "caveats": [
+        "三级医院首次住院起付 800 元（部分三甲为 1000 元）、第二次减半、第三次及以上不设起付；二级 500 元、一级 200 元；中医医疗机构起付降 20%。",
+        "在职：年度累计 4 万元以内报 86%，4 万元以上报 95%；退休为 93%、97%（非固定加成，本条目未建模）。",
+        "基本医保年度最高支付 20 万元；超过部分由大病保险「超限补助」报 90%、年限额 40 万元（未建模）。",
+        "已按大病保险「大额补助」建模：个人负担的政策范围内费用超 1.2 万元部分报 75%，年限额 20 万元。"
+      ],
+      "policy": {
+        "deductible": 800,
+        "prepayRate": null,
+        "ceiling": 200000,
+        "rateAdjust": null,
+        "retireBonus": null,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": 40000,
+            "rate": 86
+          },
+          {
+            "cap": 200000,
+            "rate": 95
+          }
+        ],
+        "critical": {
+          "enabled": true,
+          "deductible": 12000,
+          "rate": 75,
+          "highStart": null,
+          "highRate": null,
+          "ceiling": 200000
+        },
+        "rescue": null
+      }
+    },
+    {
+      "id": "zhengzhou",
+      "name": "郑州市",
+      "aliases": [
+        "郑州",
+        "郑州市",
+        "zhengzhou",
+        "zz",
+        "商都"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 现行",
+      "source": {
+        "title": "郑州市医疗保障局《郑州市职工医保待遇政策明白卡》（市级三级 600 元 / 在职 90%、退休 95%）",
+        "docNo": "",
+        "published": "",
+        "effective": "2026 年度",
+        "url": "https://zzrmyy.com/NewsDetail-17455.html",
+        "level": "B",
+        "extra": [
+          {
+            "title": "郑州大学第三附属医院《郑州市医保患者住院须知》（在职 88%、基本封顶 15 万、大额 90%、合计 40 万）",
+            "url": "https://www.zdsfy.net/kpzs/146929.jhtml"
+          }
+        ],
+        "short": "郑州市职工医保待遇明白卡"
+      },
+      "caveats": [
+        "郑州按医院归属分级：市级三级、省级三级非甲等起付 600 元、在职 90%；省级三级甲等起付 900 元、在职 88%。本条目取「市级三级」口径。",
+        "退休人员支付比例比在职高 5 个百分点（600/900 元档为 95%/93%）。",
+        "年度内第二次及以后住院起付标准减半。",
+        "基本医保统筹基金年度最高支付限额 15 万元；超过部分由职工大额医疗费用补充保险报 90%，年合计封顶 40 万元。本工具未建模大额补充，高额费用自付会被高估。"
+      ],
+      "policy": {
+        "deductible": 600,
+        "prepayRate": null,
+        "ceiling": 150000,
+        "rateAdjust": null,
+        "retireBonus": 5,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 90
+          }
+        ],
+        "critical": null,
+        "rescue": null
+      }
+    },
+    {
+      "id": "changsha",
+      "name": "长沙市（湖南全省统一）",
+      "aliases": [
+        "长沙",
+        "长沙市",
+        "changsha",
+        "cs",
+        "湖南",
+        "湖南省",
+        "湘"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 现行（省级统一标准）",
+      "source": {
+        "title": "湖南省人民政府办公厅《湖南省职工基本医疗保险实施办法》（湘政办发〔2022〕66 号）",
+        "docNo": "湘政办发〔2022〕66 号",
+        "published": "2022-12-21",
+        "effective": "2023-01-01",
+        "url": "https://ybj.hunan.gov.cn/ybj/first113541/firstF/f2113606/202301/t20230105_29175342.html",
+        "level": "A",
+        "extra": [
+          {
+            "title": "湖南省医疗保障局《一文读懂湖南医保：从参保到报销》（2026-06 更新，含住院与大病标准）",
+            "url": "https://ybj.hunan.gov.cn/ybj/first113541/f4113601/202606/t20260622_34009417.html"
+          }
+        ],
+        "short": "湘政办发〔2022〕66 号"
+      },
+      "caveats": [
+        "湖南全省统一标准：三级医疗机构起付 1100 元、在职报 85%、退休 87%；省部属医疗机构起付 1600 元、在职 80%。",
+        "本条目对全省各市州通用，长沙、株洲、湘潭等均执行同一标准；省部属医院另按 80% 计算。",
+        "一个年度内多次住院，第二次及以上起付标准按 50% 计算，年度累计不超过 2000 元。",
+        "基本医保住院年度最高支付限额 15 万元；超过部分进入职工大病保险：起付 1.8 万元、报 90%、年限额 50 万元（已按大病模块建模）。",
+        "异地转诊和异地急诊抢救支付比例下降 5 个百分点，未备案且非急诊降 10 个百分点。"
+      ],
+      "policy": {
+        "deductible": 1100,
+        "prepayRate": null,
+        "ceiling": 150000,
+        "rateAdjust": null,
+        "retireBonus": 2,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 85
+          }
+        ],
+        "critical": {
+          "enabled": true,
+          "deductible": 18000,
+          "rate": 90,
+          "highStart": null,
+          "highRate": null,
+          "ceiling": 500000
+        },
+        "rescue": null
+      }
+    },
+    {
+      "id": "kunming",
+      "name": "昆明市",
+      "aliases": [
+        "昆明",
+        "昆明市",
+        "kunming",
+        "km",
+        "滇"
+      ],
+      "insuranceType": "职工医保",
+      "hospitalLevel": "三级",
+      "visitType": "住院",
+      "year": "2026 现行",
+      "source": {
+        "title": "昆明市医疗保障局、昆明市财政局《昆明市医疗保障制度筹资及待遇政策实施细则（2021 年版）》（昆医保通〔2022〕8 号）",
+        "docNo": "昆医保通〔2022〕8 号",
+        "published": "2021",
+        "effective": "2026 年度",
+        "url": "https://wsjkw.km.gov.cn/c/2025-12-31/5046337.shtml",
+        "level": "A",
+        "extra": [
+          {
+            "title": "昆明市官渡区人民政府《昆明市基本医疗保险待遇简表》（三级 880 元、在职 85%、退休 89%、基本 8 万 + 大病 42 万）",
+            "url": "http://www.kmgd.gov.cn/c/2025-07-10/7029006.shtml"
+          }
+        ],
+        "short": "昆医保通〔2022〕8 号"
+      },
+      "caveats": [
+        "三级医院起付 880 元、在职报销 85%、退休 89%；二级 550 元 88%，一级及以下 200 元 91%。",
+        "70 岁以上参保人起付标准减半。",
+        "基本医保统筹基金最高支付 8 万元；超过后自动进入大额医疗费用补助，报销 90%，与基本合计封顶约 50 万元。本工具按 8 万元封顶计算，未建模大额补助，高额费用自付会被高估。",
+        "异地长期安置备案后按正常比例结算；临时外出住院前备案降 5 个百分点，出院后补备案降 10 个百分点。"
+      ],
+      "policy": {
+        "deductible": 880,
+        "prepayRate": null,
+        "ceiling": 80000,
+        "rateAdjust": null,
+        "retireBonus": 4,
+        "deductibleUplift": null,
+        "segments": [
+          {
+            "cap": null,
+            "rate": 85
           }
         ],
         "critical": null,
