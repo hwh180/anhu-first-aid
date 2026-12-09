@@ -392,12 +392,12 @@ details.fold .fold-body{padding:14px 20px 20px;border-top:1px solid var(--line2)
         <label class="switch" hidden><input type="checkbox" id="cfgProxy"><span>本地联调</span></label>
       </div>
       <div style="margin-top:10px;color:var(--muted);font-size:12px">
-        图片仅用于本次识别，不做留存；识别出的文字只在你点保存时才写入云端记录。接口地址与密钥均由服务端管理。
+        图片仅用于本次识别，不做留存；识别出的文字只在你点「保存到本机」时才写入本机记录，不会上传。接口地址与密钥均由服务端管理。
       </div>
     </div>
   </details>
 
-  <div id="cloudPanel"></div>
+  <div id="historyPanel"></div>
 
   <div class="foot">
     识别结果与报销方案由本地计算引擎按参保地政策生成，政策依据与文号在结果上方可查<br>
@@ -411,8 +411,7 @@ details.fold .fold-body{padding:14px 20px 20px;border-top:1px solid var(--line2)
 <script src="hunyuan.js"></script>
 <script src="engine.js"></script>
 <script src="policy-store.js?v=20261209d"></script>
-<script src="cloud-sdk.js"></script>
-<script src="cloud.js?v=20261210c"></script>
+<script src="history.js?v=20261210d"></script>
 <script>
 (function(){
 'use strict';
@@ -805,8 +804,15 @@ function renderPlan(){
 
   window.AppSnapshot = { get: function(){ return {
     kind:'expense', title:'急救费用识别方案',
+    region: state.region ? state.region.name : '',
     total:r.total, reimbursed:r.totalReimburse, selfPay:r.finalSelf,
-    itemCount:state.items.length, rawText:''
+    itemCount:state.items.length,
+    source: (function(){
+      var sc = state.region && state.region.source; if (!sc) return '';
+      var t = String(sc.title || sc.short || ''), dn = sc.docNo ? String(sc.docNo) : '';
+      return (dn && t.indexOf(dn) >= 0) ? t : (t + (dn ? ' · ' + dn : ''));
+    })(),
+    items: state.items.map(function(x){ return { name:x.name, type:x.type, amount:x.amount }; })
   }; } };
 }
 ['pDeductible','pPrepay','pRate','pCeiling','pAdjust'].forEach(function(id){

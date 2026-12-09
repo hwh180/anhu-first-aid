@@ -502,7 +502,7 @@ tr.is-demo td:first-child{white-space:nowrap}
     <button class="step-btn" data-pane="3"><span class="n">3</span>政策参数</button>
     <button class="step-btn" data-pane="4"><span class="n">4</span>大病与救助</button>
     <button class="step-btn" data-pane="5"><span class="n">5</span>测算口径</button>
-    <button class="step-btn" data-pane="6"><span class="n">6</span>云端记录</button>
+    <button class="step-btn" data-pane="6"><span class="n">6</span>本机记录</button>
     <span class="nav-spacer"></span>
     <button class="btn primary op-btn main-action" id="opCalc">开始测算</button>
   </div>
@@ -801,7 +801,7 @@ tr.is-demo td:first-child{white-space:nowrap}
     </div>
 
     <div class="pane" data-pane="6">
-    <div class="pane-meta">分区 06 / 06 · 查看按钮规则与云端测算记录</div>
+    <div class="pane-meta">分区 06 / 06 · 按钮规则与本机记录</div>
     <details class="adv" style="margin:0 0 18px">
       <summary>按钮说明：名称 / 位置 / 默认状态 / 禁用条件 / 点击反馈</summary>
       <div class="adv-body">
@@ -810,7 +810,7 @@ tr.is-demo td:first-child{white-space:nowrap}
             <thead><tr><th>按钮</th><th>位置</th><th>默认状态</th><th>禁用条件</th><th>点击反馈与校验</th></tr></thead>
             <tbody>
               <tr><td>开始测算</td><td>分区导航条最右侧（蓝色主按钮）</td><td>费用明细非空时可用</td><td>费用明细为空 / 测算进行中</td><td>测算前与测算中结果区始终隐藏；按当前参数计算并校验有效性；通过后弹出「个人预计支出」弹窗，失败或总额为 0 时不弹窗并给出提示</td></tr>
-              <tr><td>保存到云端</td><td>左侧「结果处理」卡片</td><td>本次有效结果生成且云数据库就绪后可用</td><td>未确认结果 / 结果已作废 / 云服务未就绪</td><td>仅保存本次弹窗所展示的结果快照并读回，提示记录编号；失败提示具体原因</td></tr>
+              <tr><td>保存到本机记录</td><td>左侧「结果处理」卡片 / 分区 6 面板</td><td>本次有效结果生成后可用</td><td>未确认结果 / 结果已作废</td><td>把本次结果连同费用明细与政策依据写入本机浏览器存储，提示已保存；不写入则任何数据都不离开页面</td></tr>
               <tr><td>查看结果与明细</td><td>右侧结果卡指标区下方</td><td>本次有效结果生成后可用</td><td>无测算结果 / 结果已作废</td><td>定位到结果区并展开「逐步计算过程」</td></tr>
               <tr><td>导出明细</td><td>左侧「结果处理」卡片</td><td>本次有效结果生成后可用</td><td>无测算结果 / 结果已作废</td><td>下载与本次结果一致的 CSV，提示已导出</td></tr>
               <tr><td>重置测算</td><td>顶部工具条右侧</td><td>始终可用</td><td>无</td><td>二次确认后恢复初始参数与空明细，刷新后提示「已重置」</td></tr>
@@ -821,14 +821,14 @@ tr.is-demo td:first-child{white-space:nowrap}
         <div class="hint">工具内部按「顶部工具条 → 分区导航 → 单个内容分区 → 结果区」分层，按钮分散在工具条、导航条、结果卡与「结果处理」卡片四处。「个人预计支出」采用延迟展示：测算开始前与测算过程中结果区隐藏且不占位，仅当点击「开始测算」并生成有效结果后才以弹窗呈现最终金额与明细；测算失败、结果未生成，或费用明细 / 政策参数发生变化导致结果作废时，弹窗自动关闭并清空内容，不残留过期数据。计算规则与数据结构保持不变。</div>
       </div>
     </details>
-    <div id="cloudPanel"></div>
+    <div id="historyPanel"></div>
     </div>
 
     <div class="card ops-card">
       <div class="card-h"><h2>结果处理</h2></div>
       <p class="card-desc" style="margin-left:0">基于右侧当前测算结果保存与导出，与费用录入分区分开排布。</p>
       <div class="btn-row">
-        <button class="btn op-btn" id="opSave">保存到云端</button>
+        <button class="btn op-btn" id="opSave">保存到本机记录</button>
         <button class="btn op-btn" id="opExport">导出明细</button>
       </div>
     </div>
@@ -910,7 +910,7 @@ tr.is-demo td:first-child{white-space:nowrap}
 </div>
 
 <div class="footer">
-  急救医疗费用与医保报销测算工具 · 测算在浏览器本地完成，填入的费用与参数默认不上传；只有你在「云端记录」点保存时，才会把参保地、金额与比例写入云端供你自己回看<br>
+  急救医疗费用与医保报销测算工具 · 测算与记录都在浏览器本地完成，不发起任何上传；记录只存在这台设备上，换设备或清理浏览器数据后不可见<br>
   相关工具：<a href="scan.html">急救费用拍照识别与报销方案</a> · 图片识别功能会将所选图片发送至混元接口 · <a href="index.html">返回导航首页</a><br>
   政策依据参考：国家医保局 财政部《关于进一步做好基本医疗保险跨省异地就医直接结算工作的通知》（医保发〔2022〕22号）及公开政策解读；各地具体待遇以参保地医保部门发布为准
 </div>
@@ -969,6 +969,7 @@ tr.is-demo td:first-child{white-space:nowrap}
 <script src="engine.js"></script>
 <script src="policy-store.js?v=20261209d"></script>
 <script src="policy-health.js?v=20261210a"></script>
+<script src="history.js?v=20261210d"></script>
 
 <!-- ==================== UI ==================== -->
 <script>
@@ -1373,16 +1374,26 @@ function isValidResult(r){
 function recalc(){
   lastResult = E.calculate({items:state.items, policy:policyForEngine()});
   renderResult(lastResult);
-  // 供云端记录面板读取；未确认或已作废的结果一律不提供快照，避免保存过期数据
+  // 供本机记录面板读取；未确认或已作废的结果一律不提供快照，避免保存过期数据
   window.AppSnapshot = { get: function(){
     if (calcPhase !== 'done' || !confirmedResult) return null;
     var r = confirmedResult;
     return {
       kind: 'calc',
+      region: REGION_SEL ? REGION_SEL.name : (state.insuredCity || ''),
       scenario: $('#scenario').selectedOptions[0].text,
       insuredType: $('#insType').selectedOptions[0].text,
+      visitType: $('#visitType').selectedOptions[0].text,
+      hospital: $('#hospitalLevel').selectedOptions[0].text,
       total: r.total, compliant: r.compliant, reimbursed: r.totalReimburse,
-      selfPay: r.finalSelf, rate: r.rate, note: state.insuredCity || ''
+      selfPay: r.finalSelf, rate: r.rate,
+      basic: r.basic, critical: r.critical, rescue: r.rescue,
+      source: (function(){
+        var sc = REGION_SEL && REGION_SEL.source; if (!sc) return '';
+        var t = String(sc.title || sc.short || ''), dn = sc.docNo ? String(sc.docNo) : '';
+        return (dn && t.indexOf(dn) >= 0) ? t : (t + (dn ? ' · ' + dn : ''));
+      })(),
+      items: r.rows.map(function(x){ return { name:x.name, type:x.type, amount:E.round2(x.amount), compliant:E.round2(x.compliant) }; })
     };
   }};
   // 任何输入 / 参数变化都会使已确认结果作废；显式测算用 suppressInvalidate 跳过
@@ -1409,15 +1420,15 @@ function updateActionButtons(){
   // 只有「用户触发且完成、结果有效」的本次测算才算 ready，自动重算不算
   var ready = !!(calcPhase === 'done' && confirmedResult && confirmedResult.total > 0);
   var running = (calcPhase === 'running');
-  var cloudOk = !!(window.AppCloud && window.AppCloud.ready);
+  var storeOk = !!(window.AppHistory && window.AppHistory.ready);
   var hasItems = !!(state.items && state.items.length);
   $('#opCalc').disabled = !hasItems || running;
-  $('#opSave').disabled = !ready || !cloudOk;
+  $('#opSave').disabled = !ready || !storeOk;
   $('#opView').disabled = !ready;
   $('#opExport').disabled = !ready;
   $('#opReset').disabled = false;
   $('#opBack').disabled = false;
-  $('#opSave').title = cloudOk ? (ready ? '保存本次测算结果到云数据库' : '请先完成一次有效测算') : '云数据库未就绪，暂不可保存';
+  $('#opSave').title = !storeOk ? '当前浏览器不允许本地存储，无法保存记录' : (ready ? '把本次结果与明细存到本机浏览器' : '请先完成一次有效测算');
   $('#opCalc').title = running ? '正在测算…' : hasItems ? '按当前明细与政策参数重新测算' : '请先录入费用明细';
   $('#opView').title = ready ? '定位结果区并展开逐步计算过程' : '请先完成一次有效测算';
   $('#opExport').title = ready ? '下载本次测算明细 CSV' : '请先完成一次有效测算';
@@ -1472,21 +1483,17 @@ $('#opCalc').addEventListener('click', function(){
   }, 120);
 });
 $('#opSave').addEventListener('click', function(){
-  if (!window.AppCloud || !window.AppCloud.ready){ feedback('云数据库未就绪，暂不可保存。', true); return; }
+  if (!window.AppHistory || !window.AppHistory.ready){ feedback('当前浏览器不允许本地存储（可能处于无痕模式），记录无法保存。', true); return; }
   if (calcPhase !== 'done' || !confirmedResult || confirmedResult.total <= 0 || !window.AppSnapshot){ feedback('暂无可保存的测算结果，请先测算。', true); return; }
-  var btn = this;
-  btn.disabled = true;
-  feedback('正在保存本次测算结果…', false);
-  Promise.resolve()
-    .then(function(){ return window.AppCloud.save(window.AppSnapshot.get()); })
-    .then(function(row){
-      feedback('已保存到云端（记录 #' + (row && row.id != null ? row.id : '—') + '），可在「云端记录」中查看。', false);
-      var refresh = $('#wbcRefresh'); if (refresh) refresh.click();
-    })
-    .catch(function(e){
-      feedback('保存失败：' + (e && e.message ? e.message : e), true);
-    })
-    .then(function(){ updateActionButtons(); });
+  var snap = window.AppSnapshot.get();
+  if (!snap){ feedback('暂无可保存的测算结果，请先测算。', true); return; }
+  try {
+    window.AppHistory.save(snap);
+    feedback('已存到本机记录（含费用明细与政策依据），可在「本机记录」分区展开查看。', false);
+    document.dispatchEvent(new Event('app-history-saved'));
+  } catch (e) {
+    feedback('保存失败：' + (e && e.message ? e.message : e), true);
+  }
 });
 $('#opView').addEventListener('click', function(){
   if (calcPhase !== 'done' || !confirmedResult || confirmedResult.total <= 0){ feedback('暂无测算结果，请先测算。', true); return; }
@@ -1526,17 +1533,10 @@ try {
   if (flash){ sessionStorage.removeItem('wb_calc_flash'); feedback(flash, false); }
 } catch(e){}
 
-// 云数据库脚本在本段之后加载，就绪后补一次按钮状态刷新
-function syncCloudButton(){ updateActionButtons(); }
-document.addEventListener('DOMContentLoaded', syncCloudButton);
-window.addEventListener('load', syncCloudButton);
-if (!window.AppCloud){
-  var cloudTries = 0;
-  var cloudTimer = setInterval(function(){
-    cloudTries++;
-    if (window.AppCloud || cloudTries > 20){ clearInterval(cloudTimer); syncCloudButton(); }
-  }, 200);
-}
+// 本机记录脚本在本段之后加载，就绪后补一次按钮状态刷新
+function syncStoreButton(){ updateActionButtons(); }
+document.addEventListener('DOMContentLoaded', syncStoreButton);
+window.addEventListener('load', syncStoreButton);
 
 /* ---------- 按总额测算：总费用 + 甲乙丙结构 → 三行明细并直接出结果 ---------- */
 function qaPcts(){
@@ -2030,7 +2030,7 @@ function piLoadRegions(){
       return r.json();
     }).then(function(j){
       var d = piNormalize(j);
-      if (!d) throw new Error('云端暂无配置');
+      if (!d) throw new Error('解析服务暂无配置');
       return d;
     });
   }).then(function(bundle){
@@ -2751,8 +2751,6 @@ try {
 recalc();
 })();
 </script>
-<script src="cloud-sdk.js"></script>
-<script src="cloud.js?v=20261210c"></script>
 <div id="site-footer"></div>
 <script src="../js/site.js?v=20261209a"></script>
 
