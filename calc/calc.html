@@ -216,17 +216,12 @@ details.proc[open] summary::before{transform:rotate(90deg)}
 .pane-meta{display:flex;align-items:center;gap:9px;margin:0 2px 14px;font-size:11.5px;
   font-weight:600;color:var(--muted);letter-spacing:.3px}
 .pane-meta::before{content:"";width:16px;height:2px;border-radius:2px;background:var(--brand)}
-.ops-card{margin-top:22px}
-.ops-card .btn-row{margin-top:0;gap:12px}
-.ops-card .btn{min-width:140px;text-align:center}
 .result-quick{margin:0 0 18px}
 .result-quick .btn{width:100%;padding:9px 12px}
 
 /* ---------- 延迟展示：测算结果区与「个人预计支出」弹窗 ---------- */
 /* 测算开始前 / 测算过程中：结果区整体隐藏且不占位，连右侧列宽都不预留 */
 .layout.no-result{grid-template-columns:minmax(0,1fr)}
-/* 还没有结果时，保存与导出无从谈起：整卡隐藏，不留灰按钮占地 */
-.layout.no-result .ops-card{display:none}
 .result-col[hidden],.modal-mask[hidden]{display:none!important}
 body.modal-open{overflow:hidden}
 .modal-mask{position:fixed;inset:0;z-index:90;background:rgba(59,47,38,.46);display:flex;align-items:center;justify-content:center;padding:18px}
@@ -289,7 +284,7 @@ body.modal-open{overflow:hidden}
   .donut{width:96px;height:96px}
   .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
   .metric .k{white-space:normal;line-height:1.35}
-  /* 窄屏步骤条改 3 列网格：6 个分区两行排完，重置与开始测算并排一行 */
+  /* 窄屏步骤条改 3 列网格：3 个分区排一行，重置与开始测算并排一行 */
   .step-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px}
   .step-nav .nav-label,.step-nav .nav-spacer{display:none}
   .step-btn{min-height:36px;padding:7px 6px;justify-content:center;font-size:12px;gap:5px}
@@ -472,10 +467,7 @@ tr.is-demo td:first-child{white-space:nowrap}
     <span class="nav-label">内容分区</span>
     <button class="step-btn active" data-pane="1"><span class="n">1</span>参保与就医</button>
     <button class="step-btn" data-pane="2"><span class="n">2</span>费用明细</button>
-    <button class="step-btn" data-pane="3"><span class="n">3</span>政策参数</button>
-    <button class="step-btn" data-pane="4"><span class="n">4</span>大病与救助</button>
-    <button class="step-btn" data-pane="5"><span class="n">5</span>测算口径</button>
-    <button class="step-btn" data-pane="6"><span class="n">6</span>本机记录</button>
+    <button class="step-btn" data-pane="3"><span class="n">3</span>记录与导出</button>
     <span class="nav-spacer"></span>
     <button class="nav-btn ghost op-btn" id="opReset">重置</button>
     <button class="btn primary op-btn main-action" id="opCalc">开始测算</button>
@@ -487,7 +479,7 @@ tr.is-demo td:first-child{white-space:nowrap}
   <div class="form-col">
 
     <div class="pane active" data-pane="1">
-    <div class="pane-meta">分区 01 / 06 · 先定参保地与就医情形，再去分区 2 录费用明细</div>
+    <div class="pane-meta">分区 01 / 03 · 先定参保地与就医情形，再去分区 2 录费用明细</div>
 
     <div class="card">
       <div class="card-h"><span class="step">1</span><h2>参保与就医情形</h2></div>
@@ -552,7 +544,7 @@ tr.is-demo td:first-child{white-space:nowrap}
     </div>
 
     <div class="pane" data-pane="2">
-    <div class="pane-meta">分区 02 / 06 · 逐项录入费用并选择甲 / 乙 / 丙类归属</div>
+    <div class="pane-meta">分区 02 / 03 · 逐项录入费用并选择甲 / 乙 / 丙类归属</div>
     <div class="card">
       <div class="card-h"><span class="step">2</span><h2>急救费用明细</h2></div>
       <p class="card-desc">按费用清单逐项填写并归类。甲类全额计入报销基数；乙类先自付一部分后计入；丙类全自费。</p>
@@ -577,190 +569,10 @@ tr.is-demo td:first-child{white-space:nowrap}
     </div>
 
     <div class="pane" data-pane="3">
-    <div class="pane-meta">分区 03 / 06 · 按参保地政策填写起付线、比例与分段</div>
-
-    <!-- ===== 新增：导入当地医保政策 ===== -->
-    <div class="card" id="piCard">
-      <div class="card-h"><span class="step">导</span><h2>导入当地医保政策</h2></div>
-      <p class="card-desc">选好参保地就<b>直接带入</b>该地全部已收录参数，不用逐项填写；库内没有的参数会明确列出并保留当前值。AI 解析与 JSON 导入仍会先给出预览，供你逐项核对。</p>
-      <div class="auto-strip" data-role="auto-strip" hidden></div>
-
-      <div class="pi-tabs">
-        <button type="button" class="pi-tab active" data-pi-tab="region">按地区导入</button>
-        <button type="button" class="pi-tab" data-pi-tab="ai">AI 解析政策文件</button>
-        <button type="button" class="pi-tab" data-pi-tab="json">JSON 模板导入</button>
-      </div>
-
-      <div class="pi-panel active" data-pi-panel="region">
-        <div class="pi-scope" id="piRegionScope">正在加载地区政策库…</div>
-        <div class="pi-region-search">
-          <input type="text" id="piRegionInput" placeholder="输入参保地，如 深圳 / 广州 / Shenzhen…">
-          <button type="button" class="btn primary" id="piRegionSearch">搜索</button>
-          <button type="button" class="btn" id="piRegionAll">全部地区</button>
-        </div>
-        <div id="piRegionList" class="pi-region-list"></div>
-        <div class="hint">地区库按各地公开文件整理「职工医保 · 三级医院 · 住院 · 在职」口径，起付线、分段比例与封顶线均标注文件名称与文号，可点原文核对。点「带入这些参数」即直接填入下方表单；若你在二级医院、基层或门诊就医，抬头会有口径不匹配提醒。未收录的城市请用 AI 解析或 JSON 模板导入。</div>
-      </div>
-
-      <div class="pi-panel" data-pi-panel="ai">
-        <div class="pi-file">
-          <input type="file" id="piFile" accept="image/*,.txt,.md,.pdf,.json">
-          <label for="piFile" class="btn">选择政策文件</label>
-          <span id="piFileName">未选择文件</span>
-        </div>
-        <textarea id="piText" placeholder="或直接粘贴当地医保政策原文（例如：起付线 800 元，起付线以上报销 85%，年度最高支付限额 30 万元…）"></textarea>
-        <div class="btn-row">
-          <button type="button" class="btn primary" id="piParse">用 AI 提取参数</button>
-          <button type="button" class="btn" id="piClearText">清空</button>
-        </div>
-        <div class="hint">支持政策截图 / 照片（PNG、JPG）、TXT、MD、PDF（提取文字）。政策文字会发送至本工具配置的服务端 AI 接口解析，请勿粘贴含个人身份信息的内容。PDF 若为扫描件，请改为上传页面截图。</div>
-      </div>
-
-      <div class="pi-panel" data-pi-panel="json">
-        <div class="pi-file">
-          <input type="file" id="piJsonFile" accept=".json,application/json">
-          <label for="piJsonFile" class="btn">选择 .json 文件</label>
-          <span id="piJsonName">未选择文件</span>
-        </div>
-        <textarea id="piJson" placeholder="或粘贴政策参数 JSON…"></textarea>
-        <div class="btn-row">
-          <button type="button" class="btn primary" id="piCheckJson">校验并预览</button>
-          <button type="button" class="btn" id="piDownloadTpl">下载空白模板</button>
-          <button type="button" class="btn" id="piLoadExample">载入格式样例</button>
-        </div>
-        <div class="hint">模板只定义字段结构，不含政策数值；载入的格式样例仅说明各字段怎么填，确认前请替换为当地文件的真实数值。这条路径不调用 AI，结果完全确定。</div>
-      </div>
-
-      <div id="piStatus" class="pi-status" style="display:none"></div>
-
-      <div id="piPreview" style="display:none">
-        <div class="sect-title">参数预览 · 请逐项核对</div>
-        <div id="piMeta" class="pi-meta"></div>
-        <div id="piWarn" class="inline-note warn" style="display:none"></div>
-        <div class="tbl-scroll">
-          <table class="tbl-seg">
-            <thead><tr><th style="width:190px">参数</th><th style="width:230px">导入值（可修改）</th><th>原文依据 / 说明</th></tr></thead>
-            <tbody id="piRows"></tbody>
-          </table>
-        </div>
-        <div id="piMissing" class="hint"></div>
-        <div class="btn-row">
-          <button type="button" class="btn primary" id="piApply">应用到当前测算</button>
-          <button type="button" class="btn" id="piCancel">取消</button>
-        </div>
-        <div class="hint">仅上表列出的参数会被覆盖；政策中未提及的参数保持当前值不变。实际待遇以参保地医保局文件与医院结算单为准。</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-h"><span class="step">3</span><h2>基本医保政策参数</h2></div>
-      <p class="card-desc">请按<b>参保地</b>对应医院等级、对应待遇（住院 / 门诊）的标准填写。跨省异地就医执行「就医地目录、参保地政策」。</p>
-      <div class="grid3">
-        <div class="field"><label class="lab">起付线 <span class="unit">元</span></label><input type="number" min="0" step="any" data-path="deductible"></div>
-        <div class="field"><label class="lab">乙类先自付比例 <span class="unit">%</span></label><input type="number" min="0" max="100" step="any" data-path="prepayRate"></div>
-        <div class="field"><label class="lab">年度最高支付限额 <span class="unit">元</span></label><input type="number" min="0" step="any" data-path="ceiling" placeholder="留空＝不限"></div>
-        <div class="field"><label class="lab">比例调整 <span class="unit">百分点，负数为下调</span></label><input type="number" step="any" data-path="rateAdjust"></div>
-        <div class="field"><label class="lab">退休 / 身份加成 <span class="unit">百分点</span></label><input type="number" step="any" data-path="retireBonus"></div>
-        <div class="field"><label class="lab">起付线上浮 <span class="unit">%（异地未备案时）</span></label><input type="number" min="0" step="any" data-path="deductibleUplift"></div>
-      </div>
-
-      <div class="sect-title">起付线以上费用 · 分段报销比例<span class="pf-badge" id="segBadge" style="display:none"></span></div>
-      <div class="tbl-scroll">
-        <table class="tbl-seg">
-          <thead><tr><th>段上限（累计可报基数，元）</th><th class="num" style="width:130px">报销比例 %</th><th style="width:36px"></th></tr></thead>
-          <tbody id="segBody"></tbody>
-        </table>
-      </div>
-      <div class="btn-row"><button class="btn" id="addSeg">+ 添加分段</button></div>
-      <div class="hint">最后一行的段上限留空表示「以上全部」，系统会自动补齐。若只填一行有限上限，超出部分按该行比例继续计算。分段比例会自动叠加右侧的「比例调整」与「身份加成」。</div>
-
-      <details class="adv">
-        <summary>进阶：本年度累计情况与参数预设</summary>
-        <div class="adv-body">
-          <div class="grid3" style="margin-top:10px">
-            <div class="field"><label class="lab">本年已累计计入起付线的合规费用</label><input type="number" min="0" step="any" data-path="usedDeductible"></div>
-            <div class="field"><label class="lab">本年基本医保已报销</label><input type="number" min="0" step="any" data-path="usedBasicReimburse"></div>
-            <div class="field"><label class="lab">本年大病保险已报销</label><input type="number" min="0" step="any" data-path="critical.used"></div>
-          </div>
-          <div class="btn-row">
-            <button class="btn" data-preset="emp">职工医保 · 参考参数</button>
-            <button class="btn" data-preset="resident">居民医保 · 参考参数</button>
-            <button class="btn" data-preset="simple">单档比例 · 参考参数</button>
-          </div>
-          <div class="hint">预设为该类医保常见口径的起点值，加载后会覆盖本区与大病保险参数；请按参保地文件核对后再测算。</div>
-        </div>
-      </details>
-    </div>
-    </div>
-
-    <div class="pane" data-pane="4">
-    <div class="pane-meta">分区 04 / 06 · 叠加二次报销与医疗救助</div>
-    <div class="card">
-      <div class="card-h"><span class="step">4</span><h2>大病保险与医疗救助</h2></div>
-      <p class="card-desc">对「经基本医保报销后个人负担的政策范围内费用」再次保障，各地名称与口径不一（大额补助、二次报销、职工大额等）。</p>
-
-      <div class="switch-wrap">
-        <label class="switch"><input type="checkbox" data-path="critical.enabled"><span>启用大病保险 / 大额补助</span></label>
-        <span class="tag B" id="critState">未启用</span><span class="pf-badge" id="critBadge" style="display:none"></span>
-      </div>
-      <div class="grid3" id="critFields">
-        <div class="field"><label class="lab">大病起付线 <span class="unit">元</span></label><input type="number" min="0" step="any" data-path="critical.deductible"></div>
-        <div class="field"><label class="lab">基础段比例 <span class="unit">%</span></label><input type="number" min="0" max="100" step="any" data-path="critical.rate"></div>
-        <div class="field"><label class="lab">高额段起点 <span class="unit">元，留空＝不分档</span></label><input type="number" min="0" step="any" data-path="critical.highStart" placeholder="留空"></div>
-        <div class="field"><label class="lab">高额段比例 <span class="unit">%</span></label><input type="number" min="0" max="100" step="any" data-path="critical.highRate" placeholder="留空＝同基础段"></div>
-        <div class="field"><label class="lab">年度支付限额 <span class="unit">元</span></label><input type="number" min="0" step="any" data-path="critical.ceiling" placeholder="留空＝不限"></div>
-      </div>
-
-      <div class="sect-title">医疗救助</div>
-      <div class="switch-wrap">
-        <label class="switch"><input type="checkbox" data-path="rescue.enabled"><span>启用医疗救助（特困 / 低保 / 返贫致贫等）</span></label>
-        <span class="tag B" id="rescueState">未启用</span><span class="pf-badge" id="rescueBadge" style="display:none"></span>
-      </div>
-      <div class="grid3" id="rescueFields">
-        <div class="field"><label class="lab">救助比例 <span class="unit">%</span></label><input type="number" min="0" max="100" step="any" data-path="rescue.rate"></div>
-        <div class="field"><label class="lab">年度救助限额 <span class="unit">元</span></label><input type="number" min="0" step="any" data-path="rescue.ceiling" placeholder="留空＝不限"></div>
-        <div class="field"><label class="lab">本年已获救助 <span class="unit">元</span></label><input type="number" min="0" step="any" data-path="rescue.used"></div>
-      </div>
-    </div>
-    </div>
-
-    <div class="pane" data-pane="5">
-    <div class="pane-meta">分区 05 / 06 · 钱是怎么算出来的</div>
-    <div class="card">
-      <div class="card-h"><span class="step">5</span><h2>测算口径与政策要点</h2></div>
-      <p class="card-desc">了解公式，才能改对参数。</p>
-      <ul class="policy-list">
-        <li><b>报销基数</b> = 甲类费用 × 100% + 乙类费用 ×（1 − 先自付比例）− 剩余起付线。丙类（目录外）费用全额自费，不参与任何报销。</li>
-        <li><b>基本医保报销</b> = 报销基数按分段比例逐段计算之和，再受「年度最高支付限额 − 本年已报销」约束；退休人员等身份加成、异地降比例均作用于分段比例。</li>
-        <li><b>大病保险基数</b> = 政策范围内费用 − 基本医保报销额（即个人负担的合规费用，含起付线、比例自付、超封顶部分），超过大病起付线的部分按比例再次报销。</li>
-        <li><b>医疗救助</b> = 经基本医保、大病保险报销后剩余的政策范围内个人负担 × 救助比例，受年度限额约束。</li>
-      </ul>
-      <details class="adv" style="margin-top:14px;border:1px solid var(--line2);border-radius:11px;background:#fffdf8">
-        <summary>异地就医、不予支付与门诊住院的差别（4 条）</summary>
-        <div class="adv-body">
-          <ul class="policy-list">
-        <li><b>跨省异地就医</b>：执行「就医地目录、参保地政策、就医地管理」。依据医保发〔2022〕22号，异地急诊抢救人员<b>视同已备案</b>，无需额外提交备案材料；异地转诊与急诊抢救支付比例降幅原则上不超过 10 个百分点，非急诊且未转诊的其他临时外出就医降幅原则上不超过 20 个百分点，具体以参保地政策为准。</li>
-        <li><b>来不及备案</b>：可在出院结算前补办异地就医备案直接结算；已自费结算出院的，可补办备案后按参保地规定申请手工报销。</li>
-        <li><b>急救常见不支付情形</b>：应由工伤保险基金支付、应由第三人负担（交通事故、伤害等）、应由公共卫生负担、境外就医、体育健身与养生保健、健康体检等，医保基金不予支付；120 救护车费、特需病房、超标准服务设施、部分血液制品与进口耗材多数地区需自费。</li>
-        <li><b>门诊与住院</b>：急诊门诊、急诊留观、住院的起付线、比例、封顶线常不相同；部分地区急诊留观费用可并入本次住院费用结算。若一次急救同时产生多类待遇，建议分开测算。</li>
-          </ul>
-        </div>
-      </details>
-    </div>
-    </div>
-
-    <div class="pane" data-pane="6">
-    <div class="pane-meta">分区 06 / 06 · 存过的测算都在这里，只在这台设备上</div>
+    <div class="pane-meta">分区 03 / 03 · 存过的测算与导出，只在这台设备上</div>
     <div id="historyPanel"></div>
     </div>
 
-    <div class="card ops-card">
-      <div class="card-h"><h2>结果处理</h2></div>
-      <div class="btn-row">
-        <button class="btn op-btn" id="opSave">保存到本机记录</button>
-        <button class="btn op-btn" id="opExport">导出明细</button>
-      </div>
-    </div>
   </div>
 
   <!-- ============ RIGHT : RESULT（测算完成前整体隐藏，不占位） ============ -->
@@ -831,8 +643,20 @@ tr.is-demo td:first-child{white-space:nowrap}
         <button class="btn" id="resetBtn">重置全部</button>
       </div>
 
+<details class="adv" style="margin-top:14px">
+        <summary>异地就医、不予支付与门诊住院的差别（4 条）</summary>
+        <div class="adv-body">
+          <ul class="policy-list">
+        <li><b>跨省异地就医</b>：执行「就医地目录、参保地政策、就医地管理」。依据医保发〔2022〕22号，异地急诊抢救人员<b>视同已备案</b>，无需额外提交备案材料；异地转诊与急诊抢救支付比例降幅原则上不超过 10 个百分点，非急诊且未转诊的其他临时外出就医降幅原则上不超过 20 个百分点，具体以参保地政策为准。</li>
+        <li><b>来不及备案</b>：可在出院结算前补办异地就医备案直接结算；已自费结算出院的，可补办备案后按参保地规定申请手工报销。</li>
+        <li><b>急救常见不支付情形</b>：应由工伤保险基金支付、应由第三人负担（交通事故、伤害等）、应由公共卫生负担、境外就医、体育健身与养生保健、健康体检等，医保基金不予支付；120 救护车费、特需病房、超标准服务设施、部分血液制品与进口耗材多数地区需自费。</li>
+        <li><b>门诊与住院</b>：急诊门诊、急诊留观、住院的起付线、比例、封顶线常不相同；部分地区急诊留观费用可并入本次住院费用结算。若一次急救同时产生多类待遇，建议分开测算。</li>
+          </ul>
+        </div>
+      </details>
+
       <div class="disclaimer">
-        <b>口径边界</b>：本次测算未叠加医保个人账户支付、公务员补助 / 企业补充医保、商业保险、DRG/DIP 结算差异、单项限额支付、医院等级间的比例差异、异地手工报销审核扣减、起付线按次或按年累计的地方差异；属于上述情形的，可在对应分区调整参数后重算。<b>最终金额以医院结算单为准。</b>
+        <b>口径边界</b>：本次测算未叠加医保个人账户支付、公务员补助 / 企业补充医保、商业保险、DRG/DIP 结算差异、单项限额支付、医院等级间的比例差异、异地手工报销审核扣减、起付线按次或按年累计的地方差异；属于上述情形的，本工具不代为估算。<b>最终金额以医院结算单为准。</b>
       </div>
     </div>
   </aside>
@@ -1030,7 +854,9 @@ function dropDemoMark(tr){
 }
 
 function renderSegments(){
-  $('#segBody').innerHTML = state.segments.map(function(s,i){
+  var segHost = $('#segBody');
+  if (!segHost) return;            // 分段编辑器已从界面移除：参数只由地区库带入
+  segHost.innerHTML = state.segments.map(function(s,i){
     return '<tr data-i="'+i+'">'+
       '<td><input type="number" min="0" step="any" data-f="cap" value="'+esc(s.cap)+'" placeholder="留空＝以上全部"></td>'+
       '<td><input type="number" min="0" max="100" step="any" data-f="rate" value="'+esc(s.rate)+'"></td>'+
@@ -1141,10 +967,8 @@ function renderResult(r){
   renderTips(r);
   var rr = $('#reconRow'); if (rr) rr.innerHTML = reconHtml(r);
   var sr = $('#srcRow'); if (sr) sr.innerHTML = srcLineHtml();
-  $('#critState').textContent = state.critical.enabled?'已启用':'未启用';
-  $('#critState').className = 'tag '+(state.critical.enabled?'A':'B');
-  $('#rescueState').textContent = state.rescue.enabled?'已启用':'未启用';
-  $('#rescueState').className = 'tag '+(state.rescue.enabled?'A':'B');
+  var cs = $('#critState'); if (cs){ cs.textContent = state.critical.enabled?'已启用':'未启用'; cs.className = 'tag '+(state.critical.enabled?'A':'B'); }
+  var rs = $('#rescueState'); if (rs){ rs.textContent = state.rescue.enabled?'已启用':'未启用'; rs.className = 'tag '+(state.rescue.enabled?'A':'B'); }
   toggleFields();
 }
 function clampRatio(x){ return Math.min(1,Math.max(0,x)); }
@@ -1193,7 +1017,7 @@ function renderTips(r){
   /* 库里没有该地大病保险参数时必须说出来：否则「大病 ¥0.00」会被读成「当地没有大病保险」，
      而实际是高额费用时自付被高估。 */
   if (REGION_SEL && !state.critical.enabled && !(REGION_SEL.policy && REGION_SEL.policy.critical)){
-    t.push(['warn','!','政策库没有收录 ' + REGION_SEL.name + ' 的大病保险 / 大额补助参数，这次没算这部分报销；花费较高时个人自付会偏高。到「大病与救助」手动填写后可重算。']);
+    t.push(['warn','!','政策库没有收录 ' + REGION_SEL.name + ' 的大病保险 / 大额补助参数，这次没算这部分报销；花费较高时个人自付会偏高，这一项需要的话请按当地文件另行估算。']);
   }
   if (r.flags.notInsured) t.push(['warn','!','当前选择「未参保 / 全部自费」，所有费用由个人承担。若为突发急救后补参保或可追溯待遇，请另行核对参保地政策。']);
   if (!r.flags.notInsured && r.flags.noCoverage) t.push(['warn','!','本次测算未产生医保报销：可能是政策范围内费用未超过起付线，或年度支付额度已用尽。']);
@@ -1351,14 +1175,10 @@ function updateActionButtons(){
   var storeOk = !!(window.AppHistory && window.AppHistory.ready);
   var hasItems = !!(state.items && state.items.length);
   $('#opCalc').disabled = running;   // 没有明细时不禁用：点一下要能给出提示并把人送到分区 2，灰着没人知道为什么
-  $('#opSave').disabled = !ready || !storeOk;
   $('#opView').disabled = !ready;
-  $('#opExport').disabled = !ready;
   $('#opReset').disabled = false;
-  $('#opSave').title = !storeOk ? '当前浏览器不允许本地存储，无法保存记录' : (ready ? '把本次结果与明细存到本机浏览器' : '请先完成一次有效测算');
   $('#opCalc').title = running ? '正在测算…' : hasItems ? '按当前明细与政策参数重新测算' : '还没有费用明细，点一下会带你到明细录入';
   $('#opView').title = ready ? '定位结果区并展开逐步计算过程' : '请先完成一次有效测算';
-  $('#opExport').title = ready ? '下载本次测算明细 CSV' : '请先完成一次有效测算';
   var c = $('#opCalc'); if (c) c.textContent = running ? '测算中…' : '开始测算';
 }
 $('#p1ToItems').addEventListener('click', function(){ showPane(2); });
@@ -1410,30 +1230,12 @@ $('#opCalc').addEventListener('click', function(){
     var fb = $('#opFeedback'); if (fb) fb.style.display = 'none';   // 弹窗即结果，撤掉「正在测算」那条
   }, 120);
 });
-$('#opSave').addEventListener('click', function(){
-  if (!window.AppHistory || !window.AppHistory.ready){ feedback('当前浏览器不允许本地存储（可能处于无痕模式），记录无法保存。', true); return; }
-  if (calcPhase !== 'done' || !confirmedResult || confirmedResult.total <= 0 || !window.AppSnapshot){ feedback('暂无可保存的测算结果，请先测算。', true); return; }
-  var snap = window.AppSnapshot.get();
-  if (!snap){ feedback('暂无可保存的测算结果，请先测算。', true); return; }
-  try {
-    window.AppHistory.save(snap);
-    feedback('已存到本机记录（含费用明细与政策依据），可在「本机记录」分区展开查看。', false);
-    document.dispatchEvent(new Event('app-history-saved'));
-  } catch (e) {
-    feedback('保存失败：' + (e && e.message ? e.message : e), true);
-  }
-});
 $('#opView').addEventListener('click', function(){
   if (calcPhase !== 'done' || !confirmedResult || confirmedResult.total <= 0){ feedback('暂无测算结果，请先测算。', true); return; }
   var d = $('#procDetails'); if (d) d.open = true;
   var rc = document.querySelector('.result-col');
   if (rc && rc.scrollIntoView) rc.scrollIntoView({ behavior:'smooth', block:'start' });
   feedback('已定位到结果区并展开「逐步计算过程」，可查看自付构成与基金支付明细。', false);
-});
-$('#opExport').addEventListener('click', function(){
-  if (calcPhase !== 'done' || !confirmedResult || confirmedResult.total <= 0){ feedback('暂无可导出的测算结果。', true); return; }
-  exportCSV();
-  feedback('测算明细 CSV 已导出。', false);
 });
 $('#opReset').addEventListener('click', function(){
   if (!confirm('确定重置全部输入与参数？明细会被清空，参数恢复为初始值。')) return;
@@ -1792,74 +1594,6 @@ function piApply(){
   feedback('已导入当地医保政策参数，结果已重算。', false);
 }
 
-$$('.pi-tab').forEach(function(b){
-  b.addEventListener('click', function(){ piSetTab(b.getAttribute('data-pi-tab')); });
-});
-$('#piFile').addEventListener('change', function(e){
-  piHandleFile(e.target.files && e.target.files[0]); e.target.value = '';
-});
-$('#piJsonFile').addEventListener('change', async function(e){
-  var f = e.target.files && e.target.files[0];
-  if (f) {
-    try {
-      $('#piJson').value = await piReadText(f);
-      $('#piJsonName').textContent = f.name;
-      piStatus('已载入 ' + f.name + '，点击「校验并预览」。', 'ok');
-    } catch (err) { piStatus('读取失败：' + err.message, 'err'); }
-  }
-  e.target.value = '';
-});
-$('#piClearText').addEventListener('click', function(){
-  $('#piText').value = ''; piImage = null; $('#piFileName').textContent = '未选择文件'; piHideStatus();
-});
-$('#piParse').addEventListener('click', async function(){
-  var text = $('#piText').value.trim();
-  if (!piImage && !text) { piStatus('请先上传政策文件，或粘贴政策原文。', 'err'); return; }
-  var btn = this; btn.disabled = true; btn.textContent = '正在解析…';
-  piStatus('正在用 AI 提取政策参数，请稍候…');
-  try {
-    var payload = piImage ? { mode:'image', image:piImage } : { mode:'text', text:text };
-    var res = await piPost('/api/policy-parse', payload);
-    piRender(res);
-    piStatus('解析完成：提取到 ' + Object.keys(res.policy || {}).length + ' 项参数，请在下方逐项核对后再应用。', 'ok');
-  } catch (err) {
-    piStatus('解析失败：' + (err && err.message ? err.message : err), 'err');
-  } finally {
-    btn.disabled = false; btn.textContent = '用 AI 提取参数';
-  }
-});
-$('#piCheckJson').addEventListener('click', async function(){
-  var raw = $('#piJson').value.trim();
-  if (!raw) { piStatus('请先选择 .json 文件或粘贴 JSON 内容。', 'err'); return; }
-  var obj;
-  try { obj = JSON.parse(raw); } catch (e) { piStatus('JSON 格式错误：' + e.message, 'err'); return; }
-  var btn = this; btn.disabled = true; btn.textContent = '正在校验…';
-  try {
-    var res = await piPost('/api/policy-template', { template: obj });
-    piRender(res);
-    piStatus('校验通过：' + Object.keys(res.policy || {}).length + ' 项参数，请核对后应用。', 'ok');
-  } catch (err) {
-    piStatus('校验失败：' + (err && err.message ? err.message : err), 'err');
-  } finally { btn.disabled = false; btn.textContent = '校验并预览'; }
-});
-$('#piDownloadTpl').addEventListener('click', function(){
-  var a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([PI_TEMPLATE], { type:'application/json;charset=utf-8' }));
-  a.download = '当地医保政策-导入模板.json';
-  document.body.appendChild(a); a.click(); document.body.removeChild(a);
-  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 1000);
-  piStatus('已下载空白模板，填好数值后保存为 .json 再上传即可。', 'ok');
-});
-$('#piLoadExample').addEventListener('click', async function(){
-  try {
-    var r = await fetch(piUrl('/policy-example.json'));
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    $('#piJson').value = await r.text();
-    piStatus('已载入格式样例（仅示范字段写法），请替换为当地文件的真实数值。', 'ok');
-  } catch (e) {
-    piStatus('样例载入失败，可点击「下载空白模板」查看字段说明。', 'err');
-  }
-});
 /* ---- 按地区导入：地区政策库 ---- */
 var piRegionsCache = null, piRegionsMeta = null;
 function piNormalize(j){
@@ -1896,7 +1630,8 @@ function piLoadRegions(){
     }
     piRegionsCache = bundle.regions;
     piRegionsMeta = bundle.meta || {};
-    $('#piRegionScope').innerHTML = esc(piRegionsMeta.scope || '统一口径：职工医保 · 三级医疗机构 · 住院') +
+    var piScopeEl = $('#piRegionScope');
+    if (piScopeEl) piScopeEl.innerHTML = esc(piRegionsMeta.scope || '统一口径：职工医保 · 三级医疗机构 · 住院') +
       (piRegionsMeta.version ? '　<b>版本：</b>' + esc(piRegionsMeta.version) : '') +
       (piRegionsMeta.verifiedAt ? '　<b>逐条核验：</b>' + esc(piRegionsMeta.verifiedAt) : '') +
       (piRegionsMeta.overlayCount ? '　<b style="color:#8a6320">本地变更：</b>' + piRegionsMeta.overlayCount + ' 项未发布' : '') +
@@ -1960,7 +1695,7 @@ function piRenderRegions(list){
   if (!host) return;
   piRenderRegions._list = list;
   if (!list.length) {
-    host.innerHTML = '<div class="pi-empty">没有找到匹配的地区。<br>可试试城市名、拼音或简称。地区库目前只收录<b>广东省</b> 21 个地级市；省外城市请用「AI 解析」或「JSON 模板」导入当地政策原文。</div>';
+    host.innerHTML = '<div class="pi-empty">没有找到匹配的地区。<br>可试试城市名、拼音或简称。地区库目前只收录<b>广东省</b> 21 个地级市；省外参保地请在「参保地」直接填城市名。</div>';
     return;
   }
   /* 当前参保地排第一：用户点进来最该看到「我现在按哪算」，而不是一张城市清单 */
@@ -2272,7 +2007,6 @@ function renderAutoStrip(){
     scopeWarn(r).forEach(function(w){ bits.push('<div class="as-line as-warn">' + esc(w) + '</div>'); });
     var acts = [];
     if (r.source && r.source.url) acts.push('<a class="as-btn" href="' + esc(r.source.url) + '" target="_blank" rel="noopener">政策原文 ↗</a>');
-    acts.push('<button type="button" class="as-btn" data-as="goto3">查看已填表单</button>');
     if (changed.length) acts.push('<button type="button" class="as-btn primary" data-as="restore">恢复政策值（' + changed.length + '）</button>');
     acts.push('<button type="button" class="as-btn" data-as="clear">撤销地区标记</button>');
     bits.push('<div class="as-acts">' + acts.join('') + '</div>');
@@ -2455,8 +2189,8 @@ function renderCityMenu(showAll){
   cityActive = -1;
   if (!cityList.length){
     m.innerHTML = '<div class="combo-empty">没找到「' + esc(inp.value) + '」对应的地区。<br>' +
-      '地区库目前收录 ' + piRegionsCache.length + ' 个城市；未收录的地区不会瞎猜，请用 AI 解析原文或 JSON 模板导入当地政策。' +
-      '<div><button type="button" class="as-btn" data-as="goto-ai">去「AI 解析政策文件」</button></div></div>';
+      '地区库目前收录 ' + piRegionsCache.length + ' 个城市（广东省内）；省外参保地暂不支持自动带入，' +
+      '可在「参保地」直接填城市名，参数按当前值计算。</div>';
     return;
   }
   m.innerHTML = cityList.map(function(r, i){
@@ -2539,28 +2273,6 @@ function piImportRegion(id){
   if (!r) return;
   chooseRegion(r, 'library');
 }
-$('#piRegionSearch').addEventListener('click', piSearchRegions);
-$('#piRegionInput').addEventListener('keydown', function(e){ if (e.key === 'Enter') piSearchRegions(); });
-$('#piRegionAll').addEventListener('click', function(){
-  if (piShowAll){ piShowAll = false; piCollapse = true; piRenderRegions(piRegionsCache || []); return; }
-  $('#piRegionInput').value = '';
-  piShowAll = true; piCollapse = false;
-  if ((piRegionsCache || []).length) piRenderRegions(piRegionsCache);
-  else piLoadRegions().then(function(){ piRenderRegions(piRegionsCache || []); });
-});
-$('#piRegionList').addEventListener('click', function(e){
-  var more = e.target.closest('[data-pi-more]');
-  if (more){
-    piShowAll = more.getAttribute('data-pi-more') === '1';
-    piCollapse = !piShowAll;
-    piRenderRegions(piRenderRegions._list || piRegionsCache || []);
-    return;
-  }
-  var btn = e.target.closest('.pi-region-import');
-  if (!btn) return;
-  var item = btn.closest('.pi-region-item');
-  if (item) piImportRegion(item.getAttribute('data-region-id'));
-});
 piLoadRegions().then(function(){
   piRenderRegions(piRegionsCache);
   initCityPicker();
@@ -2578,16 +2290,12 @@ piLoadRegions().then(function(){
     renderSrcBar();
   }
 }).catch(function(e){
-  $('#piRegionScope').textContent = '地区政策库加载失败：' + e.message;
+  var scopeErrEl = $('#piRegionScope'); if (scopeErrEl) scopeErrEl.textContent = '地区政策库加载失败：' + e.message;
   initCityPicker();
   renderCityMenu();
   renderSrcBar();
 });
 
-$('#piApply').addEventListener('click', piApply);
-$('#piCancel').addEventListener('click', function(){
-  $('#piPreview').style.display = 'none'; piResult = null; piHideStatus();
-});
 
 /* 汇总条上的操作 */
 document.addEventListener('click', function(e){
@@ -2606,14 +2314,6 @@ document.addEventListener('click', function(e){
     if (REGION_SEL) fillFromRegion(REGION_SEL, { by: REGION_BY, keepCritical: true });
   } else if (act === 'clear'){
     clearRegion();
-  } else if (act === 'goto3'){
-    showPane(3);
-    try { $('#piCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
-  } else if (act === 'goto-ai'){
-    closeCityMenu();
-    showPane(3);
-    piSetTab('ai');
-    try { $('#piCard').scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (err) {}
   } else if (act === 'reload-regions'){
     piRegionsCache = null;
     piLoadRegions().then(function(){ renderCityMenu(); }).catch(function(err){
