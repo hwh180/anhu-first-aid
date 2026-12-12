@@ -2,7 +2,7 @@
  "schema": "policy-watch/v1",
  "version": "2026-12-10a",
  "note": "监控源清单：每条政策的官方原文 + 省级政策栏目。由 tools/watch-policy.mjs 定时抓取，比对标题/正文指纹，发现失效或内容变更即写入 findings。",
- "updatedAt": "2026-12-11T05:09:36Z",
+ "updatedAt": "2026-12-12T04:39:32Z",
  "sources": [
   {
    "key": "doc:hefei",
@@ -733,12 +733,12 @@
  ],
  "snapshots": {
   "doc:hefei": {
-   "at": "2026-12-11T05:09:26Z",
+   "at": "2026-12-12T04:39:23Z",
    "status": 521,
    "lastCode": "BLOCKED"
   },
   "doc:hefei:x0": {
-   "at": "2026-12-11T05:09:26Z",
+   "at": "2026-12-12T04:39:23Z",
    "status": 521,
    "lastCode": "BLOCKED"
   },
@@ -747,178 +747,178 @@
    "title": "关于印发《规范统一全省职工基本医疗保险筹资与待遇政策的指导方案》的通知_安徽省医保局",
    "len": 3642,
    "hash": "192889d3fbbb",
-   "at": "2026-12-11T05:09:26Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:guangzhou": {
    "status": 200,
    "title": "广州市医疗保障局 广州市财政局 广州市卫生健康委员会关于广州市职工医疗保险和生育保险待遇标准的通知 - 广州市人民政府门户网站",
    "len": 9564,
    "hash": "9ddd85e205a3",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:guangzhou:x0": {
    "status": 200,
    "title": "广州12345政务服务便民热线",
    "len": 166,
    "hash": "7faedeb71e74",
-   "at": "2026-12-11T05:09:26Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:shenzhen": {
    "status": 0,
    "error": "fetch failed",
    "lastCode": "UNREACHABLE",
-   "at": "2026-12-11T05:09:26Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:shenzhen:x0": {
    "status": 0,
    "error": "fetch failed",
    "lastCode": "UNREACHABLE",
-   "at": "2026-12-11T05:09:26Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:foshan": {
    "status": 200,
    "title": "佛山市医疗保障局关于印发《佛山市基本医疗保险待遇保障管理办法》的通知",
    "len": 9109,
    "hash": "0244bdfcfeaa",
-   "at": "2026-12-11T05:09:26Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:foshan:x0": {
    "status": 200,
    "title": "佛山市人民政府门户网站",
    "len": 75,
    "hash": "97a67477c571",
-   "at": "2026-12-11T05:09:26Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:dongguan": {
    "status": 200,
    "title": "",
    "len": 22226,
    "hash": "f6e23762ad05",
-   "at": "2026-12-11T05:09:26Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:dongguan:x0": {
    "status": 200,
    "title": "",
    "len": 222719,
    "hash": "ac513aaf6e19",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:zhongshan": {
    "status": 200,
    "title": "中山市人民政府关于印发《中山市医疗保障办法》的通知 - 中山市人民政府门户网站（中山市人民政府办公室）",
    "len": 16029,
    "hash": "c5d462faa553",
-   "at": "2026-12-11T05:09:26Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:zhongshan:x0": {
    "status": 200,
    "title": "",
    "len": 104336,
    "hash": "d7cba2160941",
-   "at": "2026-12-11T05:09:26Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:zhuhai": {
    "status": 200,
    "title": "",
    "len": 368250,
    "hash": "cec834ace81e",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:zhuhai:x0": {
    "status": 200,
    "title": "珠海市社会保险基金管理中心网站",
    "len": 5344,
    "hash": "a48cdee4ec4d",
-   "at": "2026-12-11T05:09:26Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:huizhou": {
    "status": 200,
    "title": "社保热点问题｜我在异地住院的费用报销怎么计算的？惠州大亚湾经济技术开发区管理委员会门户网站",
    "len": 1397,
    "hash": "f3c94afbda0d",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:huizhou:x0": {
    "status": 200,
    "title": "",
    "len": 65,
    "hash": "c9fde04b9aa6",
-   "finalUrl": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HIeFG2ujQ8vDaRIlQiC8x-F_-kj6cP801dWnawVB&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%3F__biz%3DMzU4MTg5MTk4MA%3D%3D%26mid%3D2247524139%26idx%3D1%26sn%3Db952e6771348b375a56344a7d7258882",
-   "at": "2026-12-11T05:09:27Z"
+   "finalUrl": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HPvPHGujsq8gWmhrF-aNKmlOcMDhi4nSrkx57hjA&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%3F__biz%3DMzU4MTg5MTk4MA%3D%3D%26mid%3D2247524139%26idx%3D1%26sn%3Db952e6771348b375a56344a7d7258882",
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:jiangmen": {
    "status": 200,
    "title": "关于公布2026年度江门市基本医疗保险（含生育保险）待遇标准的通知",
    "len": 7724,
    "hash": "0c4a07f11d8d",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:jiangmen:x0": {
    "status": 200,
    "title": "解读文本：2026年度江门市基本医疗保险（含生育保险）待遇标准_政策解读_江门市医疗保障局",
    "len": 2121,
    "hash": "a18ca0e82bec",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:shantou": {
    "status": 200,
    "title": "汕头市职工医保和生育保险规定知识库（2026年10月8日更新）",
    "len": 8786,
    "hash": "ed5decf32826",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:23Z"
   },
   "doc:shantou:x0": {
    "status": 200,
    "title": "知识库搜索-知识详情",
    "len": 74,
    "hash": "0615e0926e85",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:zhanjiang": {
    "status": 200,
    "title": "互动交流 - 湛江市人民政府门户网站",
    "len": 639,
    "hash": "a8fb6fe86a5e",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:zhanjiang:x0": {
    "status": 200,
    "title": "互动交流 - 湛江市人民政府门户网站",
    "len": 818,
    "hash": "580a6bd08c1e",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:zhaoqing": {
    "status": 200,
    "title": "正在跳转到对应公开目录：肇庆市人民政府关于印发《肇庆市基本医疗保险办法》的通知",
    "len": 39,
    "hash": "d63153e917bf",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:zhaoqing:x0": {
    "status": 200,
    "title": "",
    "len": 65,
    "hash": "c9fde04b9aa6",
-   "finalUrl": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HIeFG2ujwF4W3OjWyV6lROU4tYgpi2jt6MlT3wDp&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%3F__biz%3DMzg2MTIwODY4OA%3D%3D%26mid%3D2247541876%26idx%3D1%26sn%3D9b1004b54fd21530cf103db71b2c0647",
-   "at": "2026-12-11T05:09:27Z"
+   "finalUrl": "https://mp.weixin.qq.com/mp/wappoc_appmsgcaptcha?poc_token=HPzPHGujPAB75aBBn1RynuDrZr8d6o1PYgI6HvMj&target_url=https%3A%2F%2Fmp.weixin.qq.com%2Fs%3F__biz%3DMzg2MTIwODY4OA%3D%3D%26mid%3D2247541876%26idx%3D1%26sn%3D9b1004b54fd21530cf103db71b2c0647",
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:maoming": {
    "status": 200,
    "title": "茂名市职工医保政策待遇一览表（2026年版）-信宜市人民政府网",
    "len": 1363,
    "hash": "11bf5963ae82",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:maoming:x0": {
    "status": 200,
    "title": "茂名市医疗保障局关于市十三届人大七次会议第20260101号建议答复的函 茂名市人民政府门户网站",
    "len": 2263,
    "hash": "bebd6c00c930",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:qingyuan": {
-   "at": "2026-12-11T05:09:27Z",
+   "at": "2026-12-12T04:39:24Z",
    "status": 412,
    "lastCode": "BLOCKED"
   },
@@ -927,35 +927,35 @@
    "title": "清远市12345政务服务便民热线",
    "len": 49,
    "hash": "512f5e82d399",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:shaoguan": {
    "status": 200,
    "title": "《韶关市基本医疗保险实施办法》（韶府规〔2022〕18 号） - 韶关市人民政府门户网站",
    "len": 11565,
    "hash": "d35c0fc92b50",
-   "at": "2026-12-11T05:09:28Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:shaoguan:x0": {
    "status": 200,
    "title": "市民诉求",
    "len": 80,
    "hash": "1d5e3bb1e7ab",
-   "at": "2026-12-11T05:09:28Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:meizhou": {
    "status": 200,
    "title": "梅州市人民政府门户网站 法规公文 梅州市人民政府关于印发梅州市职工基本医疗保险和生育保险办法的通知",
    "len": 9013,
    "hash": "6c62fa18aa34",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:meizhou:x0": {
    "status": 200,
    "title": "梅州市职工医保、城乡居民医保报销待遇标准一览表 医保知识 梅州市医疗保障局 梅州市人民政府门户网站",
    "len": 1145,
    "hash": "d41dcae38673",
-   "at": "2026-12-11T05:09:27Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:yangjiang": {
    "status": 200,
@@ -963,7 +963,7 @@
    "len": 1363,
    "hash": "21293edc0ca4",
    "finalUrl": "https://www.yangjiang.gov.cn/yjylbzj/gkmlpt/content/0/813/mpost_813364.html",
-   "at": "2026-12-11T05:09:28Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:yangjiang:x0": {
    "status": 200,
@@ -971,28 +971,28 @@
    "len": 1200988,
    "hash": "bcd14f257c4a",
    "finalUrl": "https://www.yangjiang.gov.cn/yjylbzj/attachment/0/66/66629/833828.pdf",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:25Z"
   },
   "doc:chaozhou": {
    "status": 200,
    "title": "潮州市人民政府关于印发《潮州市基本医疗保险规定》的通知 - 潮州市人民政府门户网站",
    "len": 14262,
    "hash": "9fc592efd0e4",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:chaozhou:x0": {
    "status": 200,
    "title": "",
    "len": 1368183,
    "hash": "b50b0faa1de8",
-   "at": "2026-12-11T05:09:31Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:jieyang": {
    "status": 200,
    "title": "",
    "len": 2440819,
    "hash": "50781b326bf8",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:jieyang:x0": {
    "status": 404,
@@ -1000,7 +1000,7 @@
    "len": 0,
    "hash": "",
    "lastCode": "DOC_GONE",
-   "at": "2026-12-11T05:09:28Z"
+   "at": "2026-12-12T04:39:24Z"
   },
   "doc:shanwei": {
    "status": 200,
@@ -1008,213 +1008,213 @@
    "len": 266884,
    "hash": "0115b84ecbae",
    "finalUrl": "https://www.shanwei.gov.cn/attachment/0/81/81008/1218439.pdf",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:25Z"
   },
   "doc:shanwei:x0": {
    "status": 200,
    "title": "汕尾市医保待遇保障政策一览表（更新）",
    "len": 3090,
    "hash": "7e0c51d3124d",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:25Z"
   },
   "doc:heyuan": {
    "status": 200,
    "title": "河源市医疗保障就医指南",
    "len": 12539,
    "hash": "0a72ad1b962a",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:25Z"
   },
   "doc:heyuan:x0": {
    "status": 0,
    "error": "fetch failed",
    "lastCode": "UNREACHABLE",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:25Z"
   },
   "doc:yunfu": {
    "status": 200,
    "title": "云浮市人民政府办公室关于印发云浮市基本医疗保险管理办法的通知(云府办〔2024〕1号) 云浮市人民政府门户网站",
    "len": 21004,
    "hash": "63edca4cda2e",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:25Z"
   },
   "doc:yunfu:x0": {
    "status": 0,
    "error": "fetch failed",
    "lastCode": "UNREACHABLE",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:25Z"
   },
   "doc:beijing": {
    "status": 200,
    "title": "北京市医疗保障局_政务公开_政府信息公开_政府信息公开目录_城镇职工医保 | 门诊、住院医疗费用报销比例是多少？看这里！",
    "len": 1155,
    "hash": "5f4817ba9211",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:beijing:x0": {
    "status": 200,
    "title": "首都之窗-北京市政务门户网站",
    "len": 902,
    "hash": "1ed9f9f13476",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:shanghai": {
    "status": 200,
    "title": "关于本市职工基本医疗保险2026医保年度转换有关事项的通知",
    "len": 6338,
    "hash": "abc3db8bd6ee",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:hangzhou": {
    "status": 200,
    "title": "杭州市人民政府关于印发杭州市基本医疗保障办法的通知",
    "len": 21373,
    "hash": "aacfe89357b8",
-   "at": "2026-12-11T05:09:29Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:chengdu": {
    "status": 200,
    "title": "四川省医疗保障局",
    "len": 487,
    "hash": "f940db7366f3",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:wuhan": {
    "status": 200,
    "title": "咨询武汉普通退休职工医保慢特病等相关政策 - 武汉市人民政府门户网站",
    "len": 2501,
    "hash": "b68315211065",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:nanjing": {
    "status": 200,
    "title": "信箱详情",
    "len": 34,
    "hash": "d28184a77524",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:nanjing:x0": {
    "status": 200,
    "title": "信箱详情",
    "len": 34,
    "hash": "d28184a77524",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:tianjin": {
    "status": 200,
    "title": "天津市人力资源和社会保障局",
    "len": 1010,
    "hash": "673747f7d058",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:tianjin:x0": {
    "status": 200,
    "title": "城镇职工基本医疗保险",
    "len": 1511,
    "hash": "6527e0c38486",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:26Z"
   },
   "doc:tianjin:x1": {
    "status": 200,
    "title": "政策解读_天津市发展和改革委员会网站_政务信息",
    "len": 5294,
    "hash": "c7e55adf83c6",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:chongqing": {
    "status": 200,
    "title": "信件详情_重庆市医疗保障局",
    "len": 262,
    "hash": "ce981cc1e908",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:chongqing:x0": {
    "status": 200,
    "title": "重庆市医疗保障局关于市六届人大四次会议第0153号代表建议办理情况的答复函_重庆市医疗保障局",
    "len": 2421,
    "hash": "911e48200fb8",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:xian": {
    "status": 200,
    "title": "关于西安医保 你关心的报销比例在这里--西安市医疗保障局",
    "len": 1865,
    "hash": "4a9962439ccc",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:xian:x0": {
    "status": 200,
    "title": "城镇职工报销比例和范围-西安市未央区人民政府",
    "len": 1814,
    "hash": "4099523f7519",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:suzhou": {
    "status": 200,
    "title": "市政府关于印发苏州市基本医疗保险和生育保险市级统筹基本政策和待遇标准调整方案的通知 - 苏州市人民政府",
    "len": 5617,
    "hash": "7dcacdb01660",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:suzhou:x0": {
    "status": 200,
    "title": "苏州工业园区社会保险基金和公积金管理中心-办事指南—医疗保险—城镇职工",
    "len": 2672,
    "hash": "f1f7f3e67b89",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:qingdao": {
    "status": 200,
    "title": "参保职工可享受哪些普通住院待遇？",
    "len": 656,
    "hash": "ce18e2a87a06",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:qingdao:x0": {
    "status": 200,
    "title": "青岛市社会医疗保险政策简表（2026）",
    "len": 936,
    "hash": "0bee5a982394",
-   "at": "2026-12-11T05:09:36Z"
+   "at": "2026-12-12T04:39:32Z"
   },
   "doc:zhengzhou": {
    "status": 200,
    "title": "郑州市职工医保待遇政策明白卡 - 医保须知 - 郑州人民医院",
    "len": 4535,
    "hash": "b0d6b46d3a4a",
-   "at": "2026-12-11T05:09:31Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:zhengzhou:x0": {
    "status": 200,
    "title": "郑州市医保患者住院须知-郑州大学第三附属医院",
    "len": 1716,
-   "hash": "ab9c92b1c381",
-   "at": "2026-12-11T05:09:31Z"
+   "hash": "bf8f79957974",
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:changsha": {
    "status": 0,
    "error": "fetch failed",
    "lastCode": "UNREACHABLE",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:changsha:x0": {
    "status": 0,
    "error": "fetch failed",
    "lastCode": "UNREACHABLE",
-   "at": "2026-12-11T05:09:30Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:kunming": {
    "status": 200,
    "title": "关于昆明市第十五届人大五次会议第155212号建议答复的函-2025年-昆明市卫生健康委",
    "len": 2701,
    "hash": "a2b4b2ca20d2",
-   "at": "2026-12-11T05:09:31Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "doc:kunming:x0": {
    "status": 200,
    "title": "昆明市基本医疗保险待遇简表_昆明市官渡区人民政府_公示公告",
    "len": 2824,
    "hash": "f6cdda2a5825",
-   "at": "2026-12-11T05:09:31Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "list:gd-zcfg": {
    "status": 200,
@@ -1294,12 +1294,16 @@
     }
    ],
    "count": 18,
-   "at": "2026-12-11T05:09:31Z"
+   "at": "2026-12-12T04:39:27Z"
   },
   "list:gd-zcjd": {
    "status": 200,
-   "len": 33693,
+   "len": 33683,
    "items": [
+    {
+     "t": "【图解政策】一图读懂《广东省长期护理保险经办规程》",
+     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4992860.html"
+    },
     {
      "t": "【图解政策】一图读懂《广东省医疗保障局关于提升参保人基层就医保障水平的通知》",
      "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4991198.html"
@@ -1375,17 +1379,25 @@
     {
      "t": "《广东省医疗保障局关于公布综合诊查类医疗服务价格项目的通知》政策解读",
      "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4840212.html"
-    },
-    {
-     "t": "《广东省基本医疗保险按疾病诊断相关分组付费管理办法》政策解读",
-     "u": "http://hsa.gd.gov.cn/zwgk/zcjd/content/post_4839513.html"
     }
    ],
    "count": 20,
-   "at": "2026-12-11T05:09:31Z"
+   "at": "2026-12-12T04:39:27Z"
   }
  },
- "findings": [],
+ "findings": [
+  {
+   "level": "low",
+   "code": "BLOCKED",
+   "key": "doc:qingyuan",
+   "name": "清远市",
+   "regionId": "qingyuan",
+   "url": "https://www.gdqy.gov.cn/qyylbzj/gkmlpt/content/1/1653/post_1653708.html",
+   "text": "目标站点返回 412（反爬或维护），非政策变更，下次再试",
+   "at": "2026-12-12T04:39:24Z",
+   "prevStatus": 405
+  }
+ ],
  "history": [
   {
    "at": "2026-12-09T11:35:11Z",
@@ -1682,18 +1694,42 @@
    "code": "BLOCKED",
    "level": "low",
    "text": "目标站点返回 412（反爬或维护），非政策变更，下次再试"
+  },
+  {
+   "at": "2026-12-12T04:36:40Z",
+   "key": "list:gd-zcjd",
+   "name": "广东省医保局·政策解读",
+   "code": "NEW_DOC",
+   "level": "mid",
+   "text": "栏目出现新条目：【图解政策】一图读懂《广东省长期护理保险经办规程》"
+  },
+  {
+   "at": "2026-12-12T04:36:36Z",
+   "key": "doc:qingyuan",
+   "name": "清远市",
+   "code": "HTTP_ODD",
+   "level": "low",
+   "text": "返回了意外状态码 405"
+  },
+  {
+   "at": "2026-12-12T04:39:24Z",
+   "key": "doc:qingyuan",
+   "name": "清远市",
+   "code": "BLOCKED",
+   "level": "low",
+   "text": "目标站点返回 412（反爬或维护），非政策变更，下次再试"
   }
  ],
  "lastRun": {
-  "at": "2026-12-11T05:09:36Z",
-  "date": "2026-12-11",
+  "at": "2026-12-12T04:39:32Z",
+  "date": "2026-12-12",
   "sources": 72,
-  "ok": 72,
+  "ok": 71,
   "baseline": 0,
   "counts": {
    "high": 0,
    "mid": 0,
-   "low": 0
+   "low": 1
   }
  }
 }
