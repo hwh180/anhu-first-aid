@@ -1527,7 +1527,7 @@
     $('btnStepPrev').disabled = currentStep === 1;
     $('btnStepNext').textContent = currentStep === MOBILE_STEPS.length ? '回到第 1 步' : '下一步';
     if (!noScroll) {
-      /* 只滚到「步骤条刚好吸住」的位置：顶部红条与步骤条都停在原处，
+      /* 只滚到「步骤条刚好吸住」的位置：共享顶栏与步骤条都停在原处，
          不再整页跳回顶端（那会让顶部组件上下乱动） */
       var barEl = $('navStepBar');
       var stickTop = parseFloat(window.getComputedStyle(barEl).top) || 0;

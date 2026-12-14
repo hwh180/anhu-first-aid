@@ -7,29 +7,26 @@
   <title>安护 · 急救通 — 事前准备与就医导航</title>
   <meta name="description" content="意外发生时，第一动作是呼叫急救，而非打开网页。安护 · 急救通覆盖日常准备与就医过程：帮助使用者在事前掌握一项处置动作，在就医过程中明确流程与费用。">
   <link rel="stylesheet" href="assets/theme.css">
-  <link rel="stylesheet" href="assets/home.css?v=20261208f">
-  <link rel="stylesheet" href="assets/site-header.css?v=20261208d">
+  <link rel="stylesheet" href="assets/home.css?v=20261214a">
+  <link rel="stylesheet" href="assets/site-header.css?v=20261214a">
+  <link rel="stylesheet" href="assets/site-layout.css?v=20261214c">
   <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
-  <script src="js/theme.js"></script>
 </head>
 <body class="page-home">
 
-  <!-- 紧急提示条 + 顶栏由 js/site.js 统一注入，五个页面共用一份（顶部完全一致且整块吸顶） -->
+  <!-- 顶栏由 js/site.js 统一注入，所有页面共用一份 -->
   <div id="site-topbar"></div>
 
-  <main>
+  <main class="site-main site-stack">
 
     <!-- ================= Hero ================= -->
     <section class="hero">
       <div class="hero-glow" aria-hidden="true"></div>
-      <svg class="hero-line" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 56 H210 l18 -8 l14 26 l16 -40 l18 62 l16 -34 l14 10 H430 H610 l20 -6 l14 22 l16 -36 l18 54 l16 -30 l14 8 H1200"/>
-      </svg>
       <div class="container hero-inner">
 
         <div class="hero-copy">
           <span class="eyebrow">公益科普 · 不替代专业急救</span>
-          <h1 class="h1 mt-6">急救常识并不稀缺，<br>稀缺的是事前的准备</h1>
+          <h1 class="h1 mt-6 hero-title"><span>急救常识并不稀缺，</span><svg class="hero-title-line" viewBox="0 0 1200 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 40 H210 l18 -8 l14 20 l16 -32 l18 48 l16 -26 l14 8 H430 H610 l20 -6 l14 18 l16 -28 l18 42 l16 -24 l14 8 H1200"/></svg><span>稀缺的是事前的准备</span></h1>
           <p class="lead hero-lead">
             意外发生时，正确的第一动作是呼叫急救，而不是打开网页。本站不承担事发阶段的处置指导，
             三个模块只覆盖两段：<strong>事前准备</strong>（急救科普）与<strong>事后就医</strong>（就医导航、费用测算）。
@@ -236,6 +233,6 @@
   <!-- 页脚由 js/site.js 统一注入 -->
   <div id="site-footer"></div>
 
-  <script src="js/site.js?v=20261209a"></script>
+  <script src="js/site.js?v=20261214a"></script>
 </body>
 </html>

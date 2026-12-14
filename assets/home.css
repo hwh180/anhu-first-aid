@@ -3,8 +3,6 @@
    约定：页面级样式一律加 body.page-xxx 前缀，避免五个人互相污染
    ============================================================ */
 
-/* 顶部紧急条样式已上移到 assets/site-header.css（全站共用） */
-
 /* ---------------- Hero ---------------- */
 .page-home .hero {
   position: relative; padding: var(--sp-12) 0 var(--sp-12); overflow: hidden;
@@ -29,12 +27,14 @@
   width: 640px; height: 640px; border-radius: 50%;
   background: radial-gradient(circle, var(--brand-100), transparent 62%);
 }
-/* 心电走线：低透明度，压在内容之下 */
-.page-home .hero-line {
-  position: absolute; left: 0; right: 0; bottom: -4px; width: 100%; height: 92px;
-  z-index: 0; pointer-events: none; opacity: .22; color: var(--brand-600);
+/* 心电走线：嵌在标题两句话之间，作为弱装饰分隔 */
+.page-home .hero-title { display: flex; flex-direction: column; align-items: flex-start; }
+.page-home .hero-title > span { display: block; }
+.page-home .hero-title-line {
+  display: block; width: min(100%, 620px); height: 30px; margin: 2px 0 1px;
+  pointer-events: none; opacity: .32; color: var(--brand-600);
 }
-.page-home .hero-line path {
+.page-home .hero-title-line path {
   fill: none; stroke: currentColor; stroke-width: 2;
   stroke-linecap: round; stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
@@ -56,11 +56,11 @@
   display: grid; place-items: center; background: var(--urgent-50); color: var(--urgent-600);
 }
 .page-home .emergency-badge svg { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.page-home .emergency-title { font-size: 17px; font-weight: 700; color: var(--urgent-600); line-height: 1.4; }
-.page-home .emergency-sub { font-size: 14px; color: var(--ink-500); }
+.page-home .emergency-title { font-size: 18px; font-weight: 700; color: var(--urgent-600); line-height: 1.4; }
+.page-home .emergency-sub { font-size: 15.5px; color: var(--ink-500); }
 
 .page-home .emergency-list { margin-top: var(--sp-4); display: grid; gap: 11px; }
-.page-home .emergency-list li { display: flex; gap: 9px; font-size: 15px; color: var(--ink-700); line-height: 1.6; }
+.page-home .emergency-list li { display: flex; gap: 9px; font-size: 16.5px; color: var(--ink-700); line-height: 1.6; }
 .page-home .emergency-list svg {
   width: 17px; height: 17px; flex: none; margin-top: 4px;
   stroke: var(--urgent-600); fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round;
@@ -69,7 +69,7 @@
 .page-home .emergency-foot {
   margin-top: var(--sp-4); padding-top: var(--sp-4);
   border-top: 1px dashed var(--line);
-  font-size: 14px; color: var(--ink-700); line-height: 1.65;
+  font-size: 15.5px; color: var(--ink-700); line-height: 1.65;
 }
 
 /* ---------------- 模块入口 ---------------- */
@@ -82,11 +82,11 @@
 
 .page-home .module { display: flex; flex-direction: column; gap: var(--sp-3); height: 100%; }
 .page-home .module-top { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-2); }
-.page-home .module h3 { font-size: 17px; font-weight: 700; }
-.page-home .module p { font-size: 15px; color: var(--ink-500); line-height: 1.7; flex: 1; }
+.page-home .module h3 { font-size: 18px; font-weight: 700; }
+.page-home .module p { font-size: 16.5px; color: var(--ink-500); line-height: 1.7; flex: 1; }
 .page-home .module-link {
   display: inline-flex; align-items: center; gap: 6px;
-  font-size: 14px; font-weight: 600; color: var(--brand-700);
+  font-size: 15.5px; font-weight: 600; color: var(--brand-700);
 }
 .page-home .module-link svg {
   width: 15px; height: 15px; stroke: currentColor; fill: none;
@@ -101,7 +101,7 @@
   display: flex; align-items: center; gap: var(--sp-3);
   margin-bottom: var(--sp-4); flex-wrap: wrap;
 }
-.page-home .module-group-head h3 { font-size: 16px; font-weight: 600; color: var(--ink-700); }
+.page-home .module-group-head h3 { font-size: 17px; font-weight: 600; color: var(--ink-700); }
 
 /* ---------------- 三阶段 ---------------- */
 .page-home .flow {
@@ -120,15 +120,15 @@
 .page-home .flow-step.is-out:hover { background: var(--urgent-50); }
 /* 阶段标签：纯文字，不带图标 */
 .page-home .flow-num {
-  font-family: var(--font-num); font-size: 14px; font-weight: 800;
+  font-family: var(--font-num); font-size: 15.5px; font-weight: 800;
   color: var(--brand-600); letter-spacing: .08em;
 }
-.page-home .flow-step h3 { margin-top: 6px; font-size: 17px; }
-.page-home .flow-step p { margin-top: 6px; font-size: 15px; color: var(--ink-500); line-height: 1.7; }
+.page-home .flow-step h3 { margin-top: 6px; font-size: 18px; }
+.page-home .flow-step p { margin-top: 6px; font-size: 16.5px; color: var(--ink-500); line-height: 1.7; }
 .page-home .scope-note {
   margin-top: var(--sp-6); padding-top: var(--sp-4);
   border-top: 1px dashed var(--line);
-  font-size: 14px; color: var(--ink-500);
+  font-size: 15.5px; color: var(--ink-500);
 }
 
 /* ---------------- 三类错误 ---------------- */
@@ -139,13 +139,14 @@
   display: grid; place-items: center; font-family: var(--font-num); font-weight: 800;
   background: var(--brand-100); color: var(--brand-900);
 }
-.page-home .fact h3 { font-size: 17px; }
-.page-home .fact p { margin-top: 4px; font-size: 15px; color: var(--ink-500); line-height: 1.7; }
+.page-home .fact h3 { font-size: 18px; }
+.page-home .fact p { margin-top: 4px; font-size: 16.5px; color: var(--ink-500); line-height: 1.7; }
 
 /* ---------------- 响应式 ---------------- */
 @media (max-width: 900px) {
   .page-home .hero { padding: var(--sp-12) 0 var(--sp-8); }
   .page-home .hero-inner { grid-template-columns: 1fr; gap: var(--sp-8); }
+  .page-home .hero-title-line { width: 100%; height: 25px; margin-block: 1px; }
   .page-home .flow-grid { grid-template-columns: 1fr; gap: var(--sp-2); }
 }
 
@@ -171,7 +172,6 @@
 }
 .page-home .hero-glow { animation: fa-drift 18s ease-in-out infinite alternate; }
 
-/* 紧急条脉冲点已上移到 assets/site-header.css */
 
 /* 悬停微交互 */
 .page-home .icon-box { transition: background .22s var(--ease), transform .22s var(--ease); }

@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script src="../js/theme.js"></script>
 <link rel="stylesheet" href="../assets/theme-vars.css">
 <link rel="stylesheet" href="../assets/shell.css">
-<link rel="stylesheet" href="../assets/site-header.css?v=20261208d">
+<link rel="stylesheet" href="../assets/site-header.css?v=20261214a">
+<link rel="stylesheet" href="../assets/site-layout.css?v=20261214c">
 <title>急救费用与医保报销工作台</title>
 <style>
 /* 暖色温馨主题：与测算 / 拍照识别模块共用同一套色板 */
@@ -18,17 +18,17 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
+body{background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.7;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   -webkit-font-smoothing:antialiased}
 .top{background:linear-gradient(180deg,var(--brand-50) 0%,transparent 92%);border-bottom:1px solid var(--line-soft);color:var(--ink-900);padding:48px 0 36px}
 .top .in{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:0}
 .top h1{font-size:32px;margin:0;font-weight:700;letter-spacing:0}
-.top p{font-size:15px;color:var(--ink-500);margin:10px 0 0}
+.top p{font-size:16.5px;color:var(--ink-500);margin:10px 0 0}
 .badge{display:inline-block;margin-top:16px;background:#fff;border:1px solid var(--line);
-  border-radius:20px;padding:4px 12px;font-size:11.5px;color:var(--ink-700)}
+  border-radius:20px;padding:4px 12px;font-size:14px;color:var(--ink-700)}
 .page{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:28px 0 60px}
-.lead{font-size:13px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:9px}
+.lead{font-size:14px;color:var(--muted);margin-bottom:14px;display:flex;align-items:center;gap:9px}
 .lead::after{content:"";flex:1;height:1px;background:var(--line)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .module{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;
@@ -36,17 +36,17 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
 .module:hover{transform:translateY(-3px);border-color:#e0c9a8;box-shadow:0 12px 34px rgba(146,85,47,.14)}
 .ico{width:48px;height:48px;border-radius:13px;background:var(--blue-soft);display:grid;place-items:center;margin-bottom:16px}
 .ico svg{width:26px;height:26px;stroke:var(--blue)}
-.module h2{font-size:17px;margin:0 0 8px;font-weight:650}
-.rec{position:absolute;top:18px;right:18px;background:var(--blue);color:#fff;font-size:11px;font-weight:600;border-radius:20px;padding:3px 10px}
-.module p{font-size:12.8px;color:var(--ink2);line-height:1.75;margin:0 0 14px;flex:1}
+.module h2{font-size:18px;margin:0 0 8px;font-weight:650}
+.rec{position:absolute;top:18px;right:18px;background:var(--blue);color:#fff;font-size:14px;font-weight:600;border-radius:20px;padding:3px 10px}
+.module p{font-size:14px;color:var(--ink2);line-height:1.75;margin:0 0 14px;flex:1}
 .go{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;
   background:linear-gradient(180deg,var(--blue3),var(--blue));color:#fff;border:1px solid var(--blue2);
-  border-radius:10px;padding:10px 20px;font-size:13.5px;font-weight:600;min-height:42px;
+  border-radius:10px;padding:10px 20px;font-size:15.5px;font-weight:600;min-height:42px;
   box-shadow:0 2px 6px rgba(146,85,47,.22)}
 .module:hover .go{filter:brightness(1.07)}
 .info{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;
-  box-shadow:var(--shadow);font-size:12.5px;color:var(--ink2);line-height:1.85}
-.foot{text-align:center;color:var(--muted);font-size:11.5px;margin-top:26px;line-height:1.8}
+  box-shadow:var(--shadow);font-size:14px;color:var(--ink2);line-height:1.85}
+.foot{text-align:center;color:var(--muted);font-size:14px;margin-top:26px;line-height:1.8}
 @media(max-width:720px){
   .grid{grid-template-columns:1fr}
   .top{padding:32px 0 28px}
@@ -80,13 +80,13 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
   --green-soft: var(--success-50);
   --shadow: var(--sh-1);
 }
-/* 页面自带横幅：默认主题保持原色，切换后随主题走 */
 </style>
 </head>
 <body>
 
 <div id="site-topbar"></div>
 
+<main class="site-main site-stack">
 <div class="top">
   <div class="in">
     <h1>急救费用测算</h1>
@@ -95,7 +95,7 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
   </div>
 </div>
 
-<div class="page">
+<div class="page site-section">
   <div class="lead">功能模块</div>
   <div class="grid">
 
@@ -128,9 +128,10 @@ body{background:var(--bg);color:var(--ink);font-size:14px;line-height:1.6;
     急救费用测算 · 政策依据：医保发〔2022〕22号及各地公开文件
   </div>
 </div>
+</main>
 
 <div id="site-footer"></div>
-<script src="../js/site.js?v=20261209a"></script>
+<script src="../js/site.js?v=20261214a"></script>
 
 </body>
 </html>

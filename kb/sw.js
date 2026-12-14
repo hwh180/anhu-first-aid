@@ -8,16 +8,16 @@
    ========================================================================== */
 'use strict';
 
-const VERSION = 'kb-v4-20261209a';
+const VERSION = 'kb-v5-20261214b';
 const SHELL = [
   './knowledge.html',
   './article.html',
   './kb.css',
   './data/injuries.js',
-  /* 主题与外壳来自上级目录：离线时也要能还原视觉，否则回到无样式的裸 HTML */
+  /* 视觉与外壳来自上级目录：离线时也要能还原页面，否则回到无样式的裸 HTML */
   '../assets/theme.css',
   '../assets/site-header.css',
-  '../js/theme.js',
+  '../assets/site-layout.css',
   '../js/site.js'
 ];
 

@@ -21,7 +21,7 @@ header.topbar .topbar-inner { display: flex; align-items: center; gap: var(--sp-
 
 header.topbar .brand {
   display: inline-flex; align-items: center; gap: 10px;
-  font-weight: 700; font-size: 17px; letter-spacing: -.01em;
+  font-weight: 700; font-size: 18px; letter-spacing: -.01em;
   color: var(--ink-900); text-decoration: none;
 }
 header.topbar .brand-mark {
@@ -36,7 +36,7 @@ header.topbar .brand-mark svg {
 header.topbar .nav { display: flex; gap: 4px; margin-left: auto; }
 header.topbar .nav a {
   padding: 8px 14px; border-radius: var(--r-pill);
-  font-size: 14px; color: var(--ink-700); text-decoration: none;
+  font-size: 15.5px; color: var(--ink-700); text-decoration: none;
   transition: background .18s var(--ease), color .18s var(--ease);
 }
 header.topbar .nav a:hover { background: var(--brand-50); color: var(--brand-700); }
@@ -46,13 +46,13 @@ footer.footer {
   margin: 0;
   border-top: 1px solid var(--line);
   padding: var(--sp-8) 0;
-  color: var(--ink-500); font-size: 13px;
+  color: var(--ink-500); font-size: 14px;
   background: var(--surface);
 }
 footer.footer .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
 footer.footer .footer-inner { display: flex; justify-content: space-between; gap: var(--sp-4); flex-wrap: wrap; }
 footer.footer strong { color: var(--ink-900); }
-footer.footer .footer-note { font-size: 14px; line-height: 1.7; }
+footer.footer .footer-note { font-size: 15.5px; line-height: 1.7; }
 footer.footer .mt-2 { margin-top: var(--sp-2); }
 
 @media (max-width: 900px) {

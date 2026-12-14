@@ -2,8 +2,6 @@
    安护 · 急救通  —  统一视觉规范 theme.css
    全站已定稿：温柔科普 Warm Care（默认主题，无需额外声明）
    用法：五个页面统一 <link rel="stylesheet" href="assets/theme.css">
-   显式声明亦可：<html data-theme="warm">
-   其余主题仅用于风格对比预览，不要用于正式页面
    规则：不要新建样式表，不要在页面内写 <style> 覆盖变量
    ============================================================ */
 
@@ -60,60 +58,6 @@
   --sp-6: 24px; --sp-8: 32px; --sp-12: 48px; --sp-16: 64px;
 
   --ease: cubic-bezier(.22, .61, .36, 1);
-}
-
-/* 已定稿主题：显式写 data-theme="warm" 时 :root 即为该风格，无需覆盖 */
-
-/* 备选风格 A：澄净医疗（仅用于风格对比预览） */
-[data-theme="clarity"] {
-  --brand-900: #0B3B44;
-  --brand-700: #0E6B75;
-  --brand-600: #0F7C86;
-  --brand-500: #1695A0;
-  --brand-200: #BCE4E6;
-  --brand-100: #E3F3F4;
-  --brand-50:  #F1FAFA;
-  --urgent-600: #D94536;
-  --urgent-500: #EF5B45;
-  --urgent-100: #FBDCD7;
-  --urgent-50:  #FEF0ED;
-  --ink-900: #16262D;
-  --ink-700: #3C525C;
-  --ink-500: #5C727D;
-  --ink-300: #A9BAC2;
-  --line: #E2EAEE;
-  --line-soft: #EDF3F5;
-  --bg: #F5F9FA;
-  --r-sm: 12px; --r: 16px; --r-lg: 22px;
-  --sh-1: 0 2px 8px rgba(16, 60, 70, .045), 0 10px 28px rgba(16, 60, 70, .05);
-  --sh-2: 0 8px 24px rgba(16, 60, 70, .09);
-  --sh-urgent: 0 8px 22px rgba(217, 69, 54, .22);
-}
-
-/* 备选风格 B：急救响应（仅用于风格对比预览） */
-[data-theme="rescue"] {
-  --brand-900: #102A4C;
-  --brand-700: #1B4B8F;
-  --brand-600: #1D5FA8;
-  --brand-500: #3A7FC4;
-  --brand-200: #C6DCF2;
-  --brand-100: #E4EFF9;
-  --brand-50:  #F2F7FD;
-  --urgent-600: #D42E24;
-  --urgent-500: #EC4433;
-  --urgent-100: #F7C9C5;
-  --urgent-50:  #FCEDEC;
-  --ink-900: #16262D;
-  --ink-700: #3C525C;
-  --ink-500: #5C727D;
-  --ink-300: #A9BAC2;
-  --line: #E2EAEE;
-  --line-soft: #EDF3F5;
-  --bg: #F4F7FC;
-  --r-sm: 8px; --r: 10px; --r-lg: 14px;
-  --sh-1: 0 2px 6px rgba(16, 42, 76, .07), 0 8px 20px rgba(16, 42, 76, .06);
-  --sh-2: 0 8px 20px rgba(16, 42, 76, .10);
-  --sh-urgent: 0 8px 22px rgba(212, 46, 36, .22);
 }
 
 /* ============================ 基础 ============================ */
@@ -337,19 +281,3 @@ img, video { max-width: 100%; display: block; }
 }
 
 
-/* ================= 与全站一致的加深版主题（覆盖旧值） ================= */
-[data-theme="clarity"] {
-  --brand-600: #0A6E78; --brand-700: #0B5E68; --brand-500: #12909C;
-  --brand-200: #A2D8DE; --brand-100: #BEE4E8; --brand-50: #D5EDEF;
-  --line: #C6DEE2; --line-soft: #D9EAED; --bg: #DFF0F2;
-}
-[data-theme="rescue"] {
-  --brand-600: #174F91; --brand-700: #133F77; --brand-500: #2A66B0;
-  --brand-200: #A9C4EE; --brand-100: #C4D7F5; --brand-50: #D8E3FA;
-  --line: #C6D6EE; --line-soft: #D5E1F7; --bg: #DFE8FB;
-}
-[data-theme="clarity"] .topbar,
-[data-theme="rescue"] .topbar {
-  background: color-mix(in srgb, var(--brand-50) 92%, transparent);
-  border-bottom: 1px solid var(--brand-200);
-}

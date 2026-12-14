@@ -7,24 +7,16 @@
   <title>首页 · 安护急救通（个人作品）</title>
   <meta name="description" content="意外发生时，第一动作是呼叫急救，而非打开网页。安护 · 急救通覆盖日常准备与就医过程：帮助使用者在事前掌握一项处置动作，在就医过程中明确流程与费用。">
   <link rel="stylesheet" href="assets/theme.css">
-<link rel="stylesheet" href="assets/site-header.css?v=20261208d">
+<link rel="stylesheet" href="assets/site-header.css?v=20261214a">
+  <link rel="stylesheet" href="assets/site-layout.css?v=20261214c">
   <link rel="stylesheet" href="assets/home.css">
-  <script src="js/theme.js"></script>
 </head>
 <body class="page-home">
-
-  <!-- 紧急提示：全页第一条，位置高于导航 -->
-  <div class="emergency-strip" role="note" aria-label="紧急提示">
-    <div class="container emergency-strip-inner">
-      <span class="emergency-strip-tag"><span class="strip-dot" aria-hidden="true"></span>正在发生意外</span>
-      <span class="emergency-strip-text">请先拨打 <strong class="num">120</strong></span>
-    </div>
-  </div>
 
   <!-- 顶栏由 js/site.js 统一注入，五个页面共用一份 -->
   <div id="site-topbar"></div>
 
-  <main>
+  <main class="site-main site-stack">
 
     <!-- ================= Hero ================= -->
     <section class="hero">
@@ -261,48 +253,22 @@
   <!-- 页脚由 js/site.js 统一注入 -->
   <div id="site-footer"></div>
 
-  <script src="js/site.js?v=20261208c"></script>
+  <script src="js/site.js?v=20261214a"></script>
 
-<!-- 个人作品版：只保留首页，其余跳转全部关闭 -->
+<!-- 个人作品标识 -->
 <style>
-  /* 顶栏只留「首页」一个入口 */
-  .topbar .nav a:not([href^="index.html"]) { display: none !important; }
   /* 模块卡不再可点 */
   .page-home .card.module { cursor: default; }
   .page-home .card.module .module-link { opacity: .75; }
   /* 个人作品徽标 */
   .pw-badge{position:fixed;left:20px;bottom:20px;z-index:95;display:inline-flex;align-items:center;gap:8px;
     padding:9px 15px;border-radius:999px;background:rgba(255,253,248,.92);border:1px solid var(--line);
-    box-shadow:0 6px 18px rgba(58,44,34,.10);color:var(--ink-700);font-size:12.5px;line-height:1;
+    box-shadow:0 6px 18px rgba(58,44,34,.10);color:var(--ink-700);font-size:14px;line-height:1;
     backdrop-filter:blur(8px)}
   .pw-badge b{color:var(--brand-700);font-weight:700}
   .pw-badge i{width:6px;height:6px;border-radius:50%;background:var(--brand-500);font-style:normal}
-  @media (max-width:620px){ .pw-badge{left:12px;bottom:12px;font-size:11.5px;padding:7px 12px} }
+  @media (max-width:620px){ .pw-badge{left:12px;bottom:12px;font-size:14px;padding:7px 12px} }
 </style>
 <div class="pw-badge"><i></i>个人作品 · <b>首页与整体统筹</b>｜谢章明</div>
-<script>
-  /* site.js 生成顶栏后，把「首页」标为当前页 */
-  document.addEventListener('DOMContentLoaded', function () {
-    var nav = document.querySelector('.topbar .nav');
-    if (nav) {
-      /* 只留「首页」，其余入口从 DOM 里直接移掉，避免出现无效链接 */
-      Array.prototype.slice.call(nav.querySelectorAll('a')).forEach(function (a) {
-        if ((a.getAttribute('href') || '').indexOf('index.html') !== 0) a.remove();
-      });
-      var home = nav.querySelector('a');
-      if (home) {
-        home.classList.add('is-active');
-        home.setAttribute('aria-current', 'page');
-        home.removeAttribute('href');          /* 单页作品，不再跳转 */
-      }
-    }
-    /* 品牌标同样只做标识，不做跳转 */
-    var brand = document.querySelector('.topbar .brand');
-    if (brand) {
-      brand.removeAttribute('href');
-      brand.style.cursor = 'default';
-    }
-  });
-</script>
 </body>
 </html>

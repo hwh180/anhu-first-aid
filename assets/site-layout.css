@@ -1,0 +1,66 @@
+/* ============================================================================
+   site-layout.css — 全站公开页面共享结构层
+   只负责页面边界、文档流和稳定滚动条空间；组件视觉仍由各页面原样式控制。
+   ============================================================================ */
+
+html {
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+
+@media screen {
+  body {
+    background-color: #f8f1e7 !important;
+    background-image:
+      linear-gradient(rgba(255, 252, 247, .42), rgba(255, 250, 243, .50)),
+      url("images/site-watercolor-background.png") !important;
+    background-repeat: no-repeat !important;
+    background-position: center top !important;
+    background-size: cover !important;
+    background-attachment: fixed !important;
+  }
+}
+
+@supports (scrollbar-gutter: stable) {
+  html {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+  }
+}
+
+body,
+.site-main,
+.site-container,
+.site-intro,
+.site-section,
+.site-stack {
+  min-width: 0;
+}
+
+.site-main {
+  display: block;
+}
+
+.site-container {
+  box-sizing: border-box;
+  width: min(1160px, calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.site-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 620px) {
+  body {
+    background-image:
+      linear-gradient(rgba(255, 252, 247, .62), rgba(255, 250, 243, .68)),
+      url("images/site-watercolor-background.png") !important;
+    background-position: center top !important;
+  }
+
+  .site-container {
+    width: calc(100% - 28px);
+  }
+}

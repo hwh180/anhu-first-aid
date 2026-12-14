@@ -22,6 +22,7 @@
 
   /* 子页面归属：让 detail.html 也高亮「场景科普」，测算子页高亮「费用测算」 */
   var ALIAS = {
+    'personal.html': 'index.html',
     'detail.html': 'kb/knowledge.html',
     'calc/index.html': 'calc/index.html',
     'calc/calc.html': 'calc/index.html',
@@ -69,13 +70,6 @@
 
     mount.outerHTML =
       '<div class="site-header">' +
-      /* 紧急提示条：全站第一行，文案与首页一致；红条 + 顶栏合并吸顶，切页不位移 */
-      '<div class="emergency-strip" role="note" aria-label="紧急提示">' +
-        '<div class="container emergency-strip-inner">' +
-          '<span class="emergency-strip-tag"><span class="strip-dot" aria-hidden="true"></span>正在发生意外</span>' +
-          '<span class="emergency-strip-text">请先拨打 <strong class="num">120</strong></span>' +
-        '</div>' +
-      '</div>' +
       '<header class="topbar">' +
         '<div class="container topbar-inner">' +
           '<a class="brand" href="' + ROOT + 'index.html' + QS + '">' +
@@ -89,7 +83,7 @@
       '</div>';
   }
 
-  /* 吸顶整块（红条 + 顶栏）的高度会随断点变化，写入 CSS 变量供吸顶元素对齐 */
+  /* 顶栏高度会随断点变化，写入 CSS 变量供页面内吸顶元素对齐 */
   function syncHeaderHeight() {
     var header = document.querySelector('.site-header') || document.querySelector('.topbar');
     if (!header) return;
