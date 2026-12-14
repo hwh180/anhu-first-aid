@@ -207,7 +207,9 @@ details.proc[open] summary::before{transform:rotate(90deg)}
 .step-btn.active .n{background:rgba(255,255,255,.22);color:#fff}
 .step-nav .nav-spacer{flex:1;min-width:8px}
 .step-nav .main-action{align-self:center;flex:none;padding:9px 18px}
-.step-nav #opReset{align-self:center;flex:none;padding:7px 12px;font-size:12.5px}
+.step-nav #opBackScan,.step-nav #opReset{align-self:center;flex:none;padding:7px 12px;font-size:12.5px}
+.step-nav #opBackScan{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.step-nav #opBackScan:hover{background:var(--brand);color:#fff}
 
 .pane{display:none;padding:0 2px}
 .pane.active{display:block;animation:paneIn .18s ease-out}
@@ -289,8 +291,9 @@ body.modal-open{overflow:hidden}
   .step-nav .nav-label,.step-nav .nav-spacer{display:none}
   .step-btn{min-height:36px;padding:7px 6px;justify-content:center;font-size:12px;gap:5px}
   .step-btn .n{width:17px;height:17px;font-size:10px}
-  .step-nav #opReset{grid-column:1 / span 1;justify-content:center;padding:9px 6px}
-  .step-nav .main-action{grid-column:2 / span 2;text-align:center;padding:9px 6px}
+  .step-nav #opBackScan{grid-column:1 / span 1;justify-content:center;padding:9px 6px;text-align:center}
+  .step-nav #opReset{grid-column:2 / span 1;justify-content:center;padding:9px 6px}
+  .step-nav .main-action{grid-column:3 / span 1;text-align:center;padding:9px 6px}
   .layout{row-gap:22px}
 }
 @media print{
@@ -469,6 +472,7 @@ tr.is-demo td:first-child{white-space:nowrap}
     <button class="step-btn" data-pane="2"><span class="n">2</span>费用明细</button>
     <button class="step-btn" data-pane="3"><span class="n">3</span>记录与导出</button>
     <span class="nav-spacer"></span>
+    <a class="nav-btn" id="opBackScan" href="scan.html" title="返回拍照测算">← 拍照测算</a>
     <button class="nav-btn ghost op-btn" id="opReset">重置</button>
     <button class="btn primary op-btn main-action" id="opCalc">开始测算</button>
   </div>
