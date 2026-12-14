@@ -151,7 +151,6 @@
 .nav-big-body { flex: 1; min-height: 0; position: relative; background: var(--brand-50); overflow: hidden; }
 .nav-big-body > svg, .nav-big-body > img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .nav-big-tip { position: absolute; left: 14px; bottom: 14px; right: 14px; background: rgba(255, 255, 255, .94); border-radius: var(--r-sm); padding: 9px 13px; font-size: 12px; color: var(--ink-700); line-height: 1.6; }
-.nav-big-foot { padding: var(--sp-3) var(--sp-4); font-size: 12px; color: var(--ink-700); border-top: 1px solid var(--line); line-height: 1.65; }
 
 /* ---------- 地址输入（精确到街道） ---------- */
 .nav-addr-box { padding: var(--sp-4); background: var(--bg); border: 1px solid var(--line-soft); border-radius: var(--r); }
@@ -393,6 +392,171 @@ body.nav-m-precise #phoneBox #btnCopyPhone { display: none; }
 body.nav-m-precise #phoneBox > .nav-note:first-of-type { display: none; }
 body.nav-m-precise #phoneBox .nav-addr-row { margin-top: 8px; }
 body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
+
+/* ---------- 地图下方的「按顺序选」选择框 ---------- */
+.nav-pick-card { margin-top: var(--sp-3); padding: var(--sp-4); }
+.nav-pick-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.nav-pick-tag { font-size: 11.5px; font-weight: 700; color: var(--brand-700); background: var(--brand-50); border: 1px solid var(--brand-100); border-radius: var(--r-pill); padding: 3px 9px; white-space: nowrap; }
+.nav-pick-title { font-size: 14px; font-weight: 600; }
+.nav-pick-sel { width: 100%; }
+.nav-pick-locate { width: 100%; }
+.nav-pick-locate[hidden], .nav-pick-sel[hidden] { display: none !important; }
+.nav-pick-trail { display: none !important; }
+.nav-pick-hint { font-size: 11.5px; color: var(--ink-700); line-height: 1.6; margin: 6px 0 0; }
+.nav-pick-actions { display: flex; gap: 8px; margin-top: 10px; }
+.nav-pick-actions .btn { flex: 1; }
+.nav-pick-done { padding: 2px 0 4px; }
+.nav-pick-done b { font-size: 13.5px; }
+/* 选医院时的紧凑提示卡：现场照片 + 名称/距离 + 就诊优点 + 到院关键信息 + 地图联动（顶部已有地图，这里不再画小地图） */
+.nav-sum { display: flex; flex-direction: column; gap: 9px; }
+.nav-sum-top { display: flex; align-items: center; gap: 11px; }
+.nav-sum-media { width: 66px; height: 66px; flex: 0 0 66px; border-radius: var(--r-md); overflow: hidden;
+  border: 1px solid var(--line-soft); background: var(--paper, #FCF6F0); }
+.nav-sum-photo { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nav-sum-photo-ph { display: flex; align-items: center; justify-content: center; }
+.nav-sum-photo-ph svg { width: 44px; height: 44px; }
+.nav-sum-intro { min-width: 0; flex: 1; }
+.nav-sum-name { font-size: 15px; font-weight: 700; color: var(--ink-900); line-height: 1.35;
+  overflow-wrap: anywhere; }
+.nav-sum-dist { display: inline-block; margin-top: 5px; font-size: 12px; font-weight: 700; color: var(--brand-700);
+  background: var(--brand-50); border: 1px solid var(--brand-100); border-radius: var(--r-pill); padding: 3px 10px; }
+.nav-sum-why { font-size: 12px; line-height: 1.65; color: var(--ink-700); }
+.nav-sum-why b { color: var(--brand-700); }
+.nav-sum-keys { display: flex; flex-direction: column; gap: 3px; padding: 8px 10px; border-radius: var(--r-md);
+  background: var(--paper, #FBF7F3); font-size: 11.5px; line-height: 1.55; color: var(--ink-700); }
+.nav-sum-key a { color: var(--brand-700); text-decoration: none; }
+.nav-sum-act { margin-top: 1px; display: flex; gap: 8px; }
+.nav-sum-act .btn { flex: 1; }
+.nav-sum-mapbtn { width: 100%; }
+/* 整张卡可点：右上角一个「详情」提示，鼠标悬停轻微上浮 */
+.nav-sum-clickable { cursor: pointer; }
+.nav-sum-clickable:hover .nav-sum-name { color: var(--brand-700); }
+.nav-sum-more { display: inline-flex; align-items: center; gap: 3px; margin-left: auto; font-size: 11.5px;
+  font-weight: 700; color: var(--brand-700); white-space: nowrap; }
+.nav-sum-more svg { width: 12px; height: 12px; }
+.nav-sum-hd { display: flex; align-items: flex-start; gap: 8px; }
+.nav-sum-hd .nav-sum-name { flex: 1; }
+
+/* ---- 医院详情面板（底部抽屉 / 桌面居中弹窗）---- */
+.nav-sheet { position: fixed; inset: 0; z-index: 90; display: flex; align-items: flex-end; justify-content: center; }
+.nav-sheet[hidden] { display: none !important; }
+.nav-sheet-mask { position: absolute; inset: 0; background: rgba(38, 26, 18, .38); animation: navSheetFade .18s ease-out; }
+.nav-sheet-panel { position: relative; width: 100%; max-width: 560px; max-height: 88vh; display: flex; flex-direction: column;
+  background: var(--paper-2, #FFFDFB); border-radius: 18px 18px 0 0; box-shadow: 0 -8px 34px rgba(38, 26, 18, .18);
+  animation: navSheetUp .24s cubic-bezier(.22, .8, .3, 1); overflow: hidden; }
+.nav-sheet-grip { width: 40px; height: 4px; border-radius: 999px; background: var(--line); margin: 8px auto 2px; flex: 0 0 auto; }
+.nav-sheet-close { position: absolute; top: 10px; right: 10px; z-index: 2; width: 30px; height: 30px; border-radius: 50%;
+  border: 1px solid var(--line-soft); background: rgba(255, 253, 251, .92); color: var(--ink-700);
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+.nav-sheet-close:hover { background: #fff; color: var(--ink-900); }
+.nav-sheet-body { overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 4px 16px calc(20px + env(safe-area-inset-bottom, 0px)); }
+body.nav-sheet-on { overflow: hidden; }
+@keyframes navSheetUp { from { transform: translateY(26px); opacity: .6; } to { transform: none; opacity: 1; } }
+@keyframes navSheetFade { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 720px) {
+  .nav-sheet { align-items: center; }
+  .nav-sheet-panel { border-radius: 16px; max-height: 86vh; }
+  .nav-sheet-grip { display: none; }
+  .nav-sheet-body { padding-top: 16px; }
+}
+
+/* 详情内容 */
+.nav-dt-gallery { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; scroll-snap-type: x mandatory; }
+.nav-dt-shot { flex: 1 0 118px; min-width: 118px; height: 104px; border-radius: var(--r-md); overflow: hidden;
+  border: 1px solid var(--line-soft); background: var(--paper, #FCF6F0); scroll-snap-align: start; }
+.nav-dt-shot:only-child { flex: 1 0 100%; }
+.nav-dt-shot img { cursor: zoom-in; }
+.nav-dt-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.nav-dt-shot-ph { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  font-size: 10.5px; color: var(--ink-500); }
+.nav-dt-shot-ph svg { width: 34px; height: 34px; }
+.nav-dt-title { font-size: 17px; font-weight: 800; color: var(--ink-900); line-height: 1.4; margin: 12px 30px 0 0; overflow-wrap: anywhere; }
+.nav-dt-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.nav-dt-tag { font-size: 11px; font-weight: 700; border-radius: var(--r-pill); padding: 3px 9px;
+  background: var(--brand-50); border: 1px solid var(--brand-100); color: var(--brand-700); }
+.nav-dt-tag-soft { background: var(--paper, #FBF7F3); border-color: var(--line-soft); color: var(--ink-700); font-weight: 600; }
+.nav-dt-sec { margin-top: 16px; }
+.nav-dt-h { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--ink-900);
+  letter-spacing: .02em; margin-bottom: 7px; }
+.nav-dt-h i { width: 3px; height: 12px; border-radius: 2px; background: var(--brand-500, #C47A48); display: inline-block; }
+.nav-dt-p { font-size: 12.5px; line-height: 1.7; color: var(--ink-700); }
+.nav-dt-p b { color: var(--brand-700); }
+.nav-dt-rows { display: flex; flex-direction: column; gap: 6px; }
+.nav-dt-row { display: flex; gap: 8px; font-size: 12px; line-height: 1.6; color: var(--ink-700); }
+.nav-dt-row k { flex: 0 0 44px; color: var(--ink-500); font-weight: 700; }
+.nav-dt-row v { flex: 1; min-width: 0; }
+.nav-dt-row v a { color: var(--brand-700); text-decoration: none; font-weight: 700; }
+.nav-dt-travel { display: flex; flex-direction: column; gap: 5px; }
+.nav-dt-tv { display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: var(--r-sm, 8px);
+  background: var(--paper, #FBF7F3); border: 1px solid transparent; font-size: 12px; color: var(--ink-700); }
+.nav-dt-tv.is-on { border-color: var(--brand-200, #EBC9AC); background: var(--brand-50); color: var(--brand-700); font-weight: 700; }
+.nav-dt-tv .t { flex: 1; }
+.nav-dt-flows { counter-reset: dtf; display: flex; flex-direction: column; gap: 6px; }
+.nav-dt-flow { display: flex; gap: 8px; font-size: 12px; line-height: 1.6; color: var(--ink-700); }
+.nav-dt-flow em { flex: 0 0 18px; height: 18px; border-radius: 50%; background: var(--brand-50); color: var(--brand-700);
+  font-style: normal; font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-top: 2px; }
+.nav-dt-note { margin-top: 14px; font-size: 11px; line-height: 1.6; color: var(--ink-500); }
+/* 操作条贴住面板底部：小屏滚动时也能随手点到「拨打电话」 */
+.nav-dt-acts { position: sticky; bottom: 0; display: flex; gap: 8px; margin-top: 14px;
+  padding: 10px 0 2px; background: linear-gradient(180deg, rgba(255, 253, 251, 0) 0%, var(--paper-2, #FFFDFB) 32%); }
+.nav-dt-acts .btn { flex: 1; }
+
+/* 第4步选医院时：下拉下方实时提示（照片 / 距离 / 就诊优点 / 到院信息 / 地图联动） */
+.nav-pick-hospinfo { margin-top: 10px; padding: 11px; border: 1px solid var(--line-soft); border-radius: var(--r-md); background: var(--paper, #FFFDFB); }
+.nav-pick-hospinfo[hidden] { display: none !important; }
+/* 完成态：发给家人的多模式分享 */
+.nav-share-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+.nav-share-title { font-size: 14px; font-weight: 700; color: var(--ink-900); }
+.nav-share-sub { font-size: 11.5px; color: var(--ink-600); }
+.nav-share-modes { display: flex; gap: 6px; margin-bottom: 8px; }
+.nav-share-modes button { flex: 1; padding: 7px 4px; font-size: 12px; font-weight: 600; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink-700); }
+.nav-share-modes button.is-on { background: var(--brand-50); color: var(--brand-700); border-color: var(--brand-100); box-shadow: inset 0 0 0 1px var(--brand-100); }
+.nav-share-text { width: 100%; min-height: 96px; resize: vertical; }
+.nav-share-acts { display: flex; gap: 8px; margin-top: 8px; }
+.nav-share-acts .btn { flex: 1; }
+.nav-restart { width: 100%; margin-top: 8px; }
+.nav-pick-trail { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.nav-pick-chip { font-size: 11px; color: var(--brand-700); background: var(--brand-50); border: 1px solid var(--brand-100); border-radius: var(--r-pill); padding: 2px 8px; }
+.nav-pick-arrow { font-size: 11px; color: var(--ink-700); }
+.nav-pick-muted { font-size: 11px; color: var(--ink-700); }
+/* 精简后的当前位置条：紧跟在选择框下面 */
+.nav-loc-bar { margin-top: var(--sp-3); display: flex; align-items: center; gap: 8px; padding: 10px 14px; }
+.nav-loc-bar-label { font-size: 12px; color: var(--ink-700); white-space: nowrap; }
+.nav-loc-bar-name { flex: 1; min-width: 0; font-size: 13px; font-weight: 600; color: var(--brand-700);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-loc-bar .btn { flex: none; }
+/* 不再展示的冗余定位区块：节点保留给原有脚本读取，界面上不出现 */
+#addrBox, #phoneBox, #locDiag, #locWrongRow, #locToolsRow, #locHint { display: none !important; }
+
+/* ===== 按草图重排：步骤条 → 地图 → 选择框 → 现在在哪，单列自上而下 =====
+   原站用 Grid 把地图固定在左列、内容放右列；这里改成一条竖线。 */
+body.nav-step-on .nav-split {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: var(--sp-4) !important;
+}
+body.nav-step-on .nav-side {
+  order: -1 !important;
+  position: static !important;
+  align-self: stretch !important;
+  top: auto !important;
+  z-index: auto !important;
+  margin-top: 0 !important;
+}
+/* 地图完整展示，不再收成一条横条 */
+body.nav-step-on .nav-side .nav-map-view { display: block !important; height: clamp(170px, 22vh, 260px) !important; }
+/* 原站各步骤的大卡片不再出现：内容只在下方选择框里原地切换 */
+body.nav-step-on .nav-main { display: none !important; }
+body.nav-step-on .nav-side.is-collapsed .nav-map-view { display: block !important; }
+body.nav-step-on .nav-side.is-collapsed .nav-map-card { padding: var(--sp-4) !important; }
+body.nav-step-on .nav-side.is-collapsed .nav-map-head { padding: var(--sp-4) var(--sp-4) 0 !important; }
+body.nav-step-on .nav-side.is-collapsed .nav-map-title { white-space: normal !important; }
+body.nav-step-on .nav-side .nav-map-toggle { display: none !important; }
+body.nav-step-on .nav-side .nav-map-foot { display: block !important; }
+/* 首屏的「现在在哪」由底部位置条承担，原第 1 步大卡片不再出现 */
+body.nav-step-on .nav-col[data-nav-step="1"] { display: none !important; }
 </style>
 </head>
 <body>
@@ -579,17 +743,6 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
       <p class="nav-note mt-3">带「按情况」标记的步骤是照你选的情况加进来的。勾掉的步骤只记在这一页里，刷新会清空，不会留下任何个人信息。</p>
     </section>
 
-    <!-- 分享 -->
-    <section class="card mt-6" data-nav-step="5" aria-labelledby="shareH">
-      <div class="nav-panel-h"><span class="nav-idx">06</span><h2 class="h3" id="shareH">把这段发给家人</h2></div>
-      <div class="flex items-center justify-between gap-3 wrap mb-4">
-        <p class="small muted">纯文字，对方不用装任何应用，截图也能看。</p>
-        <button class="btn btn-soft btn-sm" id="btnCopy" type="button">复制文字</button>
-      </div>
-      <label class="nav-sr" for="shareText">可复制的就医信息</label>
-      <textarea class="nav-copy" id="shareText" readonly></textarea>
-    </section>
-
     </div><!-- /.nav-main -->
 
     <!-- 地图独立栏：脱离步骤控制，桌面 sticky 常驻右侧（任何步骤都能看）；
@@ -617,8 +770,67 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
       </div>
     </section>
 
+    <!-- 地图下方：按顺序选择框（一次只出现一个问题，功能沿用原有 setter） -->
+    <section class="card nav-pick-card" aria-labelledby="pickLabel">
+      <div class="nav-pick-head">
+        <span class="nav-pick-tag" id="pickTag">第 1 / 4 步</span>
+        <span class="nav-pick-title">按顺序选</span>
+      </div>
+      <div id="pickBody">
+        <div class="field">
+          <span class="field-label" id="pickLabel">你在哪个区？</span>
+          <select class="select nav-pick-sel" id="pickSel"></select>
+          <button class="btn btn-primary nav-pick-locate" id="pickLocateBtn" type="button" hidden>获取精准位置</button>
+        </div>
+        <p class="nav-pick-hint" id="pickHint"></p>
+        <div class="nav-pick-hospinfo" id="pickHospInfo" hidden></div>
+        <div class="nav-pick-actions">
+          <button class="btn btn-soft btn-sm" id="pickPrev" type="button">上一步</button>
+          <button class="btn btn-primary btn-sm" id="pickNext" type="button">下一步</button>
+        </div>
+      </div>
+      <div class="nav-pick-done" id="pickDone" hidden>
+        <div class="nav-share-head">
+          <span class="nav-share-title">把这段发给家人</span>
+          <span class="nav-share-sub">选个版本，字也能直接改</span>
+        </div>
+        <div class="nav-share-modes" id="shareModes" role="group" aria-label="文案版本">
+          <button type="button" data-smode="brief">一句话</button>
+          <button type="button" data-smode="addr">带地址</button>
+          <button type="button" data-smode="full">完整指引</button>
+        </div>
+        <label class="nav-sr" for="shareText">发给家人的就医信息，可直接修改</label>
+        <textarea class="nav-copy nav-share-text" id="shareText"></textarea>
+        <div class="nav-share-acts">
+          <button class="btn btn-primary btn-sm" id="btnCopy" type="button">复制文字</button>
+          <button class="btn btn-soft btn-sm" id="btnShareReset" type="button">恢复推荐文案</button>
+        </div>
+        <button class="btn btn-soft btn-sm nav-restart" id="pickRestart" type="button">重新按顺序选</button>
+      </div>
+      <div class="nav-pick-trail" id="pickTrail"></div>
+    </section>
+
+    <!-- 选择框下面的当前位置条：只显示位置，重新定位沿用原有按钮逻辑 -->
+    <section class="card nav-loc-bar" aria-label="当前位置">
+      <span class="nav-loc-bar-label">现在在哪：</span>
+      <strong class="nav-loc-bar-name" id="navLocBarName" title="">正在确认…</strong>
+      <button class="btn btn-soft btn-sm" id="btnLocBarRefresh" type="button">重新定位</button>
+    </section>
+
     </aside>
     </div><!-- /.nav-split -->
+
+    <!-- 医院详情：点提示卡进入，从底部拉起（桌面居中），内容沿用选院时的同一份数据 -->
+    <div class="nav-sheet" id="hospSheet" hidden>
+      <div class="nav-sheet-mask" data-sheet-close></div>
+      <div class="nav-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="hospSheetTitle">
+        <div class="nav-sheet-grip" aria-hidden="true"></div>
+        <button class="nav-sheet-close" type="button" data-sheet-close aria-label="关闭医院详情">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <div class="nav-sheet-body" id="hospSheetBody"></div>
+      </div>
+    </div>
 
     <!-- 手机端分步导航底部操作条：桌面端隐藏 -->
     <div class="nav-stepnav" id="navStepNav" hidden>
@@ -660,7 +872,6 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
       </div>
     </div>
     <div class="nav-big-body" id="mapBigBody"></div>
-    <div class="nav-big-foot">地图数据来自在线地图服务。未配置 Key 时显示的是位置关系示意图，不是地图。路线与时间为估算或路径规划结果，实际请以现场标志与导航为准。</div>
   </div>
 </div>
 
@@ -676,7 +887,7 @@ body.nav-m-precise #phoneBox #btnCopyMyLoc { width: 100%; }
 <script src="nav/assets/location.js?v=20261115a"></script>
 <script src="nav/assets/amap.js?v=20261115a"></script>
 <script src="nav/assets/capabilities.js?v=20261115a"></script>
-<script src="nav/assets/nav-app.js?v=20261209b"></script>
+<script src="nav/assets/nav-app.js?v=20261213r"></script>
 <script>
   /* 放大按钮有两个（卡片内 + 地图上），统一绑定 */
   document.getElementById('btnMapExpand2').addEventListener('click', function () {

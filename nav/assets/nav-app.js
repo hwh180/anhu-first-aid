@@ -68,29 +68,53 @@
   };
 
   var NAV_SITUATIONS = [
-    { id: 'chest',  label: '胸口痛 / 胸闷', sub: '压着疼、喘不上气', icon: 'heart',
+    { id: 'chest',  label: '胸口痛 / 胸闷', sub: '压着疼、冒冷汗，痛到左臂或下巴', icon: 'heart',
       need: ['胸痛中心', '24h急诊'], flow: 'emergency',
       tip: '先让人坐下，别自己开车；顺手记一下不舒服是从几点开始的，医生会问。' },
-    { id: 'stroke', label: '口角歪 / 说话不清', sub: '一侧没力气、含糊', icon: 'brain',
+    { id: 'stroke', label: '口角歪 / 说话不清', sub: '一边脸歪、手脚无力、说话含糊', icon: 'brain',
       need: ['卒中中心', '24h急诊'], flow: 'emergency',
       tip: '记住症状出现的时间很重要。别给喂水喂饭，也别自己开车颠簸。' },
-    { id: 'bleed',  label: '外伤出血', sub: '割伤、碰撞后流血', icon: 'drop',
+    { id: 'choke',  label: '异物卡喉 / 窒息', sub: '突然说不出话、双手掐脖子', icon: 'breath',
+      need: ['24h急诊'], flow: 'emergency',
+      tip: '立刻做海姆立克急救，同时让人打 120；别用手盲目去抠。' },
+    { id: 'faint',  label: '昏迷 / 叫不醒', sub: '叫不应、意识模糊、反应迟钝', icon: 'brain',
+      need: ['24h急诊'], flow: 'emergency',
+      tip: '别强行喂水喂药，把人侧躺防止呕吐呛到；记清楚什么时候开始叫不应。' },
+    { id: 'breath', label: '呼吸费力', sub: '喘不上气、憋得慌、没法平躺', icon: 'breath',
+      need: ['24h急诊'], flow: 'emergency',
+      tip: '让人保持舒服的坐位，别平躺。松开领口，路上别说话太多。' },
+    { id: 'bleed',  label: '外伤出血', sub: '割伤、撞伤后流血不止', icon: 'drop',
       need: ['创伤中心', '24h急诊'], flow: 'emergency',
       tip: '路上继续用干净布压住伤口，别反复掀开看。带上一份正在吃的药名。' },
-    { id: 'burn',   label: '烧烫伤', sub: '热水、蒸汽、明火', icon: 'flame',
+    { id: 'fall',   label: '摔倒 / 骨折', sub: '摔伤后疼、肿、变形或不能动', icon: 'drop',
+      need: ['创伤中心', '24h急诊'], flow: 'emergency',
+      tip: '别随意搬动，尤其怀疑脊柱、髋部受伤；找硬板或原地等急救，别扶着走。' },
+    { id: 'burn',   label: '烧烫伤', sub: '热水、蒸汽、明火、化学品灼伤', icon: 'flame',
       need: ['烧伤科', '24h急诊'], flow: 'emergency',
       tip: '先用流动凉水冲够时间，别抹牙膏酱油，也别自己挑破水泡。' },
-    { id: 'child',  label: '孩子发热 / 抽搐', sub: '婴幼儿突然不舒服', icon: 'child',
+    { id: 'child',  label: '孩子发热 / 抽搐', sub: '婴幼儿高烧、抽搐、精神差', icon: 'child',
       need: ['儿科急诊', '24h急诊'], flow: 'emergency',
       prefer: ['h4', 'h7'], preferNote: '儿童专科，看孩子更对口',
       tip: '带上疫苗本和近期用药记录。孩子的东西交给一个人专门拿，别全家都找。' },
-    { id: 'breath', label: '呼吸费力', sub: '喘不上气、憋得慌', icon: 'breath',
-      need: ['24h急诊'], flow: 'emergency',
-      tip: '让人保持舒服的坐位，别平躺。松开领口，路上别说话太多。' },
-    { id: 'poison', label: '误食 / 中毒', sub: '吃错东西、接触不明物', icon: 'flask',
+    { id: 'poison', label: '误食 / 中毒', sub: '吃错药或食物、接触不明化学品', icon: 'flask',
       need: ['血液净化', '24h急诊'], flow: 'emergency',
       tip: '把包装、瓶子或剩余物一起带去医院，比口头描述有用得多。' },
-    { id: 'usual',  label: '普通不适 / 复诊', sub: '不急，但需要看医生', icon: 'care',
+    { id: 'abdomen', label: '剧烈腹痛', sub: '肚子剧痛、板硬、呕血或便血', icon: 'care',
+      need: ['24h急诊'], flow: 'emergency',
+      tip: '别自行吃止痛药或泻药，会掩盖病情；记清楚哪里最疼、从几点开始。' },
+    { id: 'allergy', label: '过敏 / 起疹', sub: '皮疹、嘴唇肿、喉咙发紧', icon: 'flask',
+      need: ['24h急诊'], flow: 'emergency',
+      tip: '喉咙发紧或喘不上气可能是过敏性休克，直接打 120；带上可疑食物或药物。' },
+    { id: 'fever',  label: '发烧 / 高热', sub: '体温高、寒战、浑身酸痛（成人）', icon: 'care',
+      need: ['24h急诊'], flow: 'emergency',
+      tip: '先量体温记下来，别捂厚被子；带上近期用药和出差旅行情况。' },
+    { id: 'heat',   label: '中暑', sub: '高温后头晕、无汗、意识模糊', icon: 'flame',
+      need: ['24h急诊'], flow: 'emergency',
+      tip: '先移到阴凉处、解开衣物降温；别大量灌冰水，意识不清要防呛。' },
+    { id: 'bite',   label: '动物 / 蛇虫咬伤', sub: '被咬后伤口肿、麻木、渗血', icon: 'drop',
+      need: ['创伤中心', '24h急诊'], flow: 'emergency',
+      tip: '把动物拍下来给医生看，伤口别切开、别吸吮；狂犬疫苗越早打越好。' },
+    { id: 'usual',  label: '普通不适 / 复诊', sub: '不急，但要门诊看或复诊取药', icon: 'care',
       need: ['24h急诊'], flow: 'outpatient',
       tip: '不急的话，白天去门诊更从容。带上既往病历和检查单，能少做重复检查。' }
   ];
@@ -105,9 +129,21 @@
       { t: '出发前记下症状出现的时间', d: '溶栓有时间窗，这个钟点会直接决定医生怎么治。', pit: '别给喂水喂饭，路上颠簸也尽量避免。', bring: '手机备忘录、既往病历' },
       { t: '到院直接说「怀疑卒中，走卒中绿道」', d: '卒中中心会先做头颅影像，家属提前把检查单收好。', pit: '别先带去做常规体检或排队挂号，时间最要紧。', bring: '身份证、医保卡、既往用药清单' }
     ],
+    choke: [
+      { t: '先做海姆立克，同时让人打 120', d: '异物卡喉的黄金时间只有几分钟，别等送到医院再处理。', pit: '别用手盲目抠，也别倒提拍背，可能把异物推得更深。', bring: '手机、可疑食物包装' },
+      { t: '到院直接说「异物卡喉」', d: '急诊会按气道梗阻优先处理，说清楚卡了什么、卡了多久。', pit: '别因为咳出来一点就当作没事，仍可能有残留。', bring: '身份证、医保卡' }
+    ],
+    faint: [
+      { t: '让人侧躺，别喂水喂药', d: '昏迷时喂东西容易呛进肺里，侧躺能防呕吐物堵住气道。', pit: '别掐人中、别摇晃，也别扶着硬走。', bring: '手机备忘录、正在吃的药盒' },
+      { t: '记清什么时候叫不应', d: '昏迷多久、有没有抽搐，医生据此判断原因。', pit: '别只说「晕了一会儿」，尽量说具体钟点。', bring: '身份证、医保卡、既往病历' }
+    ],
     bleed: [
       { t: '路上持续压迫伤口，别反复查看', d: '用干净布或毛巾压住，浸透了就在上面再加一层。', pit: '反复掀开看会让刚凝住的血又流起来。', bring: '干净毛巾、备用衣物' },
       { t: '到院说清受伤原因和时间', d: '是割伤、撞伤还是坠落，医生要据此判断有没有深部损伤。', pit: '若伤口里有异物，别自己拔，交给医生处理。', bring: '正在吃的抗凝药名、既往病历' }
+    ],
+    fall: [
+      { t: '别随意搬动，先固定受伤部位', d: '怀疑脊柱、髋部骨折时乱搬可能造成二次伤害，先让伤者原地不动。', pit: '别扶着伤者走路，也别揉搓肿起来的地方。', bring: '硬板或木板（搬运用）、保暖衣物' },
+      { t: '到院说清怎么摔的、哪里最疼', d: '摔的高度、着地部位、有没有撞到头，医生都要问。', pit: '头部着地的即使当时没事，也要让医生评估。', bring: '身份证、医保卡、正在吃的抗凝药名' }
     ],
     burn: [
       { t: '先用流动凉水冲够时间再出发', d: '冲够时间能明显减轻后续损伤，别急着往医院跑而跳过这一步。', pit: '别抹牙膏、酱油、香灰，也别自己挑破水泡。', bring: '干净纱布或保鲜膜（覆盖用，不包扎过紧）' },
@@ -124,6 +160,26 @@
     poison: [
       { t: '把包装、瓶子或剩余物一起带上', d: '成分和剂量比口头描述有用得多，医生据此决定要不要洗胃或血液净化。', pit: '别自行催吐，也别给喝牛奶、盐水「解毒」。', bring: '原包装 / 瓶子 / 剩余物、拍照备份' },
       { t: '到院直接说明接触了什么、多久了', d: '说清名称、大约量、发生时间，能省下大量判断时间。', pit: '不确定成分时把包装给医生看，别靠猜。', bring: '包装、医保卡、陪人家属联系方式' }
+    ],
+    abdomen: [
+      { t: '先别吃止痛药、别喝水', d: '剧痛时进食或止痛可能掩盖病情，也可能影响急诊手术安排。', pit: '别因为「忍一忍就好」拖着，越早评估越安全。', bring: '既往腹部检查单、正在吃的药盒' },
+      { t: '到院说清哪里最疼、从几点开始', d: '疼痛位置和开始时间是判断急腹症的关键线索。', pit: '别只说「肚子疼」，说清是上腹、下腹还是转移过来的。', bring: '身份证、医保卡' }
+    ],
+    allergy: [
+      { t: '看有没有喉咙发紧、喘不上气', d: '这是过敏性休克的征兆，出现就直接打 120，别自己开车。', pit: '别等皮疹自己消退，气道问题进展很快。', bring: '可疑食物 / 药物包装、既往过敏记录' },
+      { t: '到院说明接触了什么', d: '吃了什么、被什么叮咬、用过什么药，说清能省下判断时间。', pit: '不确定就带实物或拍照，别靠回忆猜名字。', bring: '包装、医保卡、正在吃的药盒' }
+    ],
+    fever: [
+      { t: '先量体温记下来，别捂厚被子', d: '体温数值和变化比「感觉很烫」有用，捂汗反而降不下温。', pit: '别自己混着吃多种退烧药。', bring: '体温记录、近期用药盒' },
+      { t: '到院说清烧了几天、有没有外地旅行史', d: '持续时间和外出史会影响医生要查的方向。', pit: '别只说「发烧」，把开始日期和最高体温记准。', bring: '身份证、医保卡、近期化验单' }
+    ],
+    heat: [
+      { t: '先移到阴凉处降温再出发', d: '解开衣物、扇风补水，别到了医院才处理。', pit: '意识不清时别灌水，容易呛到；也别一次猛喝冰水。', bring: '药物清单、矿泉水' },
+      { t: '到院说明在高温下待了多久', d: '暴晒时间和体温高度决定是中暑还是需要紧急降温的热射病。', pit: '别以为凉快了就没事，高热可能反复。', bring: '身份证、医保卡' }
+    ],
+    bite: [
+      { t: '伤口先冲洗，把动物拍下来', d: '用流动清水和肥皂冲洗伤口，医生需要据此决定疫苗和被动免疫。', pit: '别用嘴吸吮、别切开伤口、别把止血带扎得过紧。', bring: '动物照片、伤口照片' },
+      { t: '到院说清什么时候被咬的', d: '狂犬疫苗越早越好，时间记准能少走弯路。', pit: '别等伤口结痂才想起来打疫苗。', bring: '身份证、医保卡、既往疫苗记录' }
     ],
     usual: [
       { t: '先想清楚要挂哪个科', d: '不确定就在导诊台问一句，比自己猜要快。', pit: '挂错科往往要退号重排，一上午就过去了。', bring: '既往病历、检查单' },
@@ -165,22 +221,31 @@
   };
 
   var TRAVELS = [
-    { id: 'car',       name: '自己开车 / 打车', short: '开车',  factor: 1,    api: 'car'  },
-    { id: 'ambulance', name: '救护车',          short: '救护车', factor: .85,  api: 'car'  },
-    { id: 'walk',      name: '步行 / 公交',      short: '步行',  factor: 2.5,  api: 'walk' }
+    { id: 'car',       name: '自己开车 / 打车', short: '开车',  factor: 1,    api: 'car'    },
+    { id: 'ambulance', name: '救护车',          short: '救护车', factor: .85,  api: 'car'    },
+    { id: 'walk',      name: '步行',            short: '步行',  factor: 2.6,  api: 'walk'    },
+    { id: 'transit',   name: '公交 / 地铁',     short: '公交',  factor: 1.8,  api: 'transit' }
   ];
 
   /* 真实医院的能力依据：认证索引（NavCapability）+ POI 的客观类型字段。
      命中认证标签的医院排序优先，理由是「已核对」而不是关键词猜测。 */
   var MATCH_WORDS = {
-    chest:  ['胸痛中心', '心血管', '心脏', '胸科', '胸痛', '三级甲等', '综合医院'],
-    stroke: ['高级卒中中心', '卒中', '脑科', '神经', '三级甲等', '综合医院'],
-    bleed:  ['创伤中心', '急救中心', '创伤', '外科', '三级甲等', '综合医院'],
-    burn:   ['烧伤', '三级甲等', '综合医院'],
-    child:  ['儿童医院', '儿科 / 妇幼', '妇幼', '妇产', '儿科', '妇幼保健'],
-    breath: ['呼吸', '胸科', '心肺', '三级甲等', '综合医院'],
-    poison: ['中毒', '急救中心', '急诊', '三级甲等', '综合医院'],
-    usual:  ['三级甲等', '综合医院', '基层医疗机构']
+    chest:   ['胸痛中心', '心血管', '心脏', '胸科', '胸痛', '三级甲等', '综合医院'],
+    stroke:  ['高级卒中中心', '卒中', '脑科', '神经', '三级甲等', '综合医院'],
+    choke:   ['急诊', '急救中心', '耳鼻喉', '三级甲等', '综合医院'],
+    faint:   ['急诊', '急救中心', '神经', '三级甲等', '综合医院'],
+    bleed:   ['创伤中心', '急救中心', '创伤', '外科', '三级甲等', '综合医院'],
+    fall:    ['创伤中心', '骨科', '急救中心', '三级甲等', '综合医院'],
+    burn:    ['烧伤', '三级甲等', '综合医院'],
+    child:   ['儿童医院', '儿科 / 妇幼', '妇幼', '妇产', '儿科', '妇幼保健'],
+    breath:  ['呼吸', '胸科', '心肺', '三级甲等', '综合医院'],
+    poison:  ['中毒', '急救中心', '急诊', '三级甲等', '综合医院'],
+    abdomen: ['急诊', '外科', '消化', '三级甲等', '综合医院'],
+    allergy: ['急诊', '皮肤科', '过敏', '三级甲等', '综合医院'],
+    fever:   ['急诊', '感染科', '发热门诊', '三级甲等', '综合医院'],
+    heat:    ['急诊', '急救中心', '三级甲等', '综合医院'],
+    bite:    ['急诊', '外科', '传染', '三级甲等', '综合医院'],
+    usual:   ['三级甲等', '综合医院', '基层医疗机构']
   };
 
   /* ==========================================================
@@ -303,7 +368,7 @@
   }
   function minutes(km, t) {
     var v = t || travel();
-    var speed = { car: 26, ambulance: 32, walk: 9 }[v.id] || 26;
+    var speed = { car: 26, ambulance: 32, walk: 5, transit: 18 }[v.id] || 26;
     var base = v.id === 'ambulance' ? 4 : (v.id === 'car' ? 6 : 2);
     return Math.max(3, Math.round(km / speed * 60 + base));
   }
@@ -313,13 +378,18 @@
   }
   function measure(h) {
     var km = hospitalKm(h);
-    // 路径规划只对「当前选中的那家」生效，不能把它的距离套到所有医院上
-    var useRoute = !!(state.routeInfo && state.hospital === h.id);
-    var baseMin = useRoute ? state.routeInfo.min : minutes(km, TRAVELS[0]);
+    // 路径规划只对「当前选中的那家、且按当前出行方式」生效，不能套到别家或用错方式
+    var useRoute = !!(state.routeInfo && state.hospital === h.id &&
+                      state.routeInfo.mode === travel().api);
+    if (useRoute) {
+      // 规划结果已经是「当前这种方式」的真实用时，直接返回，绝不再乘倍率
+      return { km: state.routeInfo.km, min: state.routeInfo.min, real: true };
+    }
+    // 没有匹配的实时路线：按当前出行方式自己的速度估算（不叠加 factor）
     return {
-      km: useRoute ? state.routeInfo.km : Math.round(km * 10) / 10,
-      min: Math.max(1, Math.round(baseMin * travel().factor)),
-      real: useRoute
+      km: Math.round(km * 10) / 10,
+      min: minutes(km, travel()),
+      real: false
     };
   }
 
@@ -882,10 +952,12 @@
         '。城市中心不代表你的位置，所以这里先不给公里数和分钟数。选一下「所在区」或点「获取我的精确位置」，马上就有真实结果。</p>';
       return;
     }
-    var baseMin = state.routeInfo ? state.routeInfo.min : minutes(hospitalKm(h), TRAVELS[0]);
+    var km = hospitalKm(h);
     var src = state.routeInfo ? '在线路径规划' : (window.NavMap && window.NavMap.webKey() ? '正在算路线…' : '按内置距离估算');
     var rows = TRAVELS.map(function (t) {
-      var min = Math.max(1, Math.round(baseMin * t.factor));
+      // 当前出行方式若有匹配真实路线就用它，否则按该方式自己的速度独立估算，不再叠加倍率
+      var min = (state.routeInfo && t.api === state.routeInfo.mode)
+        ? state.routeInfo.min : minutes(km, t);
       var on = t.id === state.travel;
       return '<button type="button" class="nav-travel' + (on ? ' is-on' : '') + '" data-travel="' + t.id + '">' +
         '<span class="nav-travel-n">' + esc(t.name) + '</span>' +
@@ -898,7 +970,7 @@
       (state.routeError ? '　·　接口没连上，已用估算' : '') + '</div></div>' +
       '<span class="chip">当前：' + esc(travel().name) + '</span></div>';
     box.innerHTML = head + '<div class="nav-travel-row">' + rows + '</div>' +
-      '<p class="nav-note mt-3">点上面任一行可以换出行方式。救护车按驾车时间打折估算；步行 / 公交为粗略估算，不掌握实时路况与床位。</p>';
+      '<p class="nav-note mt-3">点上面任一行可以换出行方式。步行、公交 / 地铁分别按各自速度估算；如已连上地图，当前方式会显示在线规划的真实用时。均不掌握实时路况与床位。</p>';
   }
 
   /* ==========================================================
@@ -924,6 +996,12 @@
   function renderLoc() {
     var info = state.locInfo;
     $('locName').textContent = info && info.address ? info.address : (info ? info.shortLabel : state.originLabel);
+    var bar = $('navLocBarName');
+    if (bar) {
+      var shortName = (info && (info.shortLabel || info.address)) || state.cityName || state.originLabel || '还没确定';
+      bar.textContent = shortName;
+      bar.title = info && info.address ? info.address : shortName;
+    }
     $('locSub').textContent = !hasPrecise()
       ? (state.cityName || '当前城市') + '　·　还不知道你具体在哪'
       : (state.dataSource === 'real'
@@ -1309,58 +1387,70 @@
       if (panel) panel.hidden = !on;
     });
   }
-  function shareText() {
+  /* 发给家人的文案：三种模式，尽量短；用户还能在文本框里自己改 */
+  var shareMode = 'brief';
+  var shareEdited = false;
+  var SHARE_MODES = ['brief', 'addr', 'full'];
+  function shareText(mode) {
+    mode = SHARE_MODES.indexOf(mode) >= 0 ? mode : shareMode;
     var sit = byId(NAV_SITUATIONS, state.situation);
     var h = byId(state.hospitals, state.hospital);
-    var flow = buildFlow();
-    var lines = ['【去哪就医 · 给家人的一段话】', ''];
-    lines.push('情况：' + (sit ? sit.label : '还没选'));
-    lines.push('出发点：' + state.originLabel + '（' + travel().name + '）');
-    if (state.locInfo && state.locInfo.address) lines.push('详细地址：' + state.locInfo.address);
-    lines.push(accuracyText(state.locInfo));
-    if (state.farNote) lines.push('说明：' + state.farNote);
+    var where = state.originLabel || '当前位置';
+    var addr = state.locInfo && state.locInfo.address ? state.locInfo.address : '';
+    var sitLabel = sit ? sit.label : '身体不舒服';
+    var dist = '';
     if (h) {
       var m = measure(h);
-      lines.push('建议医院：' + h.name);
-      lines.push(hasPrecise()
-        ? '大概多远：' + m.km.toFixed(1) + ' km，' + travel().name + '约 ' + m.min + ' 分钟' +
-          (state.routeInfo ? '（在线路径规划）' : '（估算）')
-        : '距离：还没拿到我的精确位置，这段先不算路程');
-      if (state.dataSource === 'real') {
-        lines.push('医院地址：' + (h.address || '暂未收录'));
-        if (h.tel) lines.push('医院电话：' + h.tel);
-        if (h.certs && h.certs.length) {
-          lines.push('认证信息：' + h.certs.map(function (c) { return c.label; }).join('、') +
-                     '（来源：' + h.certs[0].source + '）');
-        } else {
-          lines.push('医院类型：' + (h.caps || []).join('、') + '（依据地图分类字段）');
-        }
-        if (state.routeInfo && state.routeInfo.instructions.length) lines.push('路线：' + state.routeInfo.instructions[0]);
-      } else {
-        lines.push('能力标签：' + h.caps.join('、'));
-        if (state.routeInfo && state.routeInfo.instructions.length) lines.push('路线：' + state.routeInfo.instructions[0]);
-        lines.push('');
-        lines.push('到院先找：');
-        lines.push('· 门：' + h.gate);
-        lines.push('· 停车：' + h.park);
-        lines.push('· 夜间：' + h.night);
-        lines.push('· 位置：' + h.where);
-      }
-    } else lines.push('建议医院：还没选，点一下医院卡的「看到院指引」就有了');
-    lines.push('');
-    lines.push('接下来（' + flow.label + '）：');
-    flow.steps.forEach(function (s, i) {
-      lines.push((i + 1) + '. ' + s.t + ' — ' + s.d);
-      lines.push('   记得带：' + s.bring + '｜注意：' + s.pit);
-    });
-    lines.push('');
-    lines.push('紧急情况请立即拨打 120 求助。这是流程指引，不是诊断建议。');
-    lines.push(state.dataSource === 'real'
-      ? '医院信息来自在线地图服务，能力与急诊开设情况请以医院公告为准。'
-      : '医院名单与到院动线为课程演示数据，实际以当地公告为准。');
-    return lines.join('\n');
+      dist = hasPrecise() ? ('约 ' + m.km.toFixed(1) + ' km · ' + travel().name + '约 ' + m.min + ' 分钟') : '';
+    }
+    var hospName = h ? h.name : '';
+    /* 已经定了医院：发给家人是「来这家汇合」，不用再让家人打 120；
+       只有还没选医院时，才保留 120 作为兜底。三个模式共用同一句结尾。 */
+    var tail = hospName ? '直接来这家医院汇合。' : '情况紧急请打 120。';
+
+    /* 一句话：微信里一眼能看完 */
+    if (mode === 'brief') {
+      var s = '我在' + where + '，' + sitLabel;
+      if (hospName) s += '，准备去' + hospName + (dist ? '（' + dist + '）' : '');
+      s += '。' + tail;
+      return s;
+    }
+    /* 带地址：对方要来找你 */
+    if (mode === 'addr') {
+      var A = [];
+      A.push('我在：' + where + (addr ? '（' + addr + '）' : ''));
+      A.push('情况：' + sitLabel);
+      if (hospName) A.push('去这家：' + hospName + (dist ? ' · ' + dist : ''));
+      if (state.farNote) A.push('说明：' + state.farNote);
+      A.push(tail);
+      return A.join('\n');
+    }
+    /* 完整指引：到院动作 + 关键步骤 */
+    var flow = buildFlow();
+    var F = ['【就医信息 · 发给家人】'];
+    F.push('位置：' + where + (addr ? '（' + addr + '）' : ''));
+    F.push('情况：' + sitLabel);
+    if (hospName) F.push('医院：' + hospName + (dist ? ' · ' + dist : ''));
+    F.push('');
+    F.push('到院后这样做：');
+    flow.steps.slice(0, 4).forEach(function (st, i) { F.push((i + 1) + '. ' + st.t); });
+    F.push('');
+    F.push(tail);
+    return F.join('\n');
   }
-  function renderShare() { $('shareText').value = shareText(); }
+  function renderShare() {
+    var ta = $('shareText');
+    if (!ta) return;
+    /* 用户手动改过文字后就不再自动覆盖；只有切模式 / 恢复默认 / 重选才会重新生成 */
+    if (!shareEdited && document.activeElement !== ta) ta.value = shareText(shareMode);
+    var modes = $('shareModes');
+    if (modes) {
+      var bs = modes.querySelectorAll('button');
+      for (var i = 0; i < bs.length; i++) {
+        bs[i].classList.toggle('is-on', bs[i].getAttribute('data-smode') === shareMode);
+      }
+    }
+  }
   /* ==========================================================
      分步导航：桌面与手机都一次只看一步（nav-step-on）；
      手机再加一层精简样式（nav-steps-on）：底部步骤条、隐藏页脚与定位工具
@@ -1446,6 +1536,7 @@
       window.scrollTo({ top: Math.max(0, target), behavior: 'smooth' });
     }
     refreshMobileLayout();
+    syncPickFromStep();
     /* 当前步骤写回地址栏：刷新或转发后仍落在同一步，其它参数（坐标 / tab / offline）原样保留 */
     try {
       if (window.history && history.replaceState && location.protocol !== 'file:') {
@@ -1494,6 +1585,505 @@
     }
     setStep(currentStep, true);
   }
+
+  /* ==========================================================
+     地图下方的「按顺序选」：一次只出现一个选择框，严格按
+     所在区 → 情况 → 出行 → 医院 的顺序推进。
+     只调用页面已有的 setter，不改推荐、路线、分享等任何业务逻辑。
+     ========================================================== */
+  var PICK_STEPS = [
+    { key: 'locate',    label: '现在在哪？',     hint: '点上面的按钮获取当前位置' },
+    { key: 'situation', label: '现在什么情况？', hint: '挑一个最接近的，后面随时能改' },
+    { key: 'travel',    label: '打算怎么去？',   hint: '会影响路线和预计用时' },
+    { key: 'hospital',  label: '去哪一家？',     hint: '按「能不能接得住」排序，不只看距离' }
+  ];
+  var pickStep = 0, pickChosen = ['', '', '', ''], pickSyncing = false;
+
+  function pickOptions() {
+    var i = pickStep, opts = [];
+    if (i === 0) {
+      opts.push({ v: '', t: '选择所在区…' });
+      (state.districts || []).forEach(function (d) { opts.push({ v: d.adcode, t: d.name }); });
+    } else if (i === 1) {
+      opts.push({ v: '', t: '选择情况…' });
+      NAV_SITUATIONS.forEach(function (s) { opts.push({ v: s.id, t: s.label + ' · ' + s.sub }); });
+    } else if (i === 2) {
+      opts.push({ v: '', t: '选择出行方式…' });
+      TRAVELS.forEach(function (t) { opts.push({ v: t.id, t: t.name }); });
+    } else {
+      opts.push({ v: '', t: '选择医院…' });
+      var sit = byId(NAV_SITUATIONS, state.situation);
+      var ranked = sit ? evaluate(sit) : (state.hospitals || []).map(function (h) { return { h: h }; });
+      ranked.forEach(function (r) {
+        if (r.h) opts.push({ v: r.h.id, t: r.h.name + (r.full ? ' · 推荐' : '') });
+      });
+      if (!ranked.length) {
+        (state.hospitals || []).forEach(function (h) { opts.push({ v: h.id, t: h.name }); });
+      }
+    }
+    return opts;
+  }
+
+  function pickCurrent() {
+    if (pickStep === 0) return (hasPrecise() || pickChosen[0]) ? 'located' : '';
+    if (pickStep === 1) return state.situation || '';
+    if (pickStep === 2) return state.travel || '';
+    return state.hospital || '';
+  }
+
+  function pickApply(v) {
+    if (!v) return;
+    pickChosen[pickStep] = v;
+    if (pickStep === 0) {
+      pickChosen[0] = 'located';
+      renderPick();
+    } else if (pickStep === 1) setSituation(v);
+    else if (pickStep === 2) setTravel(v);
+    else setHospital(v);
+    renderPickTrail();
+  }
+
+  function renderPickTrail() {
+    var box = $('pickTrail');
+    if (!box) return;
+    var d = (state.districts || []).filter(function (x) { return x.adcode === pickChosen[0]; })[0];
+    var sit = byId(NAV_SITUATIONS, pickChosen[1] || state.situation);
+    var tr = byId(TRAVELS, pickChosen[2] || state.travel);
+    var h = byId(state.hospitals, pickChosen[3] || state.hospital);
+    var names = [d ? d.name : '', sit ? sit.label : '',
+      (pickChosen[2] && tr) ? tr.short : '', (pickChosen[3] && h) ? h.name : ''];
+    box.innerHTML = names.filter(Boolean).map(function (n) {
+      return '<span class="nav-pick-chip">' + esc(n) + '</span>';
+    }).join('<span class="nav-pick-arrow">›</span>') || '<span class="nav-pick-muted">还没有选择</span>';
+  }
+
+  /* 一家医院的紧凑提示：现场照片 + 名称 + 距离徽章 + 就诊优点 + 到院关键信息 + 地图联动。
+     顶部已有地图，这里不再重复画方位图；所有距离只取 measure() 一个来源，避免两个数字打架。
+     选择时（选到这家就显示，帮用户判断）与完成后共用同一份内容。 */
+  var CHEV_SVG = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" ' +
+    'stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function hospitalPhotoHtml(h) {
+    var list = state.photos[h.id];
+    if (list === undefined) list = h.photos;
+    if (list && list.length) {
+      return '<img class="nav-sum-photo" src="' + esc(list[0]) + '" alt="' + esc(h.name) +
+             ' 现场照片" loading="lazy">';
+    }
+    /* 演示数据 / 暂无照片：用医院图标占位，保证卡片始终有一张"脸" */
+    return '<div class="nav-sum-photo nav-sum-photo-ph" role="img" aria-label="医院图片占位">' +
+      '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="10" fill="#F3E2D3"/>' +
+      '<path d="M24 12v24M12 24h24" stroke="#C47A48" stroke-width="5" stroke-linecap="round"/></svg></div>';
+  }
+  function hospitalInfoHtml(h) {
+    if (!h) return '<div class="nav-sum-why">还没有选中医院。</div>';
+    var sit = byId(NAV_SITUATIONS, state.situation);
+    var m = measure(h);
+    var distTxt = hasPrecise() ? ('约 ' + m.km.toFixed(1) + ' km · 约 ' + m.min + ' 分钟')
+                               : '先确认位置，再算距离';
+    /* 就诊优点：与详情面板共用同一份 whyText，前后说法一致 */
+    var why = hospWhyText(h, sit);
+    /* 到院关键信息：真实模式给地址 / 电话；演示模式给从哪个门进、停车、夜间入口 */
+    var keyBits = [];
+    if (h.real || state.dataSource === 'real') {
+      if (h.address) keyBits.push('地址：' + h.address);
+      if (h.tel) keyBits.push('电话：<a href="tel:' + esc(String(h.tel).replace(/[^0-9-]/g, '')) + '">' + esc(h.tel) + '</a>');
+    } else {
+      if (h.gate) keyBits.push('进门：' + h.gate);
+      if (h.where) keyBits.push('位置：' + h.where);
+      if (h.night) keyBits.push('夜间：' + h.night);
+    }
+    if (!keyBits.length) keyBits.push('到院后跟着急诊指示牌走，有疑问先电话确认。');
+    return '<div class="nav-sum nav-sum-clickable" data-hosp="' + esc(h.id) + '" data-hosp-detail="' + esc(h.id) + '">' +
+        '<div class="nav-sum-top">' +
+          '<div class="nav-sum-media">' + hospitalPhotoHtml(h) + '</div>' +
+          '<div class="nav-sum-intro">' +
+            '<div class="nav-sum-hd">' +
+              '<span class="nav-sum-name">' + esc(h.name) + '</span>' +
+              '<span class="nav-sum-more">详情' + CHEV_SVG + '</span>' +
+            '</div>' +
+            '<div class="nav-sum-dist">' + distTxt + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="nav-sum-why">' + why + '</div>' +
+        '<div class="nav-sum-keys">' + keyBits.map(function (b) {
+          return '<div class="nav-sum-key">' + b + '</div>';
+        }).join('') + '</div>' +
+        '<div class="nav-sum-act">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-hosp-detail="' + esc(h.id) + '">看这家医院详情</button>' +
+          '<button type="button" class="btn btn-soft btn-sm nav-sum-mapbtn" ' +
+            'data-pick-map="' + esc(h.id) + '">地图看位置</button>' +
+        '</div>' +
+      '</div>';
+  }
+
+  /* 详情里共用的「这家医院为什么合适」——与卡片同一套 whyText，保证前后一致 */
+  function hospWhyText(h, sit) {
+    var why = '';
+    if (sit) {
+      rankGroups(evaluate(sit)).forEach(function (g) {
+        g.rows.forEach(function (r) {
+          if (r.h.id === h.id && !why) why = whyText(r, sit, g.key);
+        });
+      });
+    }
+    if (state.dataSource === 'real' && why) {
+      why = why.replace(/约\s*[\d.]+\s*分钟[、　·\s]*约?\s*[\d.]+\s*km/g, '')
+               .replace(/　·　(?=　·　|$)/g, '').replace(/^　·　/, '').replace(/　·　$/, '');
+      /* 末尾的地址段在卡片和详情里都有独立一行，这里去掉避免同一屏说两遍 */
+      why = why.replace(/[　\s]*·[　\s]*地址：[^·]*$/, '').replace(/[　\s]*·[　\s]*$/, '');
+    }
+    if (!why) why = esc(h.name) + (h.real ? '（地图检索收录的附近医院）' : '（演示医院）');
+    return why;
+  }
+
+  /* 医院详情：沿用选院时那份数据（照片 / 距离 / 就诊优点 / 到院信息），再补出行对比与到院动作 */
+  function hospDetailHtml(h) {
+    if (!h) return '<div class="nav-dt-p">还没有选中医院。</div>';
+    var sit = byId(NAV_SITUATIONS, state.situation);
+    var flow = buildFlow();
+    var m = measure(h);
+    var km = hospitalKm(h);
+    var distTxt = hasPrecise() ? ('约 ' + m.km.toFixed(1) + ' km · 约 ' + m.min + ' 分钟') : '位置未确认';
+
+    /* 照片：真实模式有多张，可横滑；演示数据给一张占位 */
+    var shots = state.photos[h.id];
+    if (shots === undefined) shots = h.photos;
+    var gallery;
+    if (shots && shots.length) {
+      gallery = shots.slice(0, 6).map(function (u) {
+        return '<div class="nav-dt-shot"><img src="' + esc(u) + '" alt="' + esc(h.name) + ' 现场照片" loading="lazy"></div>';
+      }).join('');
+    } else {
+      gallery = '<div class="nav-dt-shot nav-dt-shot-ph">' +
+        '<svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="36" height="36" rx="10" fill="#F3E2D3"/>' +
+        '<path d="M24 12v24M12 24h24" stroke="#C47A48" stroke-width="5" stroke-linecap="round"/></svg>' +
+        '<span>暂无现场照片</span></div>';
+    }
+
+    /* 标签：距离 + 医院类型 / 能力 */
+    var tags = ['<span class="nav-dt-tag">' + distTxt + '</span>'];
+    if (h.real && h.typeShort) tags.push('<span class="nav-dt-tag nav-dt-tag-soft">' + esc(h.typeShort) + '</span>');
+    (h.caps || []).slice(0, 4).forEach(function (c) {
+      tags.push('<span class="nav-dt-tag nav-dt-tag-soft">' + esc(c) + '</span>');
+    });
+
+    /* 到院关键信息 */
+    var rows = [];
+    if (h.real) {
+      if (h.address) rows.push(['地址', esc(h.address)]);
+      if (h.tel) rows.push(['电话', '<a href="tel:' + esc(String(h.tel).replace(/[^0-9-]/g, '')) + '">' + esc(h.tel) + '</a>']);
+      if (h.certs && h.certs.length) {
+        rows.push(['认证', h.certs.map(function (c) { return esc(c.label); }).join('、')]);
+      }
+      if (h.type) rows.push(['类型', esc(String(h.type).split(';').slice(-2).join(' · '))]);
+    } else {
+      if (h.gate) rows.push(['进门', esc(h.gate)]);
+      if (h.where) rows.push(['位置', esc(h.where)]);
+      if (h.night) rows.push(['夜间', esc(h.night)]);
+      if (h.park) rows.push(['停车', esc(h.park)]);
+    }
+    if (!rows.length) rows.push(['提示', '到院后跟着急诊指示牌走，有疑问先电话确认。']);
+
+    /* 出行对比：当前方式有真实路线就用真实时间，其余按各自速度估算 */
+    var travelRows = TRAVELS.map(function (t) {
+      var min = (state.routeInfo && t.api === state.routeInfo.mode) ? state.routeInfo.min : minutes(km, t);
+      var on = t.id === state.travel;
+      return '<div class="nav-dt-tv' + (on ? ' is-on' : '') + '"><span class="t">' + esc(t.name) + '</span>' +
+             '<span>约 ' + min + ' 分钟</span><span>' + (on && state.routeInfo ? '实时' : '估算') + '</span></div>';
+    }).join('');
+
+    var flowRows = flow.steps.slice(0, 4).map(function (st, i) {
+      return '<div class="nav-dt-flow"><em>' + (i + 1) + '</em><span><b>' + esc(st.t) + '</b>　' + esc(st.d) + '</span></div>';
+    }).join('');
+
+    var tel = String(h.tel || '').replace(/[^0-9-]/g, '');
+    return '<div class="nav-dt-gallery">' + gallery + '</div>' +
+      '<div class="nav-dt-title" id="hospSheetTitle">' + esc(h.name) + '</div>' +
+      '<div class="nav-dt-tags">' + tags.join('') + '</div>' +
+
+      '<section class="nav-dt-sec"><div class="nav-dt-h"><i></i>为什么推荐这家</div>' +
+        '<div class="nav-dt-p">' + hospWhyText(h, sit) + '</div></section>' +
+
+      '<section class="nav-dt-sec"><div class="nav-dt-h"><i></i>到院关键信息</div>' +
+        '<div class="nav-dt-rows">' + rows.map(function (r) {
+          return '<div class="nav-dt-row"><k>' + r[0] + '</k><v>' + r[1] + '</v></div>';
+        }).join('') + '</div></section>' +
+
+      '<section class="nav-dt-sec"><div class="nav-dt-h"><i></i>怎么去 · 各方式用时</div>' +
+        '<div class="nav-dt-travel">' + travelRows + '</div></section>' +
+
+      '<section class="nav-dt-sec"><div class="nav-dt-h"><i></i>到院后做什么（' + esc(flow.name) + '）</div>' +
+        '<div class="nav-dt-flows">' + flowRows + '</div></section>' +
+
+      '<div class="nav-dt-note">' + esc(h.note || (h.real
+        ? '医院名称、地址、电话、距离与照片来自在线地图服务；急诊开设情况请以医院公告为准。'
+        : '医院名单与到院动线为演示数据，实际以当地公告为准。')) + '</div>' +
+
+      /* 急救场景里「打电话」最常用，放主按钮；地图与复制地址为辅助 */
+      '<div class="nav-dt-acts">' +
+        '<button type="button" class="btn btn-soft btn-sm" data-detail-map="' + esc(h.id) + '">在地图上标出</button>' +
+        (h.address ? '<button type="button" class="btn btn-soft btn-sm" data-detail-copy="' + esc(h.address) + '">复制地址</button>' : '') +
+        (tel ? '<a class="btn btn-primary btn-sm" href="tel:' + esc(tel) + '">拨打电话</a>' : '') +
+      '</div>';
+  }
+  /* 选中医院时，实时把这家的信息填到选择框下方，帮用户「看着提示做选择」 */
+  function renderPickHospInfo() {
+    var box = $('pickHospInfo');
+    if (!box) return;
+    if (pickStep !== 3) { box.hidden = true; box.innerHTML = ''; return; }
+    var h = byId(state.hospitals, state.hospital);
+    if (!h) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    box.innerHTML = hospitalInfoHtml(h);
+    /* 真实模式且这家还没照片：按需加载，回来后只刷新这张卡（不打断选择） */
+    loadHospPhotos(h, function () {
+      if (state.hospital === h.id && pickStep === 3) renderPickHospInfo();
+    });
+  }
+
+  /* 现场照片按需加载（卡片与详情共用），加载完成回调里各自重绘 */
+  function loadHospPhotos(h, done) {
+    if (!h || state.dataSource !== 'real') return;
+    if (state.photos[h.id] !== undefined || (h.photos && h.photos.length)) return;
+    if (state.photoBusy[h.id] || !window.NavMap || !window.NavMap.photos) return;
+    state.photoBusy[h.id] = true;
+    var adcode = state.cityAdcode || (state.locInfo && state.locInfo.adcode) || '';
+    var token = ++photoSeq;
+    window.NavMap.photos(h.name, adcode).then(function (list) {
+      if (token !== photoSeq) { delete state.photoBusy[h.id]; return; }
+      state.photos[h.id] = list || []; delete state.photoBusy[h.id];
+      if (done) done();
+    }).catch(function () {
+      if (token !== photoSeq) { delete state.photoBusy[h.id]; return; }
+      state.photos[h.id] = []; delete state.photoBusy[h.id];
+      if (done) done();
+    });
+  }
+
+  /* ---------- 医院详情面板 ---------- */
+  var sheetOpenId = '';
+  function paintHospSheet(h) {
+    var body = $('hospSheetBody');
+    if (body) body.innerHTML = hospDetailHtml(h);
+  }
+  function openHospSheet(id) {
+    var box = $('hospSheet');
+    if (!box) return;
+    var h = byId(state.hospitals, id || state.hospital);
+    if (!h) return;
+    if (state.hospital !== h.id) setHospital(h.id);
+    sheetOpenId = h.id;
+    /* 先显示外壳：即便内容渲染出问题，也保证面板能打开、错误可见，不会「点了没反应」 */
+    box.hidden = false;
+    document.body.classList.add('nav-sheet-on');
+    try {
+      paintHospSheet(h);
+    } catch (err) {
+      var bodyEl0 = $('hospSheetBody');
+      if (bodyEl0) bodyEl0.innerHTML = '<div class="nav-dt-p">详情暂时没渲染出来：' +
+        esc((err && err.message) || err) + '</div>';
+    }
+    var bodyEl = $('hospSheetBody');
+    if (bodyEl) bodyEl.scrollTop = 0;
+    var close = box.querySelector('.nav-sheet-close');
+    if (close) close.focus();
+    loadHospPhotos(h, function () {
+      if (sheetOpenId === h.id) paintHospSheet(h);
+    });
+  }
+  function closeHospSheet() {
+    var box = $('hospSheet');
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    sheetOpenId = '';
+    document.body.classList.remove('nav-sheet-on');
+  }
+  /* 把某家医院标到顶部地图上（卡片按钮与详情按钮共用） */
+  function focusMapOn(id) {
+    var h = byId(state.hospitals, id || state.hospital);
+    if (h && state.hospital !== h.id) setHospital(h.id);
+    var side = document.querySelector('.nav-side');
+    var toggle = $('btnMapToggle');
+    if (side && side.classList.contains('is-collapsed') && toggle) toggle.click();
+    var map = $('mapMini');
+    if (map && map.scrollIntoView) map.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast('已在上方地图标出这家医院（A）');
+  }
+  function copyPlain(t) {
+    function ok(flag) { toast(flag ? '已复制地址' : '复制失败，长按地址手动选择'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(function () { ok(true); }).catch(function () { legacyCopy(t, ok); });
+    } else legacyCopy(t, ok);
+  }
+  function legacyCopy(t, ok) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var done = document.execCommand('copy');
+      document.body.removeChild(ta);
+      ok(done);
+    } catch (err) { ok(false); }
+  }
+
+  function renderPick() {
+    var sel = $('pickSel');
+    if (!sel) return;
+    var done = $('pickDone'), body = $('pickBody');
+    if (pickStep >= PICK_STEPS.length) {
+      body.hidden = true;
+      done.hidden = false;
+      $('pickTag').textContent = '已完成';
+      renderPickTrail();
+      renderShare();
+      return;
+    }
+    body.hidden = false;
+    done.hidden = true;
+    var s = PICK_STEPS[pickStep];
+    $('pickTag').textContent = '第 ' + (pickStep + 1) + ' / ' + PICK_STEPS.length + ' 步';
+    $('pickLabel').textContent = s.label;
+    $('pickHint').textContent = s.hint;
+    var locateBtn = $('pickLocateBtn');
+    if (pickStep === 0) {
+      /* 第一步：不选区，只给「获取精准位置」按钮 */
+      sel.hidden = true;
+      locateBtn.hidden = false;
+      locateBtn.textContent = (hasPrecise() || pickChosen[0]) ? '重新获取精准位置' : '获取精准位置';
+    } else {
+      sel.hidden = false;
+      locateBtn.hidden = true;
+      var opts = pickOptions(), cur = pickCurrent();
+      sel.innerHTML = opts.map(function (o) {
+        return '<option value="' + esc(o.v) + '"' + (o.v === cur ? ' selected' : '') + '>' + esc(o.t) + '</option>';
+      }).join('');
+    }
+    var curVal = pickCurrent();
+    $('pickPrev').disabled = pickStep === 0;
+    $('pickNext').disabled = !curVal;
+    $('pickNext').textContent = pickStep === PICK_STEPS.length - 1 ? '完成选择' : '下一步';
+    renderPickTrail();
+    renderPickHospInfo();
+  }
+
+  function setPickStep(n) {
+    pickStep = Math.max(0, Math.min(PICK_STEPS.length - 1, n));
+    renderPick();
+    /* 顶部步骤条跟着选择框走：第 1 步定位、第 2 步情况、第 3 步出行、第 4 步医院 */
+    var wizard = pickStep + 1;
+    if (currentStep !== wizard) {
+      pickSyncing = true;
+      setStep(wizard, true);
+      pickSyncing = false;
+    }
+  }
+
+  function syncPickFromStep() {
+    if (pickSyncing) return;
+    /* 点顶部步骤条 / 带 step 参数打开时，选择框原地换成对应那一步 */
+    if (currentStep === 1) pickStep = 0;
+    else if (currentStep === 2) pickStep = 1;
+    else if (currentStep === 3) pickStep = 2;
+    else if (currentStep === 4) pickStep = 3;
+    else pickStep = PICK_STEPS.length;
+    renderPick();
+  }
+
+  function bindPick() {
+    var sel = $('pickSel');
+    if (!sel) return;
+    /* 卡片：点「地图看位置」联动顶部地图；点卡片任意处 / 详情按钮进入医院详情 */
+    var info = $('pickHospInfo');
+    if (info) info.addEventListener('click', function (e) {
+      if (!e.target.closest) return;
+      var mapBtn = e.target.closest('[data-pick-map]');
+      if (mapBtn) { focusMapOn(mapBtn.getAttribute('data-pick-map')); return; }
+      var btn = e.target.closest('[data-hosp-detail]');
+      if (!btn) return;
+      openHospSheet(btn.getAttribute('data-hosp-detail'));
+    });
+
+    /* 详情面板：关闭、拨号跳转、复制地址、地图联动都在这一处委托 */
+    if (!document.body.hasAttribute('data-sheet-bound')) {
+      document.body.setAttribute('data-sheet-bound', '1');
+      document.addEventListener('click', function (e) {
+        if (!e.target.closest) return;
+        /* 详情里的照片点一下看大图，复用页面已有的照片浮层 */
+        var shot = e.target.closest('.nav-dt-shot img');
+        if (shot) {
+          var hNow = byId(state.hospitals, sheetOpenId);
+          $('photoBigImg').src = shot.getAttribute('src');
+          var capEl = $('photoCap');
+          if (capEl) capEl.textContent = (hNow ? hNow.name : '医院') + ' · 照片来自地图服务 POI 收录';
+          $('photoBig').hidden = false;
+          return;
+        }
+        if (e.target.closest('[data-sheet-close]')) { closeHospSheet(); return; }
+        var mapB = e.target.closest('[data-detail-map]');
+        if (mapB) { var mid = mapB.getAttribute('data-detail-map'); closeHospSheet(); focusMapOn(mid); return; }
+        var copyB = e.target.closest('[data-detail-copy]');
+        if (copyB) { copyPlain(copyB.getAttribute('data-detail-copy')); }
+      });
+      document.addEventListener('keydown', function (e) {
+        if ((e.key === 'Escape' || e.key === 'Esc') && sheetOpenId) closeHospSheet();
+      });
+    }
+    $('pickLocateBtn').addEventListener('click', function () {
+      /* 点了只做定位，不自动跳步：结果写在下方「现在在哪」条里，让用户确认后再点下一步 */
+      pickChosen[0] = 'located';
+      $('btnLocate').click();
+      renderPick();
+      toast('已获取当前位置，请在下方确认后点「下一步」');
+    });
+    sel.addEventListener('change', function () {
+      var v = this.value;
+      if (!v) return;
+      pickApply(v);
+      if (pickStep < PICK_STEPS.length - 1) setPickStep(pickStep + 1);
+      else {
+        /* 选医院后不急着跳走：先把这家的提示显示在选择框下方，
+           让用户看着距离/优点/方位图对比、确认，再自己点「完成选择」。 */
+        renderPickHospInfo();
+        toast('下方已显示这家的距离和就诊优点，看看再决定');
+      }
+    });
+    $('pickPrev').addEventListener('click', function () { setPickStep(pickStep - 1); });
+    $('pickNext').addEventListener('click', function () {
+      if (!pickCurrent()) { toast('先做一个选择'); return; }
+      if (pickStep < PICK_STEPS.length - 1) setPickStep(pickStep + 1);
+      else {
+        /* 完成选择 → 进入第 5 步「发给家人」，分享卡就在同一张选择卡里原地出现 */
+        pickStep = PICK_STEPS.length;
+        renderPick();
+        setStep(5, true);
+      }
+    });
+    $('pickRestart').addEventListener('click', function () {
+      pickChosen = ['', '', '', ''];
+      shareEdited = false;
+      setPickStep(0);
+    });
+    /* 发给家人：三种文案模式 */
+    var taShare = $('shareText');
+    if (taShare) taShare.addEventListener('input', function () { shareEdited = true; });
+    var modes = $('shareModes');
+    if (modes) modes.addEventListener('click', function (e) {
+      var b = e.target.closest ? e.target.closest('[data-smode]') : null;
+      if (!b) return;
+      shareMode = b.getAttribute('data-smode');
+      shareEdited = false;
+      renderShare();
+    });
+    var btnReset = $('btnShareReset');
+    if (btnReset) btnReset.addEventListener('click', function () {
+      shareEdited = false;
+      var ta = $('shareText');
+      if (ta) ta.value = shareText(shareMode);
+      toast('已恢复推荐文案');
+    });
+  }
+
   function bindResize() {
     window.addEventListener('resize', function () {
       var mobile = isMobileView();
@@ -1512,6 +2102,7 @@
   function renderAll() {
     renderLoc(); renderChoices(); renderHosp(); renderRouteOverview();
     renderMap(); renderGuidePhotos(); renderGuideMap(); renderRoute(); renderFlow(); renderTabs(); renderShare();
+    renderPick();
     refreshMobileLayout();
   }
 
@@ -1624,8 +2215,10 @@
       $('originSel').innerHTML = '<option value="">选择所在区…</option>' + list.map(function (d) {
         return '<option value="' + esc(d.adcode) + '"' + (d.name === cur ? ' selected' : '') + '>' + esc(d.name) + '</option>';
       }).join('');
+      renderPick();
     }).catch(function () {
       $('originSel').innerHTML = '<option value="">区列表暂不可用，请用下方地址输入</option>';
+      renderPick();
     });
   }
   $('originSel').addEventListener('change', function () {
@@ -1710,6 +2303,7 @@
     if (!$('photoBig').hidden) closePhoto();
     else if (!$('mapBig').hidden) closeBigMap();
   });
+  $('btnLocBarRefresh').addEventListener('click', function () { $('btnLocate').click(); });
   $('btnLocate').addEventListener('click', function () {
     state.userLocated = true;
     var btn = this, html = btn.innerHTML, settled = false;
@@ -1780,7 +2374,9 @@
     copyText(u.toString(), '已复制带位置的链接，在另一台设备打开即可');
   });
   $('btnCopy').addEventListener('click', function () {
-    var text = shareText(), ta = $('shareText');
+    var ta = $('shareText');
+    /* 复制文本框里现在的文字（可能是用户改过的），不再重新生成覆盖 */
+    var text = ta && ta.value.trim() ? ta.value : shareText();
     function fallback() {
       ta.focus(); ta.select();
       var ok = false;
@@ -1881,11 +2477,19 @@
   /* 手势、分步导航、尺寸变化监听 */
   bindMiniGestures();
   initSteps();
+  bindPick();
   initMapCollapse();
   bindResize();
   if (params.tab === 'flow') setStep(4, true);
   /* 支持 ?step=3 直达某一步：家里人转发链接时可以直接落在「该去哪一家」 */
   if (params.step) setStep(+params.step, true);
+  /* 支持 ?sheet=<医院id> 或 ?sheet=cur 直接展开某家医院的详情（转发「就是这家」用得上） */
+  if (params.sheet) {
+    setTimeout(function () {
+      var want = params.sheet === 'cur' ? state.hospital : params.sheet;
+      if (byId(state.hospitals, want)) { openHospSheet(want); setStep(4, true); }
+    }, 500);
+  }
 
   // 打开页面就自动做 IP 定位（不弹权限框、国内可靠），拿到真实城市后拉真实医院。
   // GPS 只在用户点「重新定位」时才请求。
