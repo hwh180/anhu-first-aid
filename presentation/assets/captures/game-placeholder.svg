@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" width="1440" height="720">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff7ea"/>
+      <stop offset="1" stop-color="#f6e7d2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="720" fill="url(#bg)"/>
+  <g fill="none" stroke="#e2c9a7" stroke-width="4" stroke-dasharray="14 10" opacity="0.7">
+    <rect x="70" y="70" width="1300" height="580" rx="36"/>
+  </g>
+  <g transform="translate(720 300)" fill="none" stroke="#c47a48" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-190 -60 C-250 -60 -280 -20 -270 50 C-262 108 -210 118 -170 78 L-120 28 L120 28 L170 78 C210 118 262 108 270 50 C280 -20 250 -60 190 -60 Z"/>
+    <path d="M-200 5 L-130 5 M-165 -30 L-165 40"/>
+    <circle cx="160" cy="-20" r="14" fill="#c47a48" stroke="none"/>
+    <circle cx="205" cy="25" r="14" fill="#c47a48" stroke="none"/>
+  </g>
+  <text x="720" y="470" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="72" font-weight="700" fill="#8a5a35">急救游戏</text>
+  <text x="720" y="548" text-anchor="middle" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="40" fill="#b08a63">待开发</text>
+</svg>
