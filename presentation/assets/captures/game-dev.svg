@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8ed"/>
+      <stop offset="1" stop-color="#f7e9d5"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#c47a48"/>
+      <stop offset="1" stop-color="#e0a66a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1440" height="900" fill="url(#bg)"/>
+
+  <!-- 顶栏 -->
+  <g font-family="'Microsoft YaHei','PingFang SC',sans-serif">
+    <text x="80" y="112" font-size="52" font-weight="800" fill="#3a2c22">急救闯关</text>
+    <text x="80" y="162" font-size="26" fill="#8a6a52">在场景里做对每一步</text>
+    <g transform="translate(1010 70)">
+      <rect width="350" height="80" rx="40" fill="#fffdf8" stroke="#e8cfba" stroke-width="3"/>
+      <text x="175" y="52" text-anchor="middle" font-size="28" font-weight="700" fill="#98562f">开发中 · 敬请期待</text>
+    </g>
+    <g transform="translate(80 210)">
+      <text x="0" y="0" font-size="24" fill="#8a6a52">关卡进度</text>
+      <rect x="0" y="22" width="1280" height="18" rx="9" fill="#ead9c6"/>
+      <rect x="0" y="22" width="640" height="18" rx="9" fill="url(#bar)"/>
+      <text x="1280" y="66" text-anchor="end" font-size="22" fill="#8a6a52">2 / 4</text>
+    </g>
+
+    <!-- 题目卡 -->
+    <g transform="translate(80 300)">
+      <rect width="1280" height="210" rx="28" fill="#fffdf8" stroke="#e8cfba" stroke-width="3"/>
+      <text x="48" y="70" font-size="28" font-weight="700" fill="#b58458">场景题 · 02</text>
+      <text x="48" y="142" font-size="46" font-weight="800" fill="#3a2c22">发现有人意识不清，第一步应该做什么？</text>
+      <text x="48" y="188" font-size="24" fill="#8a6a52">选出最安全、最优先的处理方式</text>
+    </g>
+
+    <!-- 选项 -->
+    <g transform="translate(80 552)" font-size="30" font-weight="700">
+      <g>
+        <rect width="620" height="116" rx="22" fill="#fffdf8" stroke="#e8cfba" stroke-width="3"/>
+        <circle cx="62" cy="58" r="26" fill="#f7ead9"/>
+        <text x="62" y="68" text-anchor="middle" font-size="26" fill="#98562f">A</text>
+        <text x="108" y="70" fill="#3a2c22">大声呼叫并确认现场安全</text>
+      </g>
+      <g transform="translate(660 0)">
+        <rect width="620" height="116" rx="22" fill="#fffdf8" stroke="#e8cfba" stroke-width="3"/>
+        <circle cx="62" cy="58" r="26" fill="#f7ead9"/>
+        <text x="62" y="68" text-anchor="middle" font-size="26" fill="#98562f">B</text>
+        <text x="108" y="70" fill="#3a2c22">立刻喂水并摇晃患者</text>
+      </g>
+      <g transform="translate(0 140)">
+        <rect width="620" height="116" rx="22" fill="#fffdf8" stroke="#e8cfba" stroke-width="3"/>
+        <circle cx="62" cy="58" r="26" fill="#f7ead9"/>
+        <text x="62" y="68" text-anchor="middle" font-size="26" fill="#98562f">C</text>
+        <text x="108" y="70" fill="#3a2c22">搬到舒服的床上再观察</text>
+      </g>
+      <g transform="translate(660 140)">
+        <rect width="620" height="116" rx="22" fill="#fffdf8" stroke="#e8cfba" stroke-width="3"/>
+        <circle cx="62" cy="58" r="26" fill="#f7ead9"/>
+        <text x="62" y="68" text-anchor="middle" font-size="26" fill="#98562f">D</text>
+        <text x="108" y="70" fill="#3a2c22">等待患者自行醒来</text>
+      </g>
+    </g>
+  </g>
+</svg>
