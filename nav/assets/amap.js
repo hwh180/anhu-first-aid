@@ -122,7 +122,7 @@
     var center = o.center ? pair(o.center.lat, o.center.lng) : '';
     var params = [
       'size=' + size,
-      'scale=2',
+      'scale=1',
       'zoom=' + zoom,
       'key=' + encodeURIComponent(key)
     ];
