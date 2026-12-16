@@ -13,11 +13,10 @@ html {
     background-color: #f8f1e7 !important;
     background-image:
       linear-gradient(rgba(255, 252, 247, .42), rgba(255, 250, 243, .50)),
-      url("images/site-watercolor-background.png") !important;
+      url("images/site-watercolor-background.webp") !important;
     background-repeat: no-repeat !important;
     background-position: center top !important;
     background-size: cover !important;
-    background-attachment: fixed !important;
   }
 }
 
@@ -56,7 +55,7 @@ body,
   body {
     background-image:
       linear-gradient(rgba(255, 252, 247, .62), rgba(255, 250, 243, .68)),
-      url("images/site-watercolor-background.png") !important;
+      url("images/site-watercolor-background.webp") !important;
     background-position: center top !important;
   }
 

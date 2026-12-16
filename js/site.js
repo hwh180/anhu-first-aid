@@ -39,6 +39,8 @@
     '</svg>';
 
   function currentFile() {
+    /* 访问 /anhu-first-aid/ 这类目录根时，按首页处理（否则会拿目录名当文件名，首页导航不高亮） */
+    if (/\/$/.test(location.pathname || '')) return 'index.html';
     var parts = (location.pathname || '').split('/').filter(Boolean);
     var base = parts.pop() || 'index.html';
     var dir = parts.pop();

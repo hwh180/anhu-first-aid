@@ -302,49 +302,49 @@ window.KB.injuries = [
 window.KB.scenes = [
   {
     id: 'kitchen', name: '厨房', env: '家庭',
-    image: '../assets/images/scene-kitchen.jpg',   /* TODO 迁入现网 8 张插画 */
+    image: '../assets/images/scene-kitchen.webp',   /* TODO 迁入现网 8 张插画 */
     intro: '厨房是家里意外密度最高的空间：油温、沸水、刀具和燃气同时存在，而人往往一手拿锅一手接电话。',
     prevent: ['热锅把手朝内、油锅旁常备锅盖', '切菜时手指内扣成爪形', '燃气用完随手关阀']
   },
   {
     id: 'bathroom', name: '浴室', env: '家庭',
-    image: '../assets/images/scene-bathroom.jpg',
+    image: '../assets/images/scene-bathroom.webp',
     intro: '洗澡时人体血管扩张、地面湿滑，是晕倒和滑倒的高发地；而插座与吹风机又让触电风险成倍增加。',
     prevent: ['铺防滑垫、装扶手', '浴室插座加防溅盒', '吹风机等电器远离浴缸，用完拔插头']
   },
   {
     id: 'living', name: '客厅', env: '家庭',
-    image: '../assets/images/scene-living.jpg',
+    image: '../assets/images/scene-living.webp',
     intro: '客厅看似最安全，却是儿童意外最多的地方：地上拖着电线，茶几上摆着坚果果冻，沙发缝里还塞着硬币。',
     prevent: ['插座装保护盖、电线收进线槽', '3 岁以下不吃整颗坚果和果冻', '吃东西时不追跑打闹']
   },
   {
     id: 'dining', name: '餐厅', env: '家庭 / 食堂',
-    image: '../assets/images/scene-dining.jpg',
+    image: '../assets/images/scene-dining.webp',
     intro: '吃饭时说话、大笑、赶时间，是噎食最常见的触发条件；而火锅、热汤、刚出锅的油炸食物则带来烫伤风险。',
     prevent: ['细嚼慢咽、吃饭时不追跑说笑', '热汤放过桌内侧', '给老人小孩把食物切小块']
   },
   {
     id: 'pool', name: '泳池', env: '户外 / 场馆',
-    image: '../assets/images/scene-pool.jpg',
+    image: '../assets/images/scene-pool.webp',
     intro: '真实的溺水多数是安静的：头后仰、口鼻时沉时浮、无法呼救。把孩子交给“会游泳的同伴”看管，是最常见的失误。',
     prevent: ['下水前热身、不空腹不酒后游泳', '儿童全程由成人一臂距离内看护', '遇险先呼救、用竿或圈施救，不盲目下水']
   },
   {
     id: 'playground', name: '操场', env: '校园',
-    image: '../assets/images/scene-playground.jpg',
+    image: '../assets/images/scene-playground.webp',
     intro: '体育课和课间是扭伤、摔倒最集中的时段，落地姿势不当、场地不平、没热身都会让踝关节瞬间受伤。',
     prevent: ['运动前充分热身、穿合脚运动鞋', '检查场地有无坑洼和杂物', '摔倒时尽量团身、避免手肘直撑']
   },
   {
     id: 'outdoor', name: '户外高温', env: '户外',
-    image: '../assets/images/scene-outdoor.jpg',
+    image: '../assets/images/scene-outdoor.webp',
     intro: '高温加高湿时汗液难以蒸发，体温调节会突然失效。中暑不是“晒晕”，而是可能迅速恶化的急症。',
     prevent: ['少量多次补水、避开 11:00–15:00 暴晒', '穿浅色透气衣物', '出现头晕、恶心立即到阴凉处降温']
   },
   {
     id: 'commute', name: '通勤路上', env: '交通',
-    image: '../assets/images/scene-commute.jpg',
+    image: '../assets/images/scene-commute.webp',
     intro: '骑车急刹、雨天打滑、拥挤时被行李磕碰，都是上学路上常见的受伤原因，伤后最先要判断的是“出血压得住吗”。',
     prevent: ['雨天减速、不撑伞骑单车', '背包带、鞋带系紧', '车内站稳扶好，不急停时不抢门']
   }
